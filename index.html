@@ -2,11 +2,10 @@
 <html lang="es" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e1f22" />
   <title>Manual — Legend of Gods and Demons〖𝓡𝓞𝓛〗</title>
-  <!-- Tailwind CSS para estilos responsivos y modernos -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Fuente Inter y JetBrains Mono para comandos -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -43,107 +42,87 @@
     }
   </script>
   <style>
-    /* Estilos personalizados para scrollbars y transiciones suaves */
+    html { -webkit-text-size-adjust: 100%; }
     body {
       background-color: #1e1f22;
       color: #dbdee1;
       overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      padding-bottom: env(safe-area-inset-bottom);
     }
 
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #1e1f22;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #383a40;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #4e5058;
-    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #1e1f22; }
+    ::-webkit-scrollbar-thumb { background: #383a40; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #4e5058; }
 
-    /* Ocultar barra de desplazamiento en tabs móviles manteniendo scroll */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Animación de entrada de pestañas */
     @keyframes fadeSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-    .tab-content-active {
-      animation: fadeSlideUp 0.25s ease-out forwards;
+    .tab-content-active { animation: fadeSlideUp 0.22s ease-out forwards; }
+
+    .discord-btn { transition: background-color .15s ease, transform .1s ease; }
+    .discord-btn:active { transform: scale(.97); }
+
+    /* Tabs con snap en móvil */
+    .tabs-scroll {
+      scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch;
+    }
+    .tabs-scroll > button { scroll-snap-align: start; }
+
+    /* Barra inferior fija (solo móvil) */
+    .bottom-nav {
+      padding-bottom: calc(0.35rem + env(safe-area-inset-bottom));
     }
 
-    /* Simulación de botón estilo Discord */
-    .discord-btn {
-      transition: background-color 0.15s ease, transform 0.1s ease;
-    }
-    .discord-btn:active {
-      transform: scale(0.97);
-    }
+    /* Evitar zoom en inputs en iOS */
+    input, select, textarea { font-size: 16px; }
+    @media (min-width: 640px) { input, select, textarea { font-size: 14px; } }
+
+    /* Tarjetas de comando: botón copiar ancho completo en móvil */
+    .cmd-card { transition: border-color .15s ease, background-color .15s ease; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-discord-blurple selection:text-white">
 
-  <!-- Notificación Toast para Copiado al Portapapeles -->
-  <div id="toast-notification" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300 bg-discord-green text-white px-4 py-3 rounded-xl shadow-2xl border border-emerald-400/30 flex items-center gap-2.5 text-sm font-medium">
+  <!-- Toast -->
+  <div id="toast-notification" class="fixed bottom-24 md:bottom-5 right-4 left-4 md:left-auto md:right-5 z-[60] pointer-events-none opacity-0 translate-y-4 transition-all duration-300 bg-discord-green text-white px-4 py-3 rounded-xl shadow-2xl border border-emerald-400/30 flex items-center gap-2.5 text-sm font-medium justify-center md:justify-start">
     <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
     </svg>
     <span id="toast-message">¡Comando copiado al portapapeles!</span>
   </div>
 
-  <!-- Encabezado Principal -->
+  <!-- HEADER COMPACTO -->
   <header class="bg-discord-darker border-b border-discord-darkest sticky top-0 z-40 shadow-lg">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <!-- Logo y Título -->
-        <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-discord-blurple via-indigo-600 to-purple-700 flex items-center justify-center shadow-lg shadow-discord-blurple/25 shrink-0 border border-indigo-400/30">
-            <span class="text-2xl">⚔️</span>
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 pt-3 pb-2 sm:py-4">
+      <!-- Fila 1: logo + título + buscador -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-discord-blurple via-indigo-600 to-purple-700 flex items-center justify-center shadow-lg shadow-discord-blurple/25 shrink-0 border border-indigo-400/30">
+          <span class="text-xl sm:text-2xl">⚔️</span>
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-xl md:text-2xl font-extrabold text-white tracking-tight truncate">Legend of Gods and Demons</h1>
+            <span class="hidden sm:inline px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider rounded-md bg-discord-blurple/20 text-indigo-300 border border-discord-blurple/40">Manual</span>
           </div>
-          <div>
-            <div class="flex items-center gap-2">
-              <h1 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Legend of Gods and Demons</h1>
-              <span class="px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider rounded-md bg-discord-blurple/20 text-indigo-300 border border-discord-blurple/40">Manual Oficial</span>
-            </div>
-            <p class="text-xs sm:text-sm text-discord-muted">Guía de reglas, mecánicas de combate y referencia de comandos</p>
-          </div>
+          <p class="text-[11px] sm:text-sm text-discord-muted truncate">Reglas, combate y comandos</p>
         </div>
 
-        <!-- Buscador Rápido Global -->
-        <div class="relative w-full md:w-80">
+        <!-- Buscador global: en móvil se muestra debajo; en sm+ a la derecha -->
+        <div class="hidden md:block relative w-72 lg:w-80 shrink-0">
           <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-discord-muted">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
             </svg>
           </div>
-          <input
-            type="text"
-            id="global-search-input"
-            placeholder="Buscar comando rápido (ej. /ataque)..."
-            class="w-full bg-discord-darkest text-sm text-white placeholder-discord-muted pl-10 pr-8 py-2.5 rounded-xl border border-discord-light focus:outline-none focus:border-discord-blurple focus:ring-2 focus:ring-discord-blurple/30 transition-all"
-          />
-          <button
-            id="global-search-clear"
-            title="Limpiar búsqueda"
-            class="hidden absolute inset-y-0 right-0 pr-2.5 flex items-center text-discord-muted hover:text-white"
-          >
+          <input type="text" id="global-search-input-desktop" placeholder="Buscar comando..." class="w-full bg-discord-darkest text-sm text-white placeholder-discord-muted pl-10 pr-8 py-2.5 rounded-xl border border-discord-light focus:outline-none focus:border-discord-blurple focus:ring-2 focus:ring-discord-blurple/30 transition-all" />
+          <button id="global-search-clear-desktop" title="Limpiar" class="hidden absolute inset-y-0 right-0 pr-2.5 flex items-center text-discord-muted hover:text-white">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
             </svg>
@@ -151,46 +130,53 @@
         </div>
       </div>
 
-      <!-- Barra de Navegación por Pestañas -->
-      <nav aria-label="Secciones del manual" class="mt-4 -mb-4 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0">
+      <!-- Buscador móvil (debajo del título) -->
+      <div class="md:hidden mt-2.5 relative">
+        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-discord-muted">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+        </div>
+        <input type="text" id="global-search-input" placeholder="Buscar comando rápido (ej. /ataque)..." class="w-full bg-discord-darkest text-[16px] text-white placeholder-discord-muted pl-10 pr-9 py-2.5 rounded-xl border border-discord-light focus:outline-none focus:border-discord-blurple focus:ring-2 focus:ring-discord-blurple/30 transition-all" />
+        <button id="global-search-clear" title="Limpiar" class="hidden absolute inset-y-0 right-0 pr-2.5 flex items-center text-discord-muted hover:text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Tabs (solo PC; en móvil están en la barra inferior) -->
+      <nav aria-label="Secciones del manual" class="hidden md:flex mt-4 -mb-4 items-center gap-1.5 overflow-x-auto no-scrollbar">
         <button data-tab="guia" class="tab-btn active-tab group flex items-center gap-2 px-4 py-3 text-sm font-semibold rounded-t-xl border-b-2 border-discord-blurple bg-discord-base text-white whitespace-nowrap transition-all">
-          <span>📖</span>
-          <span>Guía Rápida</span>
+          <span>📖</span><span>Guía Rápida</span>
         </button>
         <button data-tab="sala" class="tab-btn group flex items-center gap-2 px-4 py-3 text-sm font-semibold rounded-t-xl border-b-2 border-transparent text-discord-muted hover:text-white hover:bg-discord-base/50 whitespace-nowrap transition-all">
-          <span>🎭</span>
-          <span>Sala de Rol</span>
+          <span>🎭</span><span>Sala de Rol</span>
         </button>
         <button data-tab="stats" class="tab-btn group flex items-center gap-2 px-4 py-3 text-sm font-semibold rounded-t-xl border-b-2 border-transparent text-discord-muted hover:text-white hover:bg-discord-base/50 whitespace-nowrap transition-all">
-          <span>📊</span>
-          <span>Stats y Progresión</span>
+          <span>📊</span><span>Stats y Progresión</span>
         </button>
         <button data-tab="combate" class="tab-btn group flex items-center gap-2 px-4 py-3 text-sm font-semibold rounded-t-xl border-b-2 border-transparent text-discord-muted hover:text-white hover:bg-discord-base/50 whitespace-nowrap transition-all">
-          <span>⚔️</span>
-          <span>Combate y PvP</span>
+          <span>⚔️</span><span>Combate y PvP</span>
         </button>
         <button data-tab="estados" class="tab-btn group flex items-center gap-2 px-4 py-3 text-sm font-semibold rounded-t-xl border-b-2 border-transparent text-discord-muted hover:text-white hover:bg-discord-base/50 whitespace-nowrap transition-all">
-          <span>📋</span>
-          <span>Estados</span>
+          <span>📋</span><span>Estados</span>
         </button>
         <button data-tab="comandos" class="tab-btn group flex items-center gap-2 px-4 py-3 text-sm font-semibold rounded-t-xl border-b-2 border-transparent text-discord-muted hover:text-white hover:bg-discord-base/50 whitespace-nowrap transition-all">
-          <span>🛠️</span>
-          <span>Comandos</span>
-          <span id="cmd-badge-count" class="ml-1 px-1.5 py-0.2 text-xs rounded-full bg-discord-darkest text-discord-muted">36</span>
+          <span>🛠️</span><span>Comandos</span>
+          <span id="cmd-badge-count-desktop" class="ml-1 px-1.5 py-0.2 text-xs rounded-full bg-discord-darkest text-discord-muted">36</span>
         </button>
       </nav>
     </div>
   </header>
 
-  <!-- Contenedor Principal -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-8 pb-28 md:pb-8">
 
-    <!-- ========================================================= -->
-    <!-- PESTAÑA 1: GUÍA RÁPIDA                                    -->
-    <!-- ========================================================= -->
-    <section id="tab-guia" class="tab-panel tab-content-active space-y-8">
-      <div class="bg-gradient-to-r from-discord-darker to-discord-base p-6 rounded-2xl border border-discord-light shadow-md">
-        <h2 class="text-2xl font-bold text-white flex items-center gap-2.5">
+    <!-- ===== PESTAÑA 1: GUÍA RÁPIDA ===== -->
+    <section id="tab-guia" class="tab-panel tab-content-active space-y-5 sm:space-y-8">
+      <div class="bg-gradient-to-r from-discord-darker to-discord-base p-4 sm:p-6 rounded-2xl border border-discord-light shadow-md">
+        <h2 class="text-lg sm:text-2xl font-bold text-white flex items-center gap-2.5">
           <span>📖</span> GUÍA RÁPIDA: CÓMO EMPEZAR
         </h2>
         <p class="text-discord-muted mt-1 text-sm sm:text-base">
@@ -198,71 +184,51 @@
         </p>
       </div>
 
-      <!-- Paso 1: Creación de Personaje -->
+      <!-- Paso 1 -->
       <div class="bg-discord-darker rounded-2xl border border-discord-light overflow-hidden shadow-lg">
-        <div class="bg-discord-base px-6 py-4 border-b border-discord-light flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-3">
-            <span class="w-8 h-8 rounded-xl bg-discord-blurple text-white font-bold flex items-center justify-center text-sm">1</span>
-            <h3 class="text-lg sm:text-xl font-bold text-white">Paso 1: Crea tu personaje (<code class="font-mono text-indigo-300 bg-discord-darkest px-2 py-0.5 rounded-lg">!registro</code>)</h3>
+        <div class="bg-discord-base px-4 sm:px-6 py-3.5 sm:py-4 border-b border-discord-light flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-discord-blurple text-white font-bold flex items-center justify-center text-xs sm:text-sm shrink-0">1</span>
+            <h3 class="text-base sm:text-xl font-bold text-white leading-tight">Paso 1: Crea tu personaje <code class="font-mono text-indigo-300 bg-discord-darkest px-1.5 py-0.5 rounded-lg text-sm">!registro</code></h3>
           </div>
-          <button onclick="copyText('!registro')" class="text-xs font-semibold bg-discord-darkest hover:bg-discord-hover text-discord-text px-3 py-1.5 rounded-lg border border-discord-light flex items-center gap-1.5 transition">
+          <button onclick="copyText('!registro')" class="w-full sm:w-auto text-xs font-semibold bg-discord-darkest hover:bg-discord-hover text-discord-text px-3 py-2 sm:py-1.5 rounded-lg border border-discord-light flex items-center justify-center gap-1.5 transition">
             <span>Copiar !registro</span>
           </button>
         </div>
 
-        <div class="p-6 space-y-5">
-          <div class="bg-discord-base/70 border-l-4 border-discord-blurple p-4 rounded-r-xl text-sm sm:text-base">
-            Ve al canal <span class="font-mono text-indigo-300 bg-discord-blurple/15 px-1.5 py-0.5 rounded">〘🔧〙𝑅𝑒𝑔𝑖𝑠𝑡𝑟𝑜𝑠</span> y escribe <code class="font-mono text-amber-300 bg-discord-darkest px-1.5 py-0.5 rounded">!registro</code> <strong>adjuntando la imagen de tu personaje en el mismo mensaje</strong>. El bot abrirá un asistente interactivo paso a paso:
+        <div class="p-4 sm:p-6 space-y-4 sm:space-y-5">
+          <div class="bg-discord-base/70 border-l-4 border-discord-blurple p-3.5 sm:p-4 rounded-r-xl text-sm sm:text-base">
+            Ve al canal <span class="font-mono text-indigo-300 bg-discord-blurple/15 px-1.5 py-0.5 rounded break-all">〘🔧〙𝑅𝑒𝑔𝑖𝑠𝑡𝑟𝑜𝑠</span> y escribe <code class="font-mono text-amber-300 bg-discord-darkest px-1.5 py-0.5 rounded">!registro</code> <strong>adjuntando la imagen de tu personaje en el mismo mensaje</strong>. El bot abrirá un asistente interactivo paso a paso:
           </div>
 
-          <!-- 5 Subpasos del Asistente -->
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            <!-- Subpaso 1 -->
-            <div class="bg-discord-base p-4 rounded-xl border border-discord-light hover:border-discord-blurple/60 transition">
-              <div class="flex items-center gap-2 mb-2">
-                <span class="px-2 py-0.5 rounded-md bg-discord-blurple/20 text-indigo-300 text-xs font-bold">1. Identidad</span>
-              </div>
-              <p class="text-sm text-discord-text leading-relaxed">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+            <div class="bg-discord-base p-3.5 sm:p-4 rounded-xl border border-discord-light hover:border-discord-blurple/60 transition">
+              <span class="px-2 py-0.5 rounded-md bg-discord-blurple/20 text-indigo-300 text-xs font-bold">1. Identidad</span>
+              <p class="text-sm text-discord-text leading-relaxed mt-2">
                 Pulsa <span class="inline-flex items-center gap-1 bg-discord-light px-2 py-0.5 rounded text-xs font-semibold text-white">⚙️ Editar</span> para definir <strong>Nombre, Prefijo</strong> (ej. <code class="text-amber-300">goku:</code>), <strong>Estatura, Raza y Lore</strong>. Luego pulsa <span class="inline-flex items-center gap-1 bg-discord-green px-2 py-0.5 rounded text-xs font-semibold text-white">⏩ Avanzar</span>.
               </p>
             </div>
-
-            <!-- Subpaso 2 -->
-            <div class="bg-discord-base p-4 rounded-xl border border-discord-light hover:border-discord-blurple/60 transition">
-              <div class="flex items-center gap-2 mb-2">
-                <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-xs font-bold">2. Cualidades Físicas (5 pts)</span>
-              </div>
-              <p class="text-sm text-discord-text leading-relaxed">
+            <div class="bg-discord-base p-3.5 sm:p-4 rounded-xl border border-discord-light hover:border-discord-blurple/60 transition">
+              <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-xs font-bold">2. Cualidades Físicas (5 pts)</span>
+              <p class="text-sm text-discord-text leading-relaxed mt-2">
                 Reparte <strong>5 puntos</strong> entre tus <strong>5 stats base</strong> (<strong>HP inicia en 50</strong>, los demás en <strong>0</strong>).
               </p>
             </div>
-
-            <!-- Subpaso 3 -->
-            <div class="bg-discord-base p-4 rounded-xl border border-discord-light hover:border-discord-blurple/60 transition">
-              <div class="flex items-center gap-2 mb-2">
-                <span class="px-2 py-0.5 rounded-md bg-purple-500/20 text-purple-300 text-xs font-bold">3. Habilidades Innatas (20 pts)</span>
-              </div>
-              <p class="text-sm text-discord-text leading-relaxed">
+            <div class="bg-discord-base p-3.5 sm:p-4 rounded-xl border border-discord-light hover:border-discord-blurple/60 transition">
+              <span class="px-2 py-0.5 rounded-md bg-purple-500/20 text-purple-300 text-xs font-bold">3. Habilidades Innatas (20 pts)</span>
+              <p class="text-sm text-discord-text leading-relaxed mt-2">
                 Elige las habilidades en las que tu personaje empieza con ventaja inicial.
               </p>
             </div>
-
-            <!-- Subpaso 4 -->
-            <div class="bg-discord-base p-4 rounded-xl border border-discord-light hover:border-discord-blurple/60 transition">
-              <div class="flex items-center gap-2 mb-2">
-                <span class="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 text-xs font-bold">4. Especialización</span>
-              </div>
-              <p class="text-sm text-discord-text leading-relaxed">
+            <div class="bg-discord-base p-3.5 sm:p-4 rounded-xl border border-discord-light hover:border-discord-blurple/60 transition">
+              <span class="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 text-xs font-bold">4. Especialización</span>
+              <p class="text-sm text-discord-text leading-relaxed mt-2">
                 Ajusta multiplicadores de aprendizaje (<code class="text-amber-300">x0.5</code>, <code class="text-amber-300">x1.5</code>, etc.) hasta que el balance quede en <strong>0 (Equilibrado)</strong>.
               </p>
             </div>
-
-            <!-- Subpaso 5 -->
-            <div class="bg-discord-base p-4 rounded-xl border border-discord-light hover:border-discord-blurple/60 transition md:col-span-2 lg:col-span-2">
-              <div class="flex items-center gap-2 mb-2">
-                <span class="px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-300 text-xs font-bold">5. Vinculación</span>
-              </div>
-              <p class="text-sm text-discord-text leading-relaxed">
+            <div class="bg-discord-base p-3.5 sm:p-4 rounded-xl border border-discord-light hover:border-discord-blurple/60 transition sm:col-span-2 lg:col-span-2">
+              <span class="px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-300 text-xs font-bold">5. Vinculación</span>
+              <p class="text-sm text-discord-text leading-relaxed mt-2">
                 Elige qué habilidad potenciará cada uno de tus <strong>4 stats de combate</strong>: <span class="text-sky-300 font-medium">Reflejos</span>, <span class="text-amber-300 font-medium">Eficacia</span>, <span class="text-emerald-300 font-medium">Resistencia</span> y <span class="text-rose-300 font-medium">Letalidad</span>.
               </p>
             </div>
@@ -270,26 +236,26 @@
         </div>
       </div>
 
-      <!-- Paso 2: Entra a una Historia -->
+      <!-- Paso 2 -->
       <div class="bg-discord-darker rounded-2xl border border-discord-light overflow-hidden shadow-lg">
-        <div class="bg-discord-base px-6 py-4 border-b border-discord-light flex items-center gap-3">
-          <span class="w-8 h-8 rounded-xl bg-discord-blurple text-white font-bold flex items-center justify-center text-sm">2</span>
-          <h3 class="text-lg sm:text-xl font-bold text-white">Paso 2: Entra a una historia</h3>
+        <div class="bg-discord-base px-4 sm:px-6 py-3.5 sm:py-4 border-b border-discord-light flex items-center gap-2.5 sm:gap-3">
+          <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-discord-blurple text-white font-bold flex items-center justify-center text-xs sm:text-sm shrink-0">2</span>
+          <h3 class="text-base sm:text-xl font-bold text-white">Paso 2: Entra a una historia</h3>
         </div>
-        <div class="p-6 space-y-4 text-sm sm:text-base">
+        <div class="p-4 sm:p-6 space-y-4 text-sm sm:text-base">
           <p class="text-discord-text">
-            Revisa el canal <span class="font-mono text-indigo-300 bg-discord-blurple/15 px-1.5 py-0.5 rounded">〘📖〙𝕃𝕖𝕘𝕖𝕟𝕕𝕤</span> para ver qué salas de <strong>Roleplays Activos</strong> están abiertas (o pasa por <span class="font-mono text-indigo-300 bg-discord-blurple/15 px-1.5 py-0.5 rounded">🍻〙𝑻𝒂𝒃𝒆𝒓𝒏𝒂</span> para rolear libremente).
+            Revisa el canal <span class="font-mono text-indigo-300 bg-discord-blurple/15 px-1.5 py-0.5 rounded break-all">〘📖〙𝕃𝕖𝕘𝕖𝕟𝕕𝕤</span> para ver qué salas de <strong>Roleplays Activos</strong> están abiertas (o pasa por <span class="font-mono text-indigo-300 bg-discord-blurple/15 px-1.5 py-0.5 rounded break-all">🍻〙𝑻𝒂𝒃𝒆𝒓𝒏𝒂</span> para rolear libremente).
           </p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="bg-discord-base p-4 rounded-xl border border-discord-light flex items-start gap-3">
-              <span class="text-2xl">🔼</span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+            <div class="bg-discord-base p-3.5 sm:p-4 rounded-xl border border-discord-light flex items-start gap-3">
+              <span class="text-2xl shrink-0">🔼</span>
               <div>
                 <h4 class="font-bold text-white">Unirse a la sala</h4>
                 <p class="text-sm text-discord-muted mt-0.5">Dentro de una sala activa, busca el menú principal del bot y pulsa <strong class="text-white">🔼 (Unirse)</strong>.</p>
               </div>
             </div>
-            <div class="bg-discord-base p-4 rounded-xl border border-discord-light flex items-start gap-3">
-              <span class="text-2xl">🚪</span>
+            <div class="bg-discord-base p-3.5 sm:p-4 rounded-xl border border-discord-light flex items-start gap-3">
+              <span class="text-2xl shrink-0">🚪</span>
               <div>
                 <h4 class="font-bold text-white">Salirse de la sala</h4>
                 <p class="text-sm text-discord-muted mt-0.5">Si quieres salir de la sala en cualquier momento, pulsa <strong class="text-white">🚪 (Salirse)</strong>.</p>
@@ -299,141 +265,124 @@
         </div>
       </div>
 
-      <!-- Paso 3: Formato de Rol y Tupper -->
+      <!-- Paso 3 -->
       <div class="bg-discord-darker rounded-2xl border border-discord-light overflow-hidden shadow-lg">
-        <div class="bg-discord-base px-6 py-4 border-b border-discord-light flex items-center gap-3">
-          <span class="w-8 h-8 rounded-xl bg-discord-blurple text-white font-bold flex items-center justify-center text-sm">3</span>
-          <h3 class="text-lg sm:text-xl font-bold text-white">Paso 3: Cómo hablar y escribir en rol (Tupper & Formato)</h3>
+        <div class="bg-discord-base px-4 sm:px-6 py-3.5 sm:py-4 border-b border-discord-light flex items-center gap-2.5 sm:gap-3">
+          <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-discord-blurple text-white font-bold flex items-center justify-center text-xs sm:text-sm shrink-0">3</span>
+          <h3 class="text-base sm:text-xl font-bold text-white leading-tight">Paso 3: Cómo hablar y escribir en rol (Tupper & Formato)</h3>
         </div>
-        <div class="p-6 space-y-5">
+        <div class="p-4 sm:p-6 space-y-4 sm:space-y-5">
           <p class="text-sm sm:text-base text-discord-text">
             Una vez dentro de la sala, escribe normal y el bot reenviará tu mensaje con el nombre y avatar de tu personaje. Usa los siguientes símbolos al escribir:
           </p>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
             <!-- Acciones -->
-            <div class="bg-discord-base p-4 rounded-xl border border-discord-light flex flex-col justify-between gap-3">
-              <div>
-                <div class="flex items-center justify-between mb-1">
-                  <span class="font-bold text-white">🎭 Acciones</span>
-                  <code class="text-xs font-mono bg-discord-darkest text-amber-300 px-2 py-0.5 rounded">texto**</code>
-                </div>
-                <p class="text-xs sm:text-sm text-discord-muted">Termina la línea con <code class="text-amber-300">**</code> (se convierte en cita cursiva).</p>
+            <div class="bg-discord-base p-3.5 sm:p-4 rounded-xl border border-discord-light flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-white text-sm sm:text-base">🎭 Acciones</span>
+                <code class="text-xs font-mono bg-discord-darkest text-amber-300 px-2 py-0.5 rounded shrink-0">texto**</code>
               </div>
-              <div class="bg-discord-darkest p-3 rounded-lg flex items-center justify-between gap-2 border border-discord-light/50">
-                <code class="text-xs font-mono text-discord-text">Camina hacia la puerta**</code>
-                <button onclick="copyText('Camina hacia la puerta**')" class="text-xs bg-discord-light hover:bg-discord-blurple text-white px-2.5 py-1 rounded-md transition shrink-0">Copiar</button>
+              <p class="text-xs sm:text-sm text-discord-muted">Termina la línea con <code class="text-amber-300">**</code> (se convierte en cita cursiva).</p>
+              <div class="bg-discord-darkest p-3 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-2 border border-discord-light/50">
+                <code class="text-xs font-mono text-discord-text break-all">Camina hacia la puerta**</code>
+                <button onclick="copyText('Camina hacia la puerta**')" class="w-full sm:w-auto text-xs bg-discord-light hover:bg-discord-blurple text-white px-2.5 py-1.5 sm:py-1 rounded-md transition shrink-0">Copiar</button>
               </div>
             </div>
 
             <!-- Diálogos -->
-            <div class="bg-discord-base p-4 rounded-xl border border-discord-light flex flex-col justify-between gap-3">
-              <div>
-                <div class="flex items-center justify-between mb-1">
-                  <span class="font-bold text-white">💬 Diálogos</span>
-                  <code class="text-xs font-mono bg-discord-darkest text-emerald-300 px-2 py-0.5 rounded">texto normal</code>
-                </div>
-                <p class="text-xs sm:text-sm text-discord-muted">Escribe texto normal sin símbolos al final (el bot le pondrá guion y comillas automáticamente).</p>
+            <div class="bg-discord-base p-3.5 sm:p-4 rounded-xl border border-discord-light flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-white text-sm sm:text-base">💬 Diálogos</span>
+                <code class="text-xs font-mono bg-discord-darkest text-emerald-300 px-2 py-0.5 rounded shrink-0">texto normal</code>
               </div>
-              <div class="bg-discord-darkest p-3 rounded-lg flex items-center justify-between gap-2 border border-discord-light/50">
-                <code class="text-xs font-mono text-discord-text">¿Quién anda ahí?</code>
-                <button onclick="copyText('¿Quién anda ahí?')" class="text-xs bg-discord-light hover:bg-discord-blurple text-white px-2.5 py-1 rounded-md transition shrink-0">Copiar</button>
+              <p class="text-xs sm:text-sm text-discord-muted">Escribe texto normal sin símbolos al final (el bot le pondrá guion y comillas automáticamente).</p>
+              <div class="bg-discord-darkest p-3 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-2 border border-discord-light/50">
+                <code class="text-xs font-mono text-discord-text break-all">¿Quién anda ahí?</code>
+                <button onclick="copyText('¿Quién anda ahí?')" class="w-full sm:w-auto text-xs bg-discord-light hover:bg-discord-blurple text-white px-2.5 py-1.5 sm:py-1 rounded-md transition shrink-0">Copiar</button>
               </div>
             </div>
 
-            <!-- Pensamientos / Código -->
-            <div class="bg-discord-base p-4 rounded-xl border border-discord-light flex flex-col justify-between gap-3">
-              <div>
-                <div class="flex items-center justify-between mb-1">
-                  <span class="font-bold text-white">💭 Pensamientos / Narrativo</span>
-                  <code class="text-xs font-mono bg-discord-darkest text-sky-300 px-2 py-0.5 rounded">texto++</code>
-                </div>
-                <p class="text-xs sm:text-sm text-discord-muted">Termina la línea con <code class="text-sky-300">++</code>.</p>
+            <!-- Pensamientos -->
+            <div class="bg-discord-base p-3.5 sm:p-4 rounded-xl border border-discord-light flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-white text-sm sm:text-base">💭 Pensamientos / Narrativo</span>
+                <code class="text-xs font-mono bg-discord-darkest text-sky-300 px-2 py-0.5 rounded shrink-0">texto++</code>
               </div>
-              <div class="bg-discord-darkest p-3 rounded-lg flex items-center justify-between gap-2 border border-discord-light/50">
-                <code class="text-xs font-mono text-discord-text">Debo tener cuidado con esa trampa++</code>
-                <button onclick="copyText('Debo tener cuidado con esa trampa++')" class="text-xs bg-discord-light hover:bg-discord-blurple text-white px-2.5 py-1 rounded-md transition shrink-0">Copiar</button>
+              <p class="text-xs sm:text-sm text-discord-muted">Termina la línea con <code class="text-sky-300">++</code>.</p>
+              <div class="bg-discord-darkest p-3 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-2 border border-discord-light/50">
+                <code class="text-xs font-mono text-discord-text break-all">Debo tener cuidado con esa trampa++</code>
+                <button onclick="copyText('Debo tener cuidado con esa trampa++')" class="w-full sm:w-auto text-xs bg-discord-light hover:bg-discord-blurple text-white px-2.5 py-1.5 sm:py-1 rounded-md transition shrink-0">Copiar</button>
               </div>
             </div>
 
-            <!-- Off-rol / Susurros -->
-            <div class="bg-discord-base p-4 rounded-xl border border-discord-light flex flex-col justify-between gap-3">
-              <div>
-                <div class="flex items-center justify-between mb-1">
-                  <span class="font-bold text-white">🤫 Off-rol / Susurros</span>
-                  <code class="text-xs font-mono bg-discord-darkest text-purple-300 px-2 py-0.5 rounded">mensaje//</code>
-                </div>
-                <p class="text-xs sm:text-sm text-discord-muted">Termina el mensaje con <code class="text-purple-300">//</code> (se ocultará en spoiler <code class="text-discord-text">||...||</code> y no contará para el avance de turnos).</p>
+            <!-- Off-rol -->
+            <div class="bg-discord-base p-3.5 sm:p-4 rounded-xl border border-discord-light flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-white text-sm sm:text-base">🤫 Off-rol / Susurros</span>
+                <code class="text-xs font-mono bg-discord-darkest text-purple-300 px-2 py-0.5 rounded shrink-0">mensaje//</code>
               </div>
-              <div class="bg-discord-darkest p-3 rounded-lg flex items-center justify-between gap-2 border border-discord-light/50">
-                <code class="text-xs font-mono text-discord-text">Ya vuelvo, voy por agua//</code>
-                <button onclick="copyText('Ya vuelvo, voy por agua//')" class="text-xs bg-discord-light hover:bg-discord-blurple text-white px-2.5 py-1 rounded-md transition shrink-0">Copiar</button>
+              <p class="text-xs sm:text-sm text-discord-muted">Termina el mensaje con <code class="text-purple-300">//</code> (se ocultará en spoiler <code class="text-discord-text">||...||</code> y no contará para el avance de turnos).</p>
+              <div class="bg-discord-darkest p-3 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-2 border border-discord-light/50">
+                <code class="text-xs font-mono text-discord-text break-all">Ya vuelvo, voy por agua//</code>
+                <button onclick="copyText('Ya vuelvo, voy por agua//')" class="w-full sm:w-auto text-xs bg-discord-light hover:bg-discord-blurple text-white px-2.5 py-1.5 sm:py-1 rounded-md transition shrink-0">Copiar</button>
               </div>
             </div>
 
-            <!-- Hablar con otro personaje -->
-            <div class="bg-discord-base p-4 rounded-xl border border-discord-light flex flex-col justify-between gap-3">
-              <div>
-                <div class="flex items-center justify-between mb-1">
-                  <span class="font-bold text-white">👥 Hablar con otro personaje</span>
-                  <code class="text-xs font-mono bg-discord-darkest text-rose-300 px-2 py-0.5 rounded">prefijo: texto</code>
-                </div>
-                <p class="text-xs sm:text-sm text-discord-muted">Escribe su prefijo al inicio (ej. <code class="text-rose-300">vegeta: ¡Insecto!</code>).</p>
+            <!-- Hablar con otro -->
+            <div class="bg-discord-base p-3.5 sm:p-4 rounded-xl border border-discord-light flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-white text-sm sm:text-base">👥 Hablar con otro personaje</span>
+                <code class="text-xs font-mono bg-discord-darkest text-rose-300 px-2 py-0.5 rounded shrink-0">prefijo: texto</code>
               </div>
-              <div class="bg-discord-darkest p-3 rounded-lg flex items-center justify-between gap-2 border border-discord-light/50">
-                <code class="text-xs font-mono text-discord-text">vegeta: ¡Insecto!</code>
-                <button onclick="copyText('vegeta: ¡Insecto!')" class="text-xs bg-discord-light hover:bg-discord-blurple text-white px-2.5 py-1 rounded-md transition shrink-0">Copiar</button>
+              <p class="text-xs sm:text-sm text-discord-muted">Escribe su prefijo al inicio (ej. <code class="text-rose-300">vegeta: ¡Insecto!</code>).</p>
+              <div class="bg-discord-darkest p-3 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-2 border border-discord-light/50">
+                <code class="text-xs font-mono text-discord-text break-all">vegeta: ¡Insecto!</code>
+                <button onclick="copyText('vegeta: ¡Insecto!')" class="w-full sm:w-auto text-xs bg-discord-light hover:bg-discord-blurple text-white px-2.5 py-1.5 sm:py-1 rounded-md transition shrink-0">Copiar</button>
               </div>
             </div>
 
-            <!-- Fijar un personaje -->
-            <div class="bg-discord-base p-4 rounded-xl border border-discord-light flex flex-col justify-between gap-3">
-              <div>
-                <div class="flex items-center justify-between mb-1">
-                  <span class="font-bold text-white">📌 Fijar un personaje</span>
-                  <code class="text-xs font-mono bg-discord-darkest text-indigo-300 px-2 py-0.5 rounded">!!prefijo / !!off</code>
-                </div>
-                <p class="text-xs sm:text-sm text-discord-muted">Escribe <code class="text-indigo-300">!!prefijo</code> (ej. <code class="text-indigo-300">!!vegeta</code>) para hablar siempre con él. Usa <code class="text-indigo-300">!!off</code> para desfijarlo y hablar normal.</p>
+            <!-- Fijar personaje -->
+            <div class="bg-discord-base p-3.5 sm:p-4 rounded-xl border border-discord-light flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-white text-sm sm:text-base">📌 Fijar un personaje</span>
+                <code class="text-xs font-mono bg-discord-darkest text-indigo-300 px-2 py-0.5 rounded shrink-0">!!prefijo / !!off</code>
               </div>
-              <div class="bg-discord-darkest p-3 rounded-lg flex items-center justify-between gap-2 border border-discord-light/50">
-                <code class="text-xs font-mono text-discord-text">!!vegeta</code>
-                <div class="flex gap-1.5 shrink-0">
-                  <button onclick="copyText('!!vegeta')" class="text-xs bg-discord-light hover:bg-discord-blurple text-white px-2.5 py-1 rounded-md transition">!!vegeta</button>
-                  <button onclick="copyText('!!off')" class="text-xs bg-discord-light hover:bg-discord-red text-white px-2.5 py-1 rounded-md transition">!!off</button>
+              <p class="text-xs sm:text-sm text-discord-muted">Escribe <code class="text-indigo-300">!!prefijo</code> (ej. <code class="text-indigo-300">!!vegeta</code>) para hablar siempre con él. Usa <code class="text-indigo-300">!!off</code> para desfijarlo y hablar normal.</p>
+              <div class="bg-discord-darkest p-3 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-2 border border-discord-light/50">
+                <code class="text-xs font-mono text-discord-text break-all">!!vegeta</code>
+                <div class="flex gap-1.5 w-full sm:w-auto shrink-0">
+                  <button onclick="copyText('!!vegeta')" class="flex-1 sm:flex-none text-xs bg-discord-light hover:bg-discord-blurple text-white px-2.5 py-1.5 sm:py-1 rounded-md transition">!!vegeta</button>
+                  <button onclick="copyText('!!off')" class="flex-1 sm:flex-none text-xs bg-discord-light hover:bg-discord-red text-white px-2.5 py-1.5 sm:py-1 rounded-md transition">!!off</button>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Acotación: Múltiples personajes/NPCs en un mismo mensaje -->
-          <div class="bg-discord-base/70 border-l-4 border-discord-blurple p-4 rounded-r-xl text-sm sm:text-base">
+          <div class="bg-discord-base/70 border-l-4 border-discord-blurple p-3.5 sm:p-4 rounded-r-xl text-sm sm:text-base">
             <p class="text-discord-text leading-relaxed mb-2">
               Si escribes en un mismo mensaje hablando como <strong>múltiples personajes o NPCs</strong>, el bot enviará automáticamente el diálogo de cada uno por separado, en orden:
             </p>
-            <div class="bg-discord-darkest p-3 rounded-lg border border-discord-light/50">
-              <code class="text-xs font-mono text-discord-text block">Freezer: Insectos los voy a matar!!</code>
-              <code class="text-xs font-mono text-discord-text block">Goku: ya basta Freezer 😡</code>
-              <code class="text-xs font-mono text-discord-text block">Krilin: GOKUUUU AHHH!! *(explota)*</code>
+            <div class="bg-discord-darkest p-3 rounded-lg border border-discord-light/50 overflow-x-auto">
+              <code class="text-xs font-mono text-discord-text block whitespace-nowrap">Freezer: Insectos los voy a matar!!</code>
+              <code class="text-xs font-mono text-discord-text block whitespace-nowrap">Goku: ya basta Freezer 😡</code>
+              <code class="text-xs font-mono text-discord-text block whitespace-nowrap">Krilin: GOKUUUU AHHH!! *(explota)*</code>
             </div>
           </div>
 
-          <!-- Acotación: desactivar formatos automáticos -->
-          <div class="bg-discord-base/70 border-l-4 border-discord-blurple p-4 rounded-r-xl text-sm sm:text-base mt-4">
+          <div class="bg-discord-base/70 border-l-4 border-discord-blurple p-3.5 sm:p-4 rounded-r-xl text-sm sm:text-base">
             <p class="text-discord-text leading-relaxed">
-              Si prefieres implementar tus propios formatos, puedes usar <code class="font-mono text-indigo-300 bg-discord-darkest px-1.5 py-0.5 rounded">/formado desactivar</code> para que los formatos automáticos de acciones, pensamientos y diálogos queden desactivados.
+              Si prefieres implementar tus propios formatos, puedes usar <code class="font-mono text-indigo-300 bg-discord-darkest px-1.5 py-0.5 rounded break-all">/formado desactivar</code> para que los formatos automáticos de acciones, pensamientos y diálogos queden desactivados.
             </p>
           </div>
-
         </div>
       </div>
     </section>
 
-    <!-- ========================================================= -->
-    <!-- PESTAÑA 2: BOTONES DE LA SALA DE ROL                      -->
-    <!-- ========================================================= -->
-    <section id="tab-sala" class="tab-panel hidden space-y-8">
-      <div class="bg-gradient-to-r from-discord-darker to-discord-base p-6 rounded-2xl border border-discord-light shadow-md">
-        <h2 class="text-2xl font-bold text-white flex items-center gap-2.5">
+    <!-- ===== PESTAÑA 2: SALA DE ROL ===== -->
+    <section id="tab-sala" class="tab-panel hidden space-y-5 sm:space-y-8">
+      <div class="bg-gradient-to-r from-discord-darker to-discord-base p-4 sm:p-6 rounded-2xl border border-discord-light shadow-md">
+        <h2 class="text-lg sm:text-2xl font-bold text-white flex items-center gap-2.5">
           <span>🎭</span> BOTONES DE LA SALA DE ROL
         </h2>
         <p class="text-discord-muted mt-1 text-sm sm:text-base">
@@ -441,57 +390,51 @@
         </p>
       </div>
 
-      <!-- Simulador Visual del Panel de Botones de Discord -->
-      <div class="bg-discord-darker p-6 rounded-2xl border border-discord-light shadow-lg">
-        <div class="flex items-start gap-3.5 max-w-3xl">
-          <div class="w-10 h-10 rounded-full bg-discord-blurple flex items-center justify-center font-bold text-white shrink-0 shadow">
-            🤖
-          </div>
-          <div class="flex-1 space-y-3">
-            <div class="flex items-center gap-2">
-              <span class="font-bold text-white">Legend of Gods and Demons</span>
+      <div class="bg-discord-darker p-4 sm:p-6 rounded-2xl border border-discord-light shadow-lg">
+        <div class="flex items-start gap-3 sm:gap-3.5 max-w-3xl">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-discord-blurple flex items-center justify-center font-bold text-white shrink-0 shadow">🤖</div>
+          <div class="flex-1 min-w-0 space-y-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-bold text-white text-sm sm:text-base">Legend of Gods and Demons</span>
               <span class="bg-discord-blurple text-white text-[10px] font-bold px-1.5 py-0.5 rounded uppercase">APP</span>
               <span class="text-xs text-discord-muted">Panel de Sala Activa</span>
             </div>
 
-            <!-- Embed estilo Discord -->
-            <div class="bg-discord-base border-l-4 border-discord-blurple rounded-r-xl p-4 space-y-2">
+            <div class="bg-discord-base border-l-4 border-discord-blurple rounded-r-xl p-3.5 sm:p-4 space-y-2">
               <p class="text-sm font-bold text-white">Control de Escena y Turnos</p>
               <p id="panel-preview-desc" class="text-xs sm:text-sm text-discord-text">
                 Haz clic en cualquiera de los botones inferiores para inspeccionar cómo afecta a los permisos y al flujo de la sala.
               </p>
             </div>
 
-            <!-- Fila 1: Botones de Jugadores -->
-            <div class="space-y-1.5">
+            <div class="space-y-2">
               <span class="text-[11px] uppercase tracking-wider font-bold text-discord-muted">Controles de Jugadores</span>
-              <div class="flex flex-wrap gap-2">
-                <button onclick="highlightRoleBtn('Unirse / Salirse', '🔼 Unirse / 🚪 Salirse: Entra o abandona la sala activa (bloquea/desbloquea tu permiso de escritura automáticamente).')" class="discord-btn bg-discord-green hover:bg-discord-greenHover text-white text-xs sm:text-sm font-medium px-3.5 py-2 rounded-lg flex items-center gap-1.5 shadow">
+              <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
+                <button onclick="highlightRoleBtn('Unirse / Salirse', '🔼 Unirse / 🚪 Salirse: Entra o abandona la sala activa (bloquea/desbloquea tu permiso de escritura automáticamente).')" class="discord-btn bg-discord-green hover:bg-discord-greenHover text-white text-xs sm:text-sm font-medium px-3 py-2.5 sm:px-3.5 sm:py-2 rounded-lg flex items-center justify-center gap-1.5 shadow">
                   <span>🔼</span><span>Unirse</span>
                 </button>
-                <button onclick="highlightRoleBtn('Unirse / Salirse', '🔼 Unirse / 🚪 Salirse: Entra o abandona la sala activa (bloquea/desbloquea tu permiso de escritura automáticamente).')" class="discord-btn bg-discord-red hover:bg-discord-redHover text-white text-xs sm:text-sm font-medium px-3.5 py-2 rounded-lg flex items-center gap-1.5 shadow">
+                <button onclick="highlightRoleBtn('Unirse / Salirse', '🔼 Unirse / 🚪 Salirse: Entra o abandona la sala activa (bloquea/desbloquea tu permiso de escritura automáticamente).')" class="discord-btn bg-discord-red hover:bg-discord-redHover text-white text-xs sm:text-sm font-medium px-3 py-2.5 sm:px-3.5 sm:py-2 rounded-lg flex items-center justify-center gap-1.5 shadow">
                   <span>🚪</span><span>Salirse</span>
                 </button>
-                <button onclick="highlightRoleBtn('Pedir Hablar', '🖐💬 Pedir Hablar: Solicita permiso al Narrador para intervenir con un mensaje cuando el turno está bloqueado.')" class="discord-btn bg-discord-light hover:bg-discord-hover text-white text-xs sm:text-sm font-medium px-3.5 py-2 rounded-lg flex items-center gap-1.5 shadow">
+                <button onclick="highlightRoleBtn('Pedir Hablar', '🖐💬 Pedir Hablar: Solicita permiso al Narrador para intervenir con un mensaje cuando el turno está bloqueado.')" class="discord-btn bg-discord-light hover:bg-discord-hover text-white text-xs sm:text-sm font-medium px-3 py-2.5 sm:px-3.5 sm:py-2 rounded-lg flex items-center justify-center gap-1.5 shadow">
                   <span>🖐💬</span><span>Pedir Hablar</span>
                 </button>
-                <button onclick="highlightRoleBtn('Pedir Dado', '🖐🎲 Pedir Dado: Solicita permiso al Narrador para lanzar una tirada (/accion o /ataque) fuera de tu turno.')" class="discord-btn bg-discord-light hover:bg-discord-hover text-white text-xs sm:text-sm font-medium px-3.5 py-2 rounded-lg flex items-center gap-1.5 shadow">
+                <button onclick="highlightRoleBtn('Pedir Dado', '🖐🎲 Pedir Dado: Solicita permiso al Narrador para lanzar una tirada (/accion o /ataque) fuera de tu turno.')" class="discord-btn bg-discord-light hover:bg-discord-hover text-white text-xs sm:text-sm font-medium px-3 py-2.5 sm:px-3.5 sm:py-2 rounded-lg flex items-center justify-center gap-1.5 shadow">
                   <span>🖐🎲</span><span>Pedir Dado</span>
                 </button>
               </div>
             </div>
 
-            <!-- Fila 2: Botones del Narrador -->
-            <div class="space-y-1.5 pt-2">
+            <div class="space-y-2 pt-2">
               <span class="text-[11px] uppercase tracking-wider font-bold text-amber-400">Exclusivos del Narrador / DM</span>
-              <div class="flex flex-wrap gap-2">
-                <button onclick="highlightRoleBtn('Turno Narrador', '📖 Turno Narrador: Bloquea el chat a los jugadores para narrar sin interrupciones.')" class="discord-btn bg-discord-blurple hover:bg-discord-blurpleHover text-white text-xs sm:text-sm font-medium px-3.5 py-2 rounded-lg flex items-center gap-1.5 shadow">
+              <div class="grid grid-cols-1 sm:flex sm:flex-wrap gap-2">
+                <button onclick="highlightRoleBtn('Turno Narrador', '📖 Turno Narrador: Bloquea el chat a los jugadores para narrar sin interrupciones.')" class="discord-btn bg-discord-blurple hover:bg-discord-blurpleHover text-white text-xs sm:text-sm font-medium px-3 py-2.5 sm:px-3.5 sm:py-2 rounded-lg flex items-center justify-center gap-1.5 shadow">
                   <span>📖</span><span>Turno Narrador</span>
                 </button>
-                <button onclick="highlightRoleBtn('Turno Jugadores', '🧙‍♂️ Turno Jugadores: Abre el chat para que todos los participantes roleen libremente.')" class="discord-btn bg-discord-blurple hover:bg-discord-blurpleHover text-white text-xs sm:text-sm font-medium px-3.5 py-2 rounded-lg flex items-center gap-1.5 shadow">
+                <button onclick="highlightRoleBtn('Turno Jugadores', '🧙‍♂️ Turno Jugadores: Abre el chat para que todos los participantes roleen libremente.')" class="discord-btn bg-discord-blurple hover:bg-discord-blurpleHover text-white text-xs sm:text-sm font-medium px-3 py-2.5 sm:px-3.5 sm:py-2 rounded-lg flex items-center justify-center gap-1.5 shadow">
                   <span>🧙‍♂️</span><span>Turno Jugadores</span>
                 </button>
-                <button onclick="highlightRoleBtn('Modo Diálogo / Modo Tiradas', '💬 Modo Diálogo / 🎲 Modo Tiradas: Alterna si los jugadores pueden escribir texto libre o solo usar comandos de dados.')" class="discord-btn bg-discord-light hover:bg-discord-hover text-white text-xs sm:text-sm font-medium px-3.5 py-2 rounded-lg flex items-center gap-1.5 shadow">
+                <button onclick="highlightRoleBtn('Modo Diálogo / Modo Tiradas', '💬 Modo Diálogo / 🎲 Modo Tiradas: Alterna si los jugadores pueden escribir texto libre o solo usar comandos de dados.')" class="discord-btn bg-discord-light hover:bg-discord-hover text-white text-xs sm:text-sm font-medium px-3 py-2.5 sm:px-3.5 sm:py-2 rounded-lg flex items-center justify-center gap-1.5 shadow">
                   <span>💬 / 🎲</span><span>Modo Diálogo / Tiradas</span>
                 </button>
               </div>
@@ -500,46 +443,43 @@
         </div>
       </div>
 
-      <!-- Desglose Detallado en 2 Columnas -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- Para Jugadores -->
-        <div class="bg-discord-darker rounded-2xl border border-discord-light p-6 space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+        <div class="bg-discord-darker rounded-2xl border border-discord-light p-4 sm:p-6 space-y-4">
           <div class="flex items-center gap-2.5 border-b border-discord-light pb-3">
             <span class="text-xl">👤</span>
-            <h3 class="text-lg font-bold text-white">Para Jugadores</h3>
+            <h3 class="text-base sm:text-lg font-bold text-white">Para Jugadores</h3>
           </div>
-          <ul class="space-y-4">
-            <li class="bg-discord-base p-4 rounded-xl border border-discord-light/60">
+          <ul class="space-y-3">
+            <li class="bg-discord-base p-3.5 sm:p-4 rounded-xl border border-discord-light/60">
               <div class="font-bold text-white text-sm sm:text-base mb-1">🔼 Unirse / 🚪 Salirse</div>
               <p class="text-sm text-discord-muted">Entra o abandona la sala activa (bloquea/desbloquea tu permiso de escritura automáticamente).</p>
             </li>
-            <li class="bg-discord-base p-4 rounded-xl border border-discord-light/60">
+            <li class="bg-discord-base p-3.5 sm:p-4 rounded-xl border border-discord-light/60">
               <div class="font-bold text-white text-sm sm:text-base mb-1">🖐💬 Pedir Hablar</div>
               <p class="text-sm text-discord-muted">Solicita permiso al Narrador para intervenir con un mensaje cuando el turno está bloqueado.</p>
             </li>
-            <li class="bg-discord-base p-4 rounded-xl border border-discord-light/60">
+            <li class="bg-discord-base p-3.5 sm:p-4 rounded-xl border border-discord-light/60">
               <div class="font-bold text-white text-sm sm:text-base mb-1">🖐🎲 Pedir Dado</div>
               <p class="text-sm text-discord-muted">Solicita permiso al Narrador para lanzar una tirada (<code class="text-indigo-300">/accion</code> o <code class="text-indigo-300">/ataque</code>) fuera de tu turno.</p>
             </li>
           </ul>
         </div>
 
-        <!-- Exclusivos del Narrador -->
-        <div class="bg-discord-darker rounded-2xl border border-discord-light p-6 space-y-4">
+        <div class="bg-discord-darker rounded-2xl border border-discord-light p-4 sm:p-6 space-y-4">
           <div class="flex items-center gap-2.5 border-b border-discord-light pb-3">
             <span class="text-xl">🧙‍♂️</span>
-            <h3 class="text-lg font-bold text-amber-300">Exclusivos del Narrador</h3>
+            <h3 class="text-base sm:text-lg font-bold text-amber-300">Exclusivos del Narrador</h3>
           </div>
-          <ul class="space-y-4">
-            <li class="bg-discord-base p-4 rounded-xl border border-discord-light/60">
+          <ul class="space-y-3">
+            <li class="bg-discord-base p-3.5 sm:p-4 rounded-xl border border-discord-light/60">
               <div class="font-bold text-white text-sm sm:text-base mb-1">📖 Turno Narrador</div>
               <p class="text-sm text-discord-muted">Bloquea el chat a los jugadores para narrar sin interrupciones.</p>
             </li>
-            <li class="bg-discord-base p-4 rounded-xl border border-discord-light/60">
+            <li class="bg-discord-base p-3.5 sm:p-4 rounded-xl border border-discord-light/60">
               <div class="font-bold text-white text-sm sm:text-base mb-1">🧙‍♂️ Turno Jugadores</div>
               <p class="text-sm text-discord-muted">Abre el chat para que todos los participantes roleen libremente.</p>
             </li>
-            <li class="bg-discord-base p-4 rounded-xl border border-discord-light/60">
+            <li class="bg-discord-base p-3.5 sm:p-4 rounded-xl border border-discord-light/60">
               <div class="font-bold text-white text-sm sm:text-base mb-1">💬 Modo Diálogo / 🎲 Modo Tiradas</div>
               <p class="text-sm text-discord-muted">Alterna si los jugadores pueden escribir texto libre o solo usar comandos de dados.</p>
             </li>
@@ -548,12 +488,10 @@
       </div>
     </section>
 
-    <!-- ========================================================= -->
-    <!-- PESTAÑA 3: STATS, HABILIDADES Y PROGRESIÓN                -->
-    <!-- ========================================================= -->
-    <section id="tab-stats" class="tab-panel hidden space-y-8">
-      <div class="bg-gradient-to-r from-discord-darker to-discord-base p-6 rounded-2xl border border-discord-light shadow-md">
-        <h2 class="text-2xl font-bold text-white flex items-center gap-2.5">
+    <!-- ===== PESTAÑA 3: STATS ===== -->
+    <section id="tab-stats" class="tab-panel hidden space-y-5 sm:space-y-8">
+      <div class="bg-gradient-to-r from-discord-darker to-discord-base p-4 sm:p-6 rounded-2xl border border-discord-light shadow-md">
+        <h2 class="text-lg sm:text-2xl font-bold text-white flex items-center gap-2.5">
           <span>📊</span> STATS, HABILIDADES Y PROGRESIÓN
         </h2>
         <p class="text-discord-muted mt-1 text-sm sm:text-base">
@@ -561,77 +499,81 @@
         </p>
       </div>
 
-      <!-- Los 5 Stats Base -->
       <div class="space-y-4">
-        <h3 class="text-xl font-bold text-white flex items-center gap-2">
+        <h3 class="text-base sm:text-xl font-bold text-white flex items-center gap-2">
           <span>🧬</span> Los 5 Stats Base
         </h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          <!-- HP -->
-          <div class="bg-discord-darker p-5 rounded-2xl border border-rose-500/30 hover:border-rose-500 transition shadow-md flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-3">
-                <span class="text-3xl">💗</span>
-                <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300">Base: 50</span>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
+          <div class="bg-discord-darker p-4 sm:p-5 rounded-2xl border border-rose-500/30 hover:border-rose-500 transition shadow-md flex flex-row sm:flex-col items-center sm:items-start gap-3 sm:gap-0">
+            <div class="flex items-center justify-center sm:justify-between w-12 sm:w-full shrink-0">
+              <span class="text-2xl sm:text-3xl">💗</span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h4 class="text-base sm:text-lg font-bold text-white">HP</h4>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300">Base: 50</span>
               </div>
-              <h4 class="text-lg font-bold text-white">HP</h4>
-              <p class="text-sm text-discord-muted mt-2 leading-relaxed">
+              <p class="text-xs sm:text-sm text-discord-muted mt-1 sm:mt-2 leading-relaxed">
                 Tus puntos de vida (inicia en 50). Si llega a 0, caes fuera de combate.
               </p>
             </div>
           </div>
 
-          <!-- Reflejos -->
-          <div class="bg-discord-darker p-5 rounded-2xl border border-sky-500/30 hover:border-sky-500 transition shadow-md flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-3">
-                <span class="text-3xl">👁️</span>
-                <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300">Agilidad</span>
+          <div class="bg-discord-darker p-4 sm:p-5 rounded-2xl border border-sky-500/30 hover:border-sky-500 transition shadow-md flex flex-row sm:flex-col items-center sm:items-start gap-3 sm:gap-0">
+            <div class="flex items-center justify-center sm:justify-between w-12 sm:w-full shrink-0">
+              <span class="text-2xl sm:text-3xl">👁️</span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h4 class="text-base sm:text-lg font-bold text-white">Reflejos</h4>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300">Agilidad</span>
               </div>
-              <h4 class="text-lg font-bold text-white">Reflejos</h4>
-              <p class="text-sm text-discord-muted mt-2 leading-relaxed">
+              <p class="text-xs sm:text-sm text-discord-muted mt-1 sm:mt-2 leading-relaxed">
                 Capacidad para esquivar ataques y actuar primero en iniciativa.
               </p>
             </div>
           </div>
 
-          <!-- Eficacia -->
-          <div class="bg-discord-darker p-5 rounded-2xl border border-amber-500/30 hover:border-amber-500 transition shadow-md flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-3">
-                <span class="text-3xl">🏹</span>
-                <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300">Precisión</span>
+          <div class="bg-discord-darker p-4 sm:p-5 rounded-2xl border border-amber-500/30 hover:border-amber-500 transition shadow-md flex flex-row sm:flex-col items-center sm:items-start gap-3 sm:gap-0">
+            <div class="flex items-center justify-center sm:justify-between w-12 sm:w-full shrink-0">
+              <span class="text-2xl sm:text-3xl">🏹</span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h4 class="text-base sm:text-lg font-bold text-white">Eficacia</h4>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300">Precisión</span>
               </div>
-              <h4 class="text-lg font-bold text-white">Eficacia</h4>
-              <p class="text-sm text-discord-muted mt-2 leading-relaxed">
+              <p class="text-xs sm:text-sm text-discord-muted mt-1 sm:mt-2 leading-relaxed">
                 Capacidad para romper bloqueos y atravesar defensas enemigas.
               </p>
             </div>
           </div>
 
-          <!-- Resistencia -->
-          <div class="bg-discord-darker p-5 rounded-2xl border border-emerald-500/30 hover:border-emerald-500 transition shadow-md flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-3">
-                <span class="text-3xl">🛡️</span>
-                <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">Defensa</span>
+          <div class="bg-discord-darker p-4 sm:p-5 rounded-2xl border border-emerald-500/30 hover:border-emerald-500 transition shadow-md flex flex-row sm:flex-col items-center sm:items-start gap-3 sm:gap-0">
+            <div class="flex items-center justify-center sm:justify-between w-12 sm:w-full shrink-0">
+              <span class="text-2xl sm:text-3xl">🛡️</span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h4 class="text-base sm:text-lg font-bold text-white">Resistencia</h4>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">Defensa</span>
               </div>
-              <h4 class="text-lg font-bold text-white">Resistencia</h4>
-              <p class="text-sm text-discord-muted mt-2 leading-relaxed">
+              <p class="text-xs sm:text-sm text-discord-muted mt-1 sm:mt-2 leading-relaxed">
                 Dureza física/armadura; reduce directamente el daño recibido.
               </p>
             </div>
           </div>
 
-          <!-- Letalidad -->
-          <div class="bg-discord-darker p-5 rounded-2xl border border-red-500/30 hover:border-red-500 transition shadow-md flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-3">
-                <span class="text-3xl">🩸</span>
-                <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-red-500/20 text-red-300">Daño</span>
+          <div class="bg-discord-darker p-4 sm:p-5 rounded-2xl border border-red-500/30 hover:border-red-500 transition shadow-md flex flex-row sm:flex-col items-center sm:items-start gap-3 sm:gap-0">
+            <div class="flex items-center justify-center sm:justify-between w-12 sm:w-full shrink-0">
+              <span class="text-2xl sm:text-3xl">🩸</span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h4 class="text-base sm:text-lg font-bold text-white">Letalidad</h4>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-500/20 text-red-300">Daño</span>
               </div>
-              <h4 class="text-lg font-bold text-white">Letalidad</h4>
-              <p class="text-sm text-discord-muted mt-2 leading-relaxed">
+              <p class="text-xs sm:text-sm text-discord-muted mt-1 sm:mt-2 leading-relaxed">
                 Potencia ofensiva; aumenta el daño infligido.
               </p>
             </div>
@@ -639,66 +581,51 @@
         </div>
       </div>
 
-      <!-- Cómo subir de nivel -->
       <div class="space-y-4">
-        <h3 class="text-xl font-bold text-white flex items-center gap-2">
+        <h3 class="text-base sm:text-xl font-bold text-white flex items-center gap-2">
           <span>📈</span> Cómo subir de nivel
         </h3>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <!-- Método 1: Roleando -->
-          <div class="bg-discord-darker p-6 rounded-2xl border border-discord-light flex flex-col justify-between gap-4 shadow-md">
-            <div class="space-y-3">
-              <div class="flex items-center justify-between">
-                <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold">✍️ Roleando</span>
-                <span class="text-xs text-discord-muted">Pasivo en sala</span>
-              </div>
-              <h4 class="text-lg font-bold text-white">Maestría Narrativa</h4>
-              <p class="text-sm text-discord-text leading-relaxed">
-                Mientras roleas en salas activas, ganas <strong>Maestría automáticamente</strong> según lo que escribes. Usa <code class="font-mono text-indigo-300 bg-discord-darkest px-1.5 py-0.5 rounded">/maestria</code> (fuera de sala activa) para gastar tus puntos en subir tus stats.
-              </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-5">
+          <div class="bg-discord-darker p-4 sm:p-6 rounded-2xl border border-discord-light flex flex-col gap-3 sm:gap-4 shadow-md">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold">✍️ Roleando</span>
+              <span class="text-xs text-discord-muted">Pasivo en sala</span>
             </div>
-
+            <h4 class="text-base sm:text-lg font-bold text-white">Maestría Narrativa</h4>
+            <p class="text-sm text-discord-text leading-relaxed">
+              Mientras roleas en salas activas, ganas <strong>Maestría automáticamente</strong> según lo que escribes. Usa <code class="font-mono text-indigo-300 bg-discord-darkest px-1.5 py-0.5 rounded">/maestria</code> (fuera de sala activa) para gastar tus puntos en subir tus stats.
+            </p>
           </div>
 
-          <!-- Método 2: Entrenando -->
-          <div class="bg-discord-darker p-6 rounded-2xl border border-discord-light flex flex-col justify-between gap-4 shadow-md">
-            <div class="space-y-3">
-              <div class="flex items-center justify-between">
-                <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold">🏋️ Entrenando</span>
-                <span class="text-xs text-amber-300 font-semibold">3 intentos (1 c/4h)</span>
-              </div>
-              <h4 class="text-lg font-bold text-white">Zona de Entrenamiento</h4>
-              <p class="text-sm text-discord-text leading-relaxed">
-                Ve a los hilos de la <strong>Zona de Entrenamiento</strong> y usa <code class="font-mono text-amber-300 bg-discord-darkest px-1.5 py-0.5 rounded">/entrenar habilidad</code> o <code class="font-mono text-amber-300 bg-discord-darkest px-1.5 py-0.5 rounded">/entrenar tecnica</code> eligiendo una dificultad (<strong>1 a 32</strong>). A mayor dificultad, mayor ganancia. (Tienes 3 intentos que se recargan 1 cada 4 horas).
-              </p>
+          <div class="bg-discord-darker p-4 sm:p-6 rounded-2xl border border-discord-light flex flex-col gap-3 sm:gap-4 shadow-md">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold">🏋️ Entrenando</span>
+              <span class="text-xs text-amber-300 font-semibold">3 intentos (1 c/4h)</span>
             </div>
-
+            <h4 class="text-base sm:text-lg font-bold text-white">Zona de Entrenamiento</h4>
+            <p class="text-sm text-discord-text leading-relaxed">
+              Ve a los hilos de la <strong>Zona de Entrenamiento</strong> y usa <code class="font-mono text-amber-300 bg-discord-darkest px-1.5 py-0.5 rounded">/entrenar habilidad</code> o <code class="font-mono text-amber-300 bg-discord-darkest px-1.5 py-0.5 rounded">/entrenar tecnica</code> eligiendo una dificultad (<strong>1 a 32</strong>). A mayor dificultad, mayor ganancia. (Tienes 3 intentos que se recargan 1 cada 4 horas).
+            </p>
           </div>
 
-          <!-- Método 3: Misiones -->
-          <div class="bg-discord-darker p-6 rounded-2xl border border-discord-light flex flex-col justify-between gap-4 shadow-md">
-            <div class="space-y-3">
-              <div class="flex items-center justify-between">
-                <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">🗺️ Misiones</span>
-                <span class="text-xs text-emerald-300 font-semibold">1 intento c/6h</span>
-              </div>
-              <h4 class="text-lg font-bold text-white">Zona de Misiones</h4>
-              <p class="text-sm text-discord-text leading-relaxed">
-                Ve a los hilos de la <strong>Zona de Misiones</strong> y usa <code class="font-mono text-emerald-300 bg-discord-darkest px-1.5 py-0.5 rounded">/mision habilidad</code> o <code class="font-mono text-emerald-300 bg-discord-darkest px-1.5 py-0.5 rounded">/mision tecnica</code> para aportar progreso y ganar recompensas extra. (1 intento cada 6 horas).
-              </p>
+          <div class="bg-discord-darker p-4 sm:p-6 rounded-2xl border border-discord-light flex flex-col gap-3 sm:gap-4 shadow-md">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">🗺️ Misiones</span>
+              <span class="text-xs text-emerald-300 font-semibold">1 intento c/6h</span>
             </div>
-
+            <h4 class="text-base sm:text-lg font-bold text-white">Zona de Misiones</h4>
+            <p class="text-sm text-discord-text leading-relaxed">
+              Ve a los hilos de la <strong>Zona de Misiones</strong> y usa <code class="font-mono text-emerald-300 bg-discord-darkest px-1.5 py-0.5 rounded">/mision habilidad</code> o <code class="font-mono text-emerald-300 bg-discord-darkest px-1.5 py-0.5 rounded">/mision tecnica</code> para aportar progreso y ganar recompensas extra. (1 intento cada 6 horas).
+            </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ========================================================= -->
-    <!-- PESTAÑA 4: GUÍA DE COMBATE Y PVP                          -->
-    <!-- ========================================================= -->
-    <section id="tab-combate" class="tab-panel hidden space-y-8">
-      <div class="bg-gradient-to-r from-discord-darker to-discord-base p-6 rounded-2xl border border-discord-light shadow-md">
-        <h2 class="text-2xl font-bold text-white flex items-center gap-2.5">
+    <!-- ===== PESTAÑA 4: COMBATE ===== -->
+    <section id="tab-combate" class="tab-panel hidden space-y-5 sm:space-y-8">
+      <div class="bg-gradient-to-r from-discord-darker to-discord-base p-4 sm:p-6 rounded-2xl border border-discord-light shadow-md">
+        <h2 class="text-lg sm:text-2xl font-bold text-white flex items-center gap-2.5">
           <span>⚔️</span> COMBATE Y PVP
         </h2>
         <p class="text-discord-muted mt-1 text-sm sm:text-base">
@@ -706,32 +633,32 @@
         </p>
       </div>
 
-      <!-- 1. Turnos e Iniciativa -->
+      <!-- Iniciativa -->
       <div class="bg-discord-darker rounded-2xl border border-discord-light overflow-hidden shadow-lg">
-        <div class="bg-discord-base px-6 py-4 border-b border-discord-light flex items-center gap-3">
-          <span class="px-4 py-1.5 rounded-xl bg-discord-blurple text-white font-bold text-xs whitespace-nowrap">Antes de empezar</span>
-          <h3 class="text-lg sm:text-xl font-bold text-white">Iniciativa</h3>
+        <div class="bg-discord-base px-4 sm:px-6 py-3.5 sm:py-4 border-b border-discord-light flex items-center gap-2.5 sm:gap-3">
+          <span class="px-3 sm:px-4 py-1.5 rounded-xl bg-discord-blurple text-white font-bold text-[11px] sm:text-xs whitespace-nowrap">Antes de empezar</span>
+          <h3 class="text-base sm:text-xl font-bold text-white">Iniciativa</h3>
         </div>
-        <div class="p-6 space-y-4">
-          <div class="bg-discord-base p-4 rounded-xl border border-discord-light">
-            <ol class="text-sm sm:text-base text-discord-text space-y-3 list-decimal list-inside">
-              <li>Uno de los jugadores ejecuta <code class="font-mono text-indigo-300 bg-discord-darkest px-1.5 py-0.5 rounded">/iniciativa lanzar</code>.</li>
+        <div class="p-4 sm:p-6 space-y-4">
+          <div class="bg-discord-base p-3.5 sm:p-4 rounded-xl border border-discord-light">
+            <ol class="text-sm sm:text-base text-discord-text space-y-2.5 sm:space-y-3 list-decimal list-inside">
+              <li>Uno de los jugadores ejecuta <code class="font-mono text-indigo-300 bg-discord-darkest px-1.5 py-0.5 rounded break-all">/iniciativa lanzar</code>.</li>
               <li>El bot ordena a los combatientes según sus <strong class="text-white">Reflejos y dados</strong>. Respeta estrictamente ese orden.</li>
               <li><strong class="text-white text-emerald-400">Respeta estrictamente ese orden</strong> durante toda la partida.</li>
-              <li>En tu turno principal puedes realizar <strong class="text-white">1 acción</strong> (<code class="font-mono text-indigo-300 bg-discord-darkest px-1 py-0.5 rounded">/ataque</code> o <code class="font-mono text-indigo-300 bg-discord-darkest px-1 py-0.5 rounded">/accion</code>) y luego ceder el turno con <code class="font-mono text-indigo-300 bg-discord-darkest px-1.5 py-0.5 rounded">/pasarturno @rival</code> (o dejar que fluya).</li>
+              <li>En tu turno principal puedes realizar <strong class="text-white">1 acción</strong> (<code class="font-mono text-indigo-300 bg-discord-darkest px-1 py-0.5 rounded">/ataque</code> o <code class="font-mono text-indigo-300 bg-discord-darkest px-1 py-0.5 rounded">/accion</code>) y luego ceder el turno con <code class="font-mono text-indigo-300 bg-discord-darkest px-1.5 py-0.5 rounded break-all">/pasarturno @rival</code> (o dejar que fluya).</li>
             </ol>
           </div>
         </div>
       </div>
 
-      <!-- 2. Tu Turno Principal -->
+      <!-- Turno Principal -->
       <div class="bg-discord-darker rounded-2xl border border-discord-light overflow-hidden shadow-lg">
-        <div class="bg-discord-base px-6 py-4 border-b border-discord-light flex items-center gap-3">
-          <span class="px-4 py-1.5 rounded-xl bg-emerald-500 text-white font-bold text-xs whitespace-nowrap">Tu Turno Principal</span>
-          <h3 class="text-lg sm:text-xl font-bold text-white">Tiradas de Acción y Ataque</h3>
+        <div class="bg-discord-base px-4 sm:px-6 py-3.5 sm:py-4 border-b border-discord-light flex items-center gap-2.5 sm:gap-3">
+          <span class="px-3 sm:px-4 py-1.5 rounded-xl bg-emerald-500 text-white font-bold text-[11px] sm:text-xs whitespace-nowrap">Tu Turno Principal</span>
+          <h3 class="text-base sm:text-xl font-bold text-white leading-tight">Tiradas de Acción y Ataque</h3>
         </div>
-        <div class="p-6 space-y-4">
-          <div class="bg-discord-base p-4 rounded-xl border border-discord-light border-l-4 border-emerald-400">
+        <div class="p-4 sm:p-6 space-y-4">
+          <div class="bg-discord-base p-3.5 sm:p-4 rounded-xl border border-discord-light border-l-4 border-emerald-400">
             <p class="text-sm sm:text-base text-discord-text">
               En tu turno, solo puedes gastar <strong class="text-white text-emerald-400">una única tirada</strong> usando uno de estos comandos:
             </p>
@@ -744,23 +671,22 @@
         </div>
       </div>
 
-      <!-- 3. Estrategias de /Ataque -->
+      <!-- /Ataque -->
       <div class="bg-discord-darker rounded-2xl border border-discord-light overflow-hidden shadow-lg">
-        <div class="bg-discord-base px-6 py-4 border-b border-discord-light flex items-center gap-3">
-          <span class="px-4 py-1.5 rounded-xl bg-rose-500 text-white font-bold text-xs whitespace-nowrap">Funcionamiento de un ataque</span>
-          <h3 class="text-lg sm:text-xl font-bold text-white">/Ataque</h3>
+        <div class="bg-discord-base px-4 sm:px-6 py-3.5 sm:py-4 border-b border-discord-light flex items-center gap-2.5 sm:gap-3">
+          <span class="px-3 sm:px-4 py-1.5 rounded-xl bg-rose-500 text-white font-bold text-[11px] sm:text-xs whitespace-nowrap">Funcionamiento de un ataque</span>
+          <h3 class="text-base sm:text-xl font-bold text-white">/Ataque</h3>
         </div>
-        <div class="p-6 space-y-4">
-          <div class="bg-discord-base p-4 rounded-xl border border-discord-light">
+        <div class="p-4 sm:p-6 space-y-4">
+          <div class="bg-discord-base p-3.5 sm:p-4 rounded-xl border border-discord-light">
             <p class="text-sm sm:text-base text-discord-text leading-relaxed">
               <strong class="text-white text-emerald-400">Única opción:</strong> solo sirve para hacer daño directo.
             </p>
-            <ol class="mt-3 space-y-3 text-sm sm:text-base text-discord-text list-decimal list-inside">
+            <ol class="mt-3 space-y-2.5 sm:space-y-3 text-sm sm:text-base text-discord-text list-decimal list-inside">
               <li>Lanzas tu <code class="font-mono text-indigo-300 bg-discord-darkest px-1 py-0.5 rounded">/Ataque</code>. La precisión y el daño dependen de tus stats.</li>
               <li>El rival <strong class="text-white">defiende automáticamente</strong> según sus stats.</li>
               <li>Al terminar, el rival obtiene un <strong class="text-white text-emerald-400">Mini-Turno de Contraataque</strong>.</li>
             </ol>
-            <!-- Recuadro opcional contraataque -->
             <div class="mt-4 bg-discord-darkest p-3 rounded-lg border border-discord-light/50">
               <p class="text-xs text-discord-text leading-relaxed">
                 <strong class="text-emerald-400">Mini-turno de contraataque (opcional):</strong> es una regla en la que ambos pueden acordar usar si les gusta la idea. Consiste en que por cada ataque que recibas, puedes hacer un contraataque de vuelta (no acción), y sin perder tu turno principal que sigue.
@@ -770,16 +696,15 @@
         </div>
       </div>
 
-      <!-- 4. Control, Buffs y Estados (/accion) -->
-      <div class="bg-discord-darker p-6 rounded-2xl border border-discord-light space-y-5 shadow-md">
+      <!-- /accion -->
+      <div class="bg-discord-darker p-4 sm:p-6 rounded-2xl border border-discord-light space-y-4 sm:space-y-5 shadow-md">
         <div>
-          <h3 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
-            <span class="px-4 py-1.5 rounded-xl bg-purple-600 text-white font-bold text-xs whitespace-nowrap">Estrategias en Acciones</span>
+          <h3 class="text-base sm:text-xl font-bold text-white flex flex-wrap items-center gap-2">
+            <span class="px-3 sm:px-4 py-1.5 rounded-xl bg-purple-600 text-white font-bold text-[11px] sm:text-xs whitespace-nowrap">Estrategias en Acciones</span>
             <span>/Acción</span>
           </h3>
-          <!-- Subcomandos de acciones -->
           <div class="bg-discord-base p-3 rounded-xl border border-discord-light mt-2">
-            <p class="text-xs text-discord-muted uppercase tracking-wider font-bold mb-2">Subcomandos de /accion:</p>
+            <p class="text-[10px] text-discord-muted uppercase tracking-wider font-bold mb-2">Subcomandos de /accion:</p>
             <ul class="text-xs sm:text-sm text-discord-text list-disc list-inside space-y-1">
               <li><code class="font-mono text-indigo-300 bg-discord-darkest px-1 py-0.5 rounded">/accion basica</code></li>
               <li><code class="font-mono text-indigo-300 bg-discord-darkest px-1 py-0.5 rounded">/accion tecnica</code></li>
@@ -790,40 +715,37 @@
             </ul>
           </div>
           <p class="text-sm text-discord-muted mt-2">Las acciones no hacen daño directo; sirven para alterar el combate:</p>
-          <!-- Recuadro autoaprobación -->
-          <div class="bg-discord-darkest p-4 rounded-lg border border-discord-light/50 border-l-4 border-discord-blurple mt-3">
-            <p class="text-xs text-discord-muted uppercase tracking-wider font-bold mb-2">¿Qué es la Autoaprobación?</p>
+          <div class="bg-discord-darkest p-3.5 sm:p-4 rounded-lg border border-discord-light/50 border-l-4 border-discord-blurple mt-3">
+            <p class="text-[10px] text-discord-muted uppercase tracking-wider font-bold mb-2">¿Qué es la Autoaprobación?</p>
             <p class="text-xs text-discord-text leading-relaxed">
               Si te quieres aplicar un efecto o una consecuencia a tu propio personaje, al entorno, o a tu oponente, cuando lances el dado presiona el botón <strong class="text-white">autoaprobación</strong> y elige la <strong class="text-white">dificultad</strong> de tu tirada. Mientras más alto elijas ese número, tus adversarios tendrán que arrojar una tirada igual o superior para romper la consecuencia o efecto que impongas.
             </p>
           </div>
         </div>
 
-        <div class="space-y-6">
-          <!-- 4.1 Perjudicar -->
-          <div class="bg-discord-base p-5 rounded-xl border border-discord-light">
+        <div class="space-y-4 sm:space-y-6">
+          <!-- Perjudicar -->
+          <div class="bg-discord-base p-3.5 sm:p-5 rounded-xl border border-discord-light">
             <div class="flex items-center gap-2 mb-3 border-b border-discord-light/40 pb-2">
               <span class="text-rose-400 font-bold text-xs uppercase tracking-wider">4.1 · Perjudicar a un oponente</span>
             </div>
-            <p class="text-sm text-discord-text mb-3">
-              Puedes usar una habilidad o técnica que haga:
-            </p>
+            <p class="text-sm text-discord-text mb-3">Puedes usar una habilidad o técnica que haga:</p>
             <ul class="space-y-2 text-sm text-discord-text list-disc list-inside mb-4">
               <li><strong class="text-white">A)</strong> Impedir su turno, su ataque o acciones específicas (agarres, inmovilizaciones, parálisis, etc.).</li>
               <li><strong class="text-white">B)</strong> Aplicarle un estado negativo que le cause daño o perjudique sus tiradas.</li>
               <li><strong class="text-white">C)</strong> Manipular su turno para que obedezca tus órdenes (hipnosis, domación, provocación, seducción, etc.).</li>
               <li><strong class="text-white">D)</strong> Perjudicar a un grupo con cualquiera de las anteriores (se salvan con la mitad de tu dificultad; si todos aciertan, recibes el estado como rebote hacia ti).</li>
             </ul>
-            <div class="bg-discord-darkest p-4 rounded-lg border border-discord-light/50 mb-4">
-              <p class="text-xs text-discord-muted uppercase tracking-wider font-bold mb-2">¿Cómo se aplica?</p>
+            <div class="bg-discord-darkest p-3.5 sm:p-4 rounded-lg border border-discord-light/50 mb-4">
+              <p class="text-[10px] text-discord-muted uppercase tracking-wider font-bold mb-2">¿Cómo se aplica?</p>
               <ol class="text-sm text-discord-text space-y-2 list-decimal list-inside">
                 <li>Rolea tus intenciones en el chat, usa <code class="font-mono text-indigo-300 bg-discord-darkest px-1 py-0.5 rounded">/accion</code> con "autoaprobación" y elige tu <strong class="text-white">propia dificultad</strong> (esta representa lo difícil que será escapar de tu perjudicación).</li>
                 <li class="text-rose-400">❌ Si fracasas tu propia dificultad, pierdes tu turno.</li>
                 <li class="text-emerald-400">✅ Si aciertas tu propia dificultad, tu perjudicación está casi lista pero el oponente obtiene derecho a un <strong class="text-white">Mini-Turno de Salvación</strong>.</li>
               </ol>
             </div>
-            <div class="bg-discord-darkest p-4 rounded-lg border border-discord-light/50">
-              <p class="text-xs text-discord-muted uppercase tracking-wider font-bold mb-2">¿Cómo se quita un Estado Perjudicial?</p>
+            <div class="bg-discord-darkest p-3.5 sm:p-4 rounded-lg border border-discord-light/50">
+              <p class="text-[10px] text-discord-muted uppercase tracking-wider font-bold mb-2">¿Cómo se quita un Estado Perjudicial?</p>
               <ul class="text-sm text-discord-text space-y-2 list-disc list-inside">
                 <li><strong class="text-white">En su 1er turno:</strong> No puede quitárselo. Si es un estado que quita turno, simplemente no hace nada ese turno. Si es un estado negativo, actuará con normalidad pero con el estado encima.</li>
                 <li><strong class="text-white">En su 2do turno (o en Contraataques):</strong> Ya puede quitarse el estado usando <code class="font-mono text-indigo-300 bg-discord-darkest px-1 py-0.5 rounded">/accion</code>.</li>
@@ -835,14 +757,12 @@
             </div>
           </div>
 
-          <!-- 4.2 Beneficiarse -->
-          <div class="bg-discord-base p-5 rounded-xl border border-discord-light">
+          <!-- Beneficiarse -->
+          <div class="bg-discord-base p-3.5 sm:p-5 rounded-xl border border-discord-light">
             <div class="flex items-center gap-2 mb-3 border-b border-discord-light/40 pb-2">
               <span class="text-emerald-400 font-bold text-xs uppercase tracking-wider">4.2 · Beneficiarte a ti mismo o a un aliado</span>
             </div>
-            <p class="text-sm text-discord-text mb-3">
-              Puedes usar una habilidad o técnica que te beneficie de una de estas formas:
-            </p>
+            <p class="text-sm text-discord-text mb-3">Puedes usar una habilidad o técnica que te beneficie de una de estas formas:</p>
             <ul class="space-y-2 text-sm text-discord-text list-disc list-inside mb-4">
               <li><strong class="text-white">A)</strong> Colocarte un estado que potencie tus stats (ej. "blindado", "acelerado").</li>
               <li><strong class="text-white">B)</strong> Prohibir acciones o ataques (específicos o generales) en tu contra (escudo, escondite bajo tierra, huida con velocidad, etc.).</li>
@@ -850,16 +770,16 @@
               <li><strong class="text-white">D)</strong> Facilitar técnicas futuras relacionadas (solo aplica con técnicas y sus técnicas relacionadas. La mitad de la dificultad que elijas se le restará a tus futuras tiradas de las técnicas relacionadas).</li>
               <li><strong class="text-white">E)</strong> Beneficiar con cualquiera de las anteriores a un aliado.</li>
             </ul>
-            <div class="bg-discord-darkest p-4 rounded-lg border border-discord-light/50 mb-4">
-              <p class="text-xs text-discord-muted uppercase tracking-wider font-bold mb-2">¿Cómo se aplica?</p>
+            <div class="bg-discord-darkest p-3.5 sm:p-4 rounded-lg border border-discord-light/50 mb-4">
+              <p class="text-[10px] text-discord-muted uppercase tracking-wider font-bold mb-2">¿Cómo se aplica?</p>
               <ol class="text-sm text-discord-text space-y-2 list-decimal list-inside">
                 <li>Rolea tus intenciones, usa <code class="font-mono text-indigo-300 bg-discord-darkest px-1 py-0.5 rounded">/accion</code> con "autoaprobación" y elige tu <strong class="text-white">propia dificultad</strong> (representa lo difícil que será que te quiten el beneficio).</li>
                 <li class="text-rose-400">❌ Si fracasas tu propia dificultad, pierdes tu turno.</li>
                 <li class="text-emerald-400">✅ Si aciertas tu propia dificultad, el beneficio funciona. Usa de inmediato: <code class="font-mono text-indigo-300 bg-discord-darkest px-1 py-0.5 rounded">/estado otorgar</code> o <code class="font-mono text-indigo-300 bg-discord-darkest px-1 py-0.5 rounded">/estado crear-otorgar</code>.</li>
               </ol>
             </div>
-            <div class="bg-discord-darkest p-4 rounded-lg border border-discord-light/50">
-              <p class="text-xs text-discord-muted uppercase tracking-wider font-bold mb-2">¿Cómo te quita el enemigo tu beneficio?</p>
+            <div class="bg-discord-darkest p-3.5 sm:p-4 rounded-lg border border-discord-light/50">
+              <p class="text-[10px] text-discord-muted uppercase tracking-wider font-bold mb-2">¿Cómo te quita el enemigo tu beneficio?</p>
               <ul class="text-sm text-discord-text space-y-2 list-disc list-inside">
                 <li>Cualquier oponente puede usar su <code class="font-mono text-indigo-300 bg-discord-darkest px-1 py-0.5 rounded">/accion</code> para intentar superar la dificultad con la que te pusiste el beneficio.</li>
                 <li class="text-rose-400">❌ Si el rival falla, pierde su turno por completo.</li>
@@ -868,8 +788,8 @@
             </div>
           </div>
 
-          <!-- 4A. Mini-Turno de Salvación -->
-          <div class="bg-discord-base p-5 rounded-xl border border-discord-light border-l-4 border-discord-blurple">
+          <!-- Mini-turno -->
+          <div class="bg-discord-base p-3.5 sm:p-5 rounded-xl border border-discord-light border-l-4 border-discord-blurple">
             <div class="flex items-center gap-2 mb-3 border-b border-discord-light/40 pb-2">
               <span class="text-indigo-300 font-bold text-xs uppercase tracking-wider">4A · Mini-Turno de Salvación</span>
             </div>
@@ -895,14 +815,14 @@
         </div>
       </div>
 
-      <!-- 5. Acciones Libres -->
+      <!-- Acciones Libres -->
       <div class="bg-discord-darker rounded-2xl border border-discord-light overflow-hidden shadow-lg">
-        <div class="bg-discord-base px-6 py-4 border-b border-discord-light flex items-center gap-3">
-          <span class="px-4 py-1.5 rounded-xl bg-amber-500 text-white font-bold text-xs whitespace-nowrap">Buffs y Transformaciones</span>
-          <h3 class="text-lg sm:text-xl font-bold text-white">Acciones Libres (Costo 0)</h3>
+        <div class="bg-discord-base px-4 sm:px-6 py-3.5 sm:py-4 border-b border-discord-light flex items-center gap-2.5 sm:gap-3">
+          <span class="px-3 sm:px-4 py-1.5 rounded-xl bg-amber-500 text-white font-bold text-[11px] sm:text-xs whitespace-nowrap">Buffs y Transformaciones</span>
+          <h3 class="text-base sm:text-xl font-bold text-white leading-tight">Acciones Libres (Costo 0)</h3>
         </div>
-        <div class="p-6 space-y-4">
-          <div class="bg-discord-base p-4 rounded-xl border border-discord-light">
+        <div class="p-4 sm:p-6 space-y-4">
+          <div class="bg-discord-base p-3.5 sm:p-4 rounded-xl border border-discord-light">
             <p class="text-sm sm:text-base text-discord-text">
               Puedes hacer esto en cualquier momento de tus diálogos <strong class="text-white">sin gastar tu turno</strong>:
             </p>
@@ -916,12 +836,10 @@
       </div>
     </section>
 
-    <!-- ========================================================= -->
-    <!-- PESTAÑA 6: ESTADOS                                        -->
-    <!-- ========================================================= -->
-    <section id="tab-estados" class="tab-panel hidden space-y-8">
-      <div class="bg-gradient-to-r from-discord-darker to-discord-base p-6 rounded-2xl border border-discord-light shadow-md">
-        <h2 class="text-2xl font-bold text-white flex items-center gap-2.5">
+    <!-- ===== PESTAÑA 5: ESTADOS ===== -->
+    <section id="tab-estados" class="tab-panel hidden space-y-5 sm:space-y-8">
+      <div class="bg-gradient-to-r from-discord-darker to-discord-base p-4 sm:p-6 rounded-2xl border border-discord-light shadow-md">
+        <h2 class="text-lg sm:text-2xl font-bold text-white flex items-center gap-2.5">
           <span>📋</span> ESTADOS
         </h2>
         <p class="text-discord-muted mt-1 text-sm sm:text-base">
@@ -929,14 +847,14 @@
         </p>
       </div>
 
-      <!-- Qué son los estados -->
+      <!-- Qué son -->
       <div class="bg-discord-darker rounded-2xl border border-discord-light overflow-hidden shadow-lg">
-        <div class="bg-discord-base px-6 py-4 border-b border-discord-light flex items-center gap-3">
-          <span class="w-8 h-8 rounded-xl bg-discord-blurple text-white font-bold flex items-center justify-center text-sm">1</span>
-          <h3 class="text-lg sm:text-xl font-bold text-white">¿Qué son los Estados?</h3>
+        <div class="bg-discord-base px-4 sm:px-6 py-3.5 sm:py-4 border-b border-discord-light flex items-center gap-2.5 sm:gap-3">
+          <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-discord-blurple text-white font-bold flex items-center justify-center text-xs sm:text-sm shrink-0">1</span>
+          <h3 class="text-base sm:text-xl font-bold text-white">¿Qué son los Estados?</h3>
         </div>
-        <div class="p-6 space-y-4">
-          <div class="bg-discord-base p-4 rounded-xl border border-discord-light">
+        <div class="p-4 sm:p-6">
+          <div class="bg-discord-base p-3.5 sm:p-4 rounded-xl border border-discord-light">
             <p class="text-sm sm:text-base text-discord-text leading-relaxed">
               Los estados son condiciones temporales que afectan a tu personaje durante el combate o el rol. Algunos modifican tus <strong class="text-white">stats</strong> (Vida, Resistencia, Reflejos, Precisión) y otros cambian lo que tu personaje <strong class="text-white">puede o no puede hacer</strong> en el rol sin tocar sus atributos.
             </p>
@@ -944,15 +862,14 @@
         </div>
       </div>
 
-      <!-- Cómo se ponen los estados -->
+      <!-- Cómo se ponen -->
       <div class="bg-discord-darker rounded-2xl border border-discord-light overflow-hidden shadow-lg">
-        <div class="bg-discord-base px-6 py-4 border-b border-discord-light flex items-center gap-3">
-          <span class="w-8 h-8 rounded-xl bg-emerald-500 text-white font-bold flex items-center justify-center text-sm">2</span>
-          <h3 class="text-lg sm:text-xl font-bold text-white">¿Cómo se ponen los Estados?</h3>
+        <div class="bg-discord-base px-4 sm:px-6 py-3.5 sm:py-4 border-b border-discord-light flex items-center gap-2.5 sm:gap-3">
+          <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-emerald-500 text-white font-bold flex items-center justify-center text-xs sm:text-sm shrink-0">2</span>
+          <h3 class="text-base sm:text-xl font-bold text-white">¿Cómo se ponen los Estados?</h3>
         </div>
-        <div class="p-6 space-y-6">
-          <!-- PvP sin narrador -->
-          <div class="bg-discord-base p-5 rounded-xl border border-discord-light border-l-4 border-emerald-400">
+        <div class="p-4 sm:p-6 space-y-4 sm:space-y-6">
+          <div class="bg-discord-base p-3.5 sm:p-5 rounded-xl border border-discord-light border-l-4 border-emerald-400">
             <div class="flex items-center gap-2 mb-3 border-b border-discord-light/40 pb-2">
               <span class="text-emerald-400 font-bold text-xs uppercase tracking-wider">🆚 PvP sin narrador</span>
             </div>
@@ -965,8 +882,7 @@
             </ul>
           </div>
 
-          <!-- Con narrador -->
-          <div class="bg-discord-base p-5 rounded-xl border border-discord-light border-l-4 border-amber-400">
+          <div class="bg-discord-base p-3.5 sm:p-5 rounded-xl border border-discord-light border-l-4 border-amber-400">
             <div class="flex items-center gap-2 mb-3 border-b border-discord-light/40 pb-2">
               <span class="text-amber-400 font-bold text-xs uppercase tracking-wider">📖 Sala con Narrador</span>
             </div>
@@ -980,15 +896,14 @@
         </div>
       </div>
 
-      <!-- Cómo se quitan los estados -->
+      <!-- Cómo se quitan -->
       <div class="bg-discord-darker rounded-2xl border border-discord-light overflow-hidden shadow-lg">
-        <div class="bg-discord-base px-6 py-4 border-b border-discord-light flex items-center gap-3">
-          <span class="w-8 h-8 rounded-xl bg-rose-500 text-white font-bold flex items-center justify-center text-sm">3</span>
-          <h3 class="text-lg sm:text-xl font-bold text-white">¿Cómo se quitan los Estados?</h3>
+        <div class="bg-discord-base px-4 sm:px-6 py-3.5 sm:py-4 border-b border-discord-light flex items-center gap-2.5 sm:gap-3">
+          <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-rose-500 text-white font-bold flex items-center justify-center text-xs sm:text-sm shrink-0">3</span>
+          <h3 class="text-base sm:text-xl font-bold text-white">¿Cómo se quitan los Estados?</h3>
         </div>
-        <div class="p-6 space-y-6">
-          <!-- PvP sin narrador -->
-          <div class="bg-discord-base p-5 rounded-xl border border-discord-light border-l-4 border-emerald-400">
+        <div class="p-4 sm:p-6 space-y-4 sm:space-y-6">
+          <div class="bg-discord-base p-3.5 sm:p-5 rounded-xl border border-discord-light border-l-4 border-emerald-400">
             <div class="flex items-center gap-2 mb-3 border-b border-discord-light/40 pb-2">
               <span class="text-emerald-400 font-bold text-xs uppercase tracking-wider">🆚 PvP sin narrador</span>
             </div>
@@ -1002,12 +917,11 @@
             </ul>
           </div>
 
-          <!-- Con narrador -->
-          <div class="bg-discord-base p-5 rounded-xl border border-discord-light border-l-4 border-amber-400">
+          <div class="bg-discord-base p-3.5 sm:p-5 rounded-xl border border-discord-light border-l-4 border-amber-400">
             <div class="flex items-center gap-2 mb-3 border-b border-discord-light/40 pb-2">
               <span class="text-amber-400 font-bold text-xs uppercase tracking-wider">📖 Sala con Narrador</span>
             </div>
-            <p class="text-sm text-discord-text mb-3">
+            <p class="text-sm text-discord-text">
               El Narrador decide cuándo un estado se retira naturalmente según la historia. Pero tú, como jugador, puedes intentar quitártelo de la <strong class="text-white">misma forma que en PvP sin narrador</strong>: con una <code class="font-mono text-indigo-300 bg-discord-darkest px-1 py-0.5 rounded">/accion</code> superando la dificultad, siempre que tenga coherencia con lo que está ocurriendo en la escena.
             </p>
           </div>
@@ -1016,160 +930,148 @@
 
       <!-- Estados que alteran stats -->
       <div class="bg-discord-darker rounded-2xl border border-discord-light overflow-hidden shadow-lg">
-        <div class="bg-discord-base px-6 py-4 border-b border-discord-light flex items-center gap-3">
-          <span class="w-8 h-8 rounded-xl bg-discord-blurple text-white font-bold flex items-center justify-center text-sm">4</span>
-          <h3 class="text-lg sm:text-xl font-bold text-white">Estados que Alteran tus Stats</h3>
+        <div class="bg-discord-base px-4 sm:px-6 py-3.5 sm:py-4 border-b border-discord-light flex items-center gap-2.5 sm:gap-3">
+          <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-discord-blurple text-white font-bold flex items-center justify-center text-xs sm:text-sm shrink-0">4</span>
+          <h3 class="text-base sm:text-xl font-bold text-white">Estados que Alteran tus Stats</h3>
         </div>
-        <div class="p-6 space-y-4">
-          <p class="text-sm text-discord-text mb-3">
+        <div class="p-4 sm:p-6 space-y-3">
+          <p class="text-sm text-discord-text">
             Modifican directamente tu <strong class="text-white">Vida (❤️)</strong>, <strong class="text-white">Resistencia/Defensa (🛡️)</strong>, <strong class="text-white">Reflejos (👁️)</strong> o <strong class="text-white">Precisión (🎯)</strong>.
           </p>
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
-            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50">
-              <p class="text-xs text-rose-400 font-bold mb-1">🩸 Envenenado</p>
-              <p class="text-xs text-discord-text">-10 HP por turno (Mínimo 10 HP)</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
+              <span class="text-lg shrink-0">🩸</span>
+              <div><p class="text-xs text-rose-400 font-bold">Envenenado</p><p class="text-xs text-discord-text">-10 HP por turno (Mínimo 10 HP)</p></div>
             </div>
-            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50">
-              <p class="text-xs text-rose-400 font-bold mb-1">🔥 Quemado</p>
-              <p class="text-xs text-discord-text">-8 HP (Mínimo 20 HP) y -5 RES por 1 turno</p>
+            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
+              <span class="text-lg shrink-0">🔥</span>
+              <div><p class="text-xs text-rose-400 font-bold">Quemado</p><p class="text-xs text-discord-text">-8 HP (Mínimo 20 HP) y -5 RES por 1 turno</p></div>
             </div>
-            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50">
-              <p class="text-xs text-rose-400 font-bold mb-1">🩸 Sangrando</p>
-              <p class="text-xs text-discord-text">-11 HP por turno (Mínimo 10 HP)</p>
+            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
+              <span class="text-lg shrink-0">🩸</span>
+              <div><p class="text-xs text-rose-400 font-bold">Sangrando</p><p class="text-xs text-discord-text">-11 HP por turno (Mínimo 10 HP)</p></div>
             </div>
-            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50">
-              <p class="text-xs text-rose-400 font-bold mb-1">☢️ Corroído</p>
-              <p class="text-xs text-discord-text">-10 Resistencia</p>
+            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
+              <span class="text-lg shrink-0">☢️</span>
+              <div><p class="text-xs text-rose-400 font-bold">Corroído</p><p class="text-xs text-discord-text">-10 Resistencia</p></div>
             </div>
-            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50">
-              <p class="text-xs text-sky-400 font-bold mb-1">🥴 Aturdido</p>
-              <p class="text-xs text-discord-text">-10 Imprecisión por 1 turno</p>
+            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
+              <span class="text-lg shrink-0">🥴</span>
+              <div><p class="text-xs text-sky-400 font-bold">Aturdido</p><p class="text-xs text-discord-text">-10 Imprecisión por 1 turno</p></div>
             </div>
-            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50">
-              <p class="text-xs text-sky-400 font-bold mb-1">😵 Desequilibrado</p>
-              <p class="text-xs text-discord-text">-10 Indefensión por 1 turno</p>
+            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
+              <span class="text-lg shrink-0">😵</span>
+              <div><p class="text-xs text-sky-400 font-bold">Desequilibrado</p><p class="text-xs text-discord-text">-10 Indefensión por 1 turno</p></div>
             </div>
-            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50">
-              <p class="text-xs text-sky-400 font-bold mb-1">🐌 Pesado</p>
-              <p class="text-xs text-discord-text">-6 Reflejos</p>
+            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
+              <span class="text-lg shrink-0">🐌</span>
+              <div><p class="text-xs text-sky-400 font-bold">Pesado</p><p class="text-xs text-discord-text">-6 Reflejos</p></div>
             </div>
-            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50">
-              <p class="text-xs text-emerald-400 font-bold mb-1">🦺 Blindado</p>
-              <p class="text-xs text-discord-text">+10 Resistencia</p>
+            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
+              <span class="text-lg shrink-0">🦺</span>
+              <div><p class="text-xs text-emerald-400 font-bold">Blindado</p><p class="text-xs text-discord-text">+10 Resistencia</p></div>
             </div>
-            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50">
-              <p class="text-xs text-purple-400 font-bold mb-1">👁️‍🗨️🚫 Cegado</p>
-              <p class="text-xs text-discord-text">-15 Imprecisión por 1 turno</p>
+            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
+              <span class="text-lg shrink-0">👁️‍🗨️🚫</span>
+              <div><p class="text-xs text-purple-400 font-bold">Cegado</p><p class="text-xs text-discord-text">-15 Imprecisión por 1 turno</p></div>
             </div>
-            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50">
-              <p class="text-xs text-emerald-400 font-bold mb-1">☄️ Acelerado</p>
-              <p class="text-xs text-discord-text">+8 Reflejos</p>
+            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
+              <span class="text-lg shrink-0">☄️</span>
+              <div><p class="text-xs text-emerald-400 font-bold">Acelerado</p><p class="text-xs text-discord-text">+8 Reflejos</p></div>
             </div>
-            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50">
-              <p class="text-xs text-purple-400 font-bold mb-1">⚡ Electrificado</p>
-              <p class="text-xs text-discord-text">-6 Reflejos y -6 Imprecisión</p>
+            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
+              <span class="text-lg shrink-0">⚡</span>
+              <div><p class="text-xs text-purple-400 font-bold">Electrificado</p><p class="text-xs text-discord-text">-6 Reflejos y -6 Imprecisión</p></div>
             </div>
-            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50">
-              <p class="text-xs text-purple-400 font-bold mb-1">⛓️ Inmovilizado</p>
-              <p class="text-xs text-discord-text">No puedes moverte y -10 Reflejos</p>
+            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
+              <span class="text-lg shrink-0">⛓️</span>
+              <div><p class="text-xs text-purple-400 font-bold">Inmovilizado</p><p class="text-xs text-discord-text">No puedes moverte y -10 Reflejos</p></div>
             </div>
-            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50">
-              <p class="text-xs text-indigo-400 font-bold mb-1">💤 Dormido</p>
-              <p class="text-xs text-discord-text">No puedes moverte, -10 Reflejos y -5 Indefensión</p>
+            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
+              <span class="text-lg shrink-0">💤</span>
+              <div><p class="text-xs text-indigo-400 font-bold">Dormido</p><p class="text-xs text-discord-text">No puedes moverte, -10 Reflejos y -5 Indefensión</p></div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Estados de control y roll -->
+      <!-- Estados de control -->
       <div class="bg-discord-darker rounded-2xl border border-discord-light overflow-hidden shadow-lg">
-        <div class="bg-discord-base px-6 py-4 border-b border-discord-light flex items-center gap-3">
-          <span class="w-8 h-8 rounded-xl bg-discord-blurple text-white font-bold flex items-center justify-center text-sm">5</span>
-          <h3 class="text-lg sm:text-xl font-bold text-white">Estados de Control y Rol</h3>
+        <div class="bg-discord-base px-4 sm:px-6 py-3.5 sm:py-4 border-b border-discord-light flex items-center gap-2.5 sm:gap-3">
+          <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-discord-blurple text-white font-bold flex items-center justify-center text-xs sm:text-sm shrink-0">5</span>
+          <h3 class="text-base sm:text-xl font-bold text-white">Estados de Control y Rol</h3>
         </div>
-        <div class="p-6 space-y-4">
-          <p class="text-sm text-discord-text mb-3">
+        <div class="p-4 sm:p-6 space-y-3">
+          <p class="text-sm text-discord-text">
             Cambian lo que tu personaje <strong class="text-white">puede o no puede hacer</strong> en el rol, sin tocar sus stats.
           </p>
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50">
-              <p class="text-xs text-rose-400 font-bold mb-1">🥶 Congelado</p>
-              <p class="text-xs text-discord-text">Paralizado totalmente. Puedes pensar y mirar, pero no moverte.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">
+            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
+              <span class="text-lg shrink-0">🥶</span>
+              <div><p class="text-xs text-rose-400 font-bold">Congelado</p><p class="text-xs text-discord-text">Paralizado totalmente. Puedes pensar y mirar, pero no moverte.</p></div>
             </div>
-            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50">
-              <p class="text-xs text-rose-400 font-bold mb-1">😱 Asustado</p>
-              <p class="text-xs text-discord-text">Terror incontrolable. Prohibido acercarte a la fuente del susto.</p>
+            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
+              <span class="text-lg shrink-0">😱</span>
+              <div><p class="text-xs text-rose-400 font-bold">Asustado</p><p class="text-xs text-discord-text">Terror incontrolable. Prohibido acercarte a la fuente del susto.</p></div>
             </div>
-            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50">
-              <p class="text-xs text-rose-400 font-bold mb-1">🧠 Hipnotizado</p>
-              <p class="text-xs text-discord-text">Tu cuerpo se mueve solo a merced del hipnotista. Aún puedes pensar.</p>
+            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
+              <span class="text-lg shrink-0">🧠</span>
+              <div><p class="text-xs text-rose-400 font-bold">Hipnotizado</p><p class="text-xs text-discord-text">Tu cuerpo se mueve solo a merced del hipnotista. Aún puedes pensar.</p></div>
             </div>
-            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50">
-              <p class="text-xs text-sky-400 font-bold mb-1">😶‍🌫️ Invisible</p>
-              <p class="text-xs text-discord-text">No te pueden ver con los ojos.</p>
+            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
+              <span class="text-lg shrink-0">😶‍🌫️</span>
+              <div><p class="text-xs text-sky-400 font-bold">Invisible</p><p class="text-xs text-discord-text">No te pueden ver con los ojos.</p></div>
             </div>
-            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50">
-              <p class="text-xs text-sky-400 font-bold mb-1">👻 Intangible</p>
-              <p class="text-xs text-discord-text">La materia pasa a través de ti sin tocarte.</p>
+            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
+              <span class="text-lg shrink-0">👻</span>
+              <div><p class="text-xs text-sky-400 font-bold">Intangible</p><p class="text-xs text-discord-text">La materia pasa a través de ti sin tocarte.</p></div>
             </div>
-            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50">
-              <p class="text-xs text-sky-400 font-bold mb-1">🤐 Silenciado</p>
-              <p class="text-xs text-discord-text">No puedes hablar.</p>
+            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
+              <span class="text-lg shrink-0">🤐</span>
+              <div><p class="text-xs text-sky-400 font-bold">Silenciado</p><p class="text-xs text-discord-text">No puedes hablar.</p></div>
             </div>
-            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50">
-              <p class="text-xs text-purple-400 font-bold mb-1">🥀 Debilitado</p>
-              <p class="text-xs text-discord-text">Te sientes completamente sin fuerzas.</p>
+            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
+              <span class="text-lg shrink-0">🥀</span>
+              <div><p class="text-xs text-purple-400 font-bold">Debilitado</p><p class="text-xs text-discord-text">Te sientes completamente sin fuerzas.</p></div>
             </div>
-            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50">
-              <p class="text-xs text-rose-400 font-bold mb-1">😡 Enfurecido</p>
-              <p class="text-xs text-discord-text">No puedes apartar tu atención ni tus ataques de tu objetivo.</p>
+            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
+              <span class="text-lg shrink-0">😡</span>
+              <div><p class="text-xs text-rose-400 font-bold">Enfurecido</p><p class="text-xs text-discord-text">No puedes apartar tu atención ni tus ataques de tu objetivo.</p></div>
             </div>
-            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50">
-              <p class="text-xs text-purple-400 font-bold mb-1">🤢 Infectado</p>
-              <p class="text-xs text-discord-text">Estás enfermo. Algo en tu cuerpo no va bien...</p>
+            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
+              <span class="text-lg shrink-0">🤢</span>
+              <div><p class="text-xs text-purple-400 font-bold">Infectado</p><p class="text-xs text-discord-text">Estás enfermo. Algo en tu cuerpo no va bien...</p></div>
             </div>
-            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50">
-              <p class="text-xs text-purple-400 font-bold mb-1">⛓️‍💥 Lesionado</p>
-              <p class="text-xs text-discord-text">Huesos u órganos molidos. Movilidad limitada.</p>
+            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
+              <span class="text-lg shrink-0">⛓️‍💥</span>
+              <div><p class="text-xs text-purple-400 font-bold">Lesionado</p><p class="text-xs text-discord-text">Huesos u órganos molidos. Movilidad limitada.</p></div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ========================================================= -->
-    <!-- PESTAÑA 5: LISTA DE COMANDOS POR CATEGORÍA                -->
-    <!-- ========================================================= -->
-    <section id="tab-comandos" class="tab-panel hidden space-y-6">
-      <div class="bg-gradient-to-r from-discord-darker to-discord-base p-6 rounded-2xl border border-discord-light shadow-md">
-        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+    <!-- ===== PESTAÑA 6: COMANDOS ===== -->
+    <section id="tab-comandos" class="tab-panel hidden space-y-5 sm:space-y-6">
+      <div class="bg-gradient-to-r from-discord-darker to-discord-base p-4 sm:p-6 rounded-2xl border border-discord-light shadow-md">
+        <div class="flex flex-col gap-4">
           <div>
-            <h2 class="text-2xl font-bold text-white flex items-center gap-2.5">
+            <h2 class="text-lg sm:text-2xl font-bold text-white flex items-center gap-2.5">
               <span>🛠️</span> LISTA DE COMANDOS POR CATEGORÍA
             </h2>
             <p class="text-discord-muted mt-1 text-sm">
-              Filtra por categoría o escribe para buscar comandos por nombre o descripción. Haz clic en <strong>Copiar</strong> para llevarlo directo a Discord.
+              Filtra por categoría o escribe para buscar comandos por nombre o descripción. Pulsa <strong>Copiar</strong> para llevarlo directo a Discord.
             </p>
           </div>
 
-          <!-- Buscador interno de comandos -->
-          <div class="relative w-full lg:w-80">
+          <div class="relative w-full md:w-80 md:self-end">
             <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-discord-muted">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
               </svg>
             </div>
-            <input
-              type="text"
-              id="cmd-search-input"
-              placeholder="Filtrar comandos..."
-              class="w-full bg-discord-darkest text-sm text-white placeholder-discord-muted pl-10 pr-8 py-2.5 rounded-xl border border-discord-light focus:outline-none focus:border-discord-blurple focus:ring-2 focus:ring-discord-blurple/30 transition-all"
-            />
-            <button
-              id="cmd-search-clear"
-              title="Limpiar filtro"
-              class="hidden absolute inset-y-0 right-0 pr-2.5 flex items-center text-discord-muted hover:text-white"
-            >
+            <input type="text" id="cmd-search-input" placeholder="Filtrar comandos..." class="w-full bg-discord-darkest text-[16px] sm:text-sm text-white placeholder-discord-muted pl-10 pr-9 py-2.5 rounded-xl border border-discord-light focus:outline-none focus:border-discord-blurple focus:ring-2 focus:ring-discord-blurple/30 transition-all" />
+            <button id="cmd-search-clear" title="Limpiar filtro" class="hidden absolute inset-y-0 right-0 pr-2.5 flex items-center text-discord-muted hover:text-white">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
               </svg>
@@ -1177,31 +1079,28 @@
           </div>
         </div>
 
-        <!-- Botones de Filtro por Categoría -->
-        <div class="mt-5 flex flex-wrap items-center gap-2" id="category-filters">
-          <button data-category="all" class="cat-filter-btn active-cat px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-discord-blurple text-white shadow transition">
+        <div class="mt-4 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="category-filters">
+          <button data-category="all" class="cat-filter-btn active-cat whitespace-nowrap px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-discord-blurple text-white shadow transition">
             Todos (<span id="count-all">0</span>)
           </button>
-          <button data-category="registro" class="cat-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-discord-darkest text-discord-muted hover:text-white hover:bg-discord-light transition">
-            📝 Registro Jugadores (<span id="count-registro">0</span>)
+          <button data-category="registro" class="cat-filter-btn whitespace-nowrap px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-discord-darkest text-discord-muted hover:text-white hover:bg-discord-light transition">
+            📝 Registro (<span id="count-registro">0</span>)
           </button>
-          <button data-category="jugadores" class="cat-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-discord-darkest text-discord-muted hover:text-white hover:bg-discord-light transition">
+          <button data-category="jugadores" class="cat-filter-btn whitespace-nowrap px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-discord-darkest text-discord-muted hover:text-white hover:bg-discord-light transition">
             👤 Jugadores (<span id="count-jugadores">0</span>)
           </button>
-          <button data-category="combate" class="cat-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-discord-darkest text-discord-muted hover:text-white hover:bg-discord-light transition">
-            🎲 Combate y Dados (<span id="count-combate">0</span>)
+          <button data-category="combate" class="cat-filter-btn whitespace-nowrap px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-discord-darkest text-discord-muted hover:text-white hover:bg-discord-light transition">
+            🎲 Combate (<span id="count-combate">0</span>)
           </button>
-          <button data-category="narrador" class="cat-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-discord-darkest text-discord-muted hover:text-white hover:bg-discord-light transition">
-            🧙‍♂️ Narrador / DM (<span id="count-narrador">0</span>)
+          <button data-category="narrador" class="cat-filter-btn whitespace-nowrap px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-discord-darkest text-discord-muted hover:text-white hover:bg-discord-light transition">
+            🧙‍♂️ Narrador (<span id="count-narrador">0</span>)
           </button>
         </div>
       </div>
 
-      <!-- Contenedor Dinámico de Tarjetas de Comandos -->
-      <div id="commands-container" class="space-y-8"></div>
+      <div id="commands-container" class="space-y-6 sm:space-y-8"></div>
 
-      <!-- Estado Vacío si no hay resultados -->
-      <div id="commands-empty-state" class="hidden bg-discord-darker p-10 rounded-2xl border border-discord-light text-center space-y-3">
+      <div id="commands-empty-state" class="hidden bg-discord-darker p-8 sm:p-10 rounded-2xl border border-discord-light text-center space-y-3">
         <div class="text-4xl">🔍</div>
         <h3 class="text-lg font-bold text-white">No se encontraron comandos</h3>
         <p class="text-sm text-discord-muted max-w-md mx-auto">
@@ -1215,345 +1114,116 @@
 
   </main>
 
-  <!-- Pie de Página -->
-  <footer class="bg-discord-darker border-t border-discord-darkest py-6 px-4 text-center text-xs sm:text-sm text-discord-muted">
+  <!-- FOOTER -->
+  <footer class="bg-discord-darker border-t border-discord-darkest py-5 px-4 text-center text-xs sm:text-sm text-discord-muted">
     <p>Manual de <strong class="text-white">Legend of Gods and Demons</strong> • Sigue estas reglas o serás cocoteado en Discord</p>
   </footer>
 
-  <!-- Lógica JavaScript Autocontenida -->
+  <!-- BARRA DE NAVEGACIÓN INFERIOR (solo móvil) -->
+  <nav class="bottom-nav fixed bottom-0 left-0 right-0 z-50 md:hidden bg-discord-darker border-t border-discord-darkest shadow-[0_-4px_20px_rgba(0,0,0,0.4)]">
+    <div class="grid grid-cols-6">
+      <button data-tab="guia" class="tab-btn-mobile flex flex-col items-center justify-center py-2 gap-0.5 text-[10px] font-semibold text-discord-blurple">
+        <span class="text-lg leading-none">📖</span><span>Guía</span>
+      </button>
+      <button data-tab="sala" class="tab-btn-mobile flex flex-col items-center justify-center py-2 gap-0.5 text-[10px] font-semibold text-discord-muted">
+        <span class="text-lg leading-none">🎭</span><span>Sala</span>
+      </button>
+      <button data-tab="stats" class="tab-btn-mobile flex flex-col items-center justify-center py-2 gap-0.5 text-[10px] font-semibold text-discord-muted">
+        <span class="text-lg leading-none">📊</span><span>Stats</span>
+      </button>
+      <button data-tab="combate" class="tab-btn-mobile flex flex-col items-center justify-center py-2 gap-0.5 text-[10px] font-semibold text-discord-muted">
+        <span class="text-lg leading-none">⚔️</span><span>Combate</span>
+      </button>
+      <button data-tab="estados" class="tab-btn-mobile flex flex-col items-center justify-center py-2 gap-0.5 text-[10px] font-semibold text-discord-muted">
+        <span class="text-lg leading-none">📋</span><span>Estados</span>
+      </button>
+      <button data-tab="comandos" class="tab-btn-mobile flex flex-col items-center justify-center py-2 gap-0.5 text-[10px] font-semibold text-discord-muted relative">
+        <span class="text-lg leading-none">🛠️</span><span>Comandos</span>
+        <span id="cmd-badge-count" class="absolute top-1 right-1/2 translate-x-5 min-w-[18px] text-center px-1 py-0.2 text-[9px] font-bold rounded-full bg-discord-blurple text-white">36</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- LÓGICA JS -->
   <script>
-    // =========================================================================
-    // BASE DE DATOS ÍNTEGRA DE COMANDOS
-    // =========================================================================
     const COMMANDS_DATA = [
-      // 📝 Registro Jugadores (comandos con prefijo "!")
-      {
-        category: 'registro',
-        categoryLabel: '📝 Registro Jugadores',
-        categoryNote: 'Estos comandos se escriben en el canal 〘🔧〙𝑅𝑒𝑔𝑖𝑠𝑡𝑟𝑜𝑠',
-        cmd: '!registro',
-        copyValue: '!registro',
-        args: '(+ imagen adjunta)',
-        desc: 'Crea un nuevo personaje desde cero (puedes tener varios guardados).'
-      },
-      {
-        category: 'registro',
-        categoryLabel: '📝 Registro Jugadores',
-        categoryNote: 'Estos comandos se escriben en el canal 〘🔧〙𝑅𝑒𝑔𝑖𝑠𝑡𝑟𝑜𝑠',
-        cmd: '!imagen',
-        copyValue: '!imagen',
-        args: '(+ imagen adjunta)',
-        desc: 'Cambia la imagen de tu personaje activo.'
-      },
-      {
-        category: 'registro',
-        categoryLabel: '📝 Registro Jugadores',
-        categoryNote: 'Estos comandos se escriben en el canal 〘🔧〙𝑅𝑒𝑔𝑖𝑠𝑡𝑟𝑜𝑠',
-        cmd: '!tecnica',
-        copyValue: '!tecnica',
-        args: '(+ imagen adjunta)',
-        desc: 'Registra una nueva técnica (Ataque, Defensa, Utilidad, Berserker o Curativa).'
-      },
-      {
-        category: 'registro',
-        categoryLabel: '📝 Registro Jugadores',
-        categoryNote: 'Estos comandos se escriben en el canal 〘🔧〙𝑅𝑒𝑔𝑖𝑠𝑡𝑟𝑜𝑠',
-        cmd: '!transformacion',
-        copyValue: '!transformacion',
-        args: '(+ imagen adjunta)',
-        desc: 'Crea una transformación con mejoras de habilidades.'
-      },
-      {
-        category: 'registro',
-        categoryLabel: '📝 Registro Jugadores',
-        categoryNote: 'Estos comandos se escriben en el canal 〘🔧〙𝑅𝑒𝑔𝑖𝑠𝑡𝑟𝑜𝑠',
-        cmd: '!armadura',
-        copyValue: '!armadura',
-        args: '(+ imagen adjunta)',
-        desc: 'Registra una armadura que otorga bonos pasivos de stats.'
-      },
-
-      // 👤 Jugadores (comandos "/")
-      {
-        category: 'jugadores',
-        categoryLabel: '👤 Gestión de Personaje (Jugadores)',
-        cmd: '/ver',
-        copyValue: '/ver',
-        args: '',
-        desc: 'Consulta la ficha completa, stats, habilidades, técnicas y estados de un personaje.'
-      },
-      {
-        category: 'jugadores',
-        categoryLabel: '👤 Gestión de Personaje (Jugadores)',
-        cmd: '/editar',
-        copyValue: '/editar',
-        args: '',
-        desc: 'Modifica nombre, prefijo, raza, lore, o elimina/sacrifica personajes de tu lista.'
-      },
-      {
-        category: 'jugadores',
-        categoryLabel: '👤 Gestión de Personaje (Jugadores)',
-        cmd: '/cambiar',
-        copyValue: '/cambiar',
-        args: '',
-        desc: 'Cambia tu personaje activo por otro de tu lista (solo fuera de sala activa).'
-      },
-      {
-        category: 'jugadores',
-        categoryLabel: '👤 Gestión de Personaje (Jugadores)',
-        cmd: '/tecnica',
-        copyValue: '/tecnica',
-        args: '',
-        desc: 'Consulta, edita nombre/descripción o elimina técnicas registradas.'
-      },
-      {
-        category: 'jugadores',
-        categoryLabel: '👤 Gestión de Personaje (Jugadores)',
-        cmd: '/transformacion',
-        copyValue: '/transformacion',
-        args: '',
-        desc: 'Mejora (redistribuye puntos) o elimina una transformación.'
-      },
-      {
-        category: 'jugadores',
-        categoryLabel: '👤 Gestión de Personaje (Jugadores)',
-        cmd: '/transformarse',
-        copyValue: '/transformarse',
-        args: '',
-        desc: 'Activa o desactiva una transformación en medio de una sala de rol.'
-      },
-      {
-        category: 'jugadores',
-        categoryLabel: '👤 Gestión de Personaje (Jugadores)',
-        cmd: '/formato',
-        copyValue: '/formato',
-        args: '',
-        desc: 'Activa o desactiva el formateo automático de acciones (**), diálogos y código (++).'
-      },
-      {
-        category: 'jugadores',
-        categoryLabel: '👤 Gestión de Personaje (Jugadores)',
-        cmd: '/maestria',
-        copyValue: '/maestria',
-        args: '',
-        desc: 'Gasta tus puntos de maestría acumulados para subir HP y stats.'
-      },
-      {
-        category: 'jugadores',
-        categoryLabel: '👤 Gestión de Personaje (Jugadores)',
-        cmd: '/entrenar',
-        copyValue: '/entrenar',
-        args: '',
-        desc: 'Entrena una habilidad o tecnica en la Zona de Entrenamiento.'
-      },
-      {
-        category: 'jugadores',
-        categoryLabel: '👤 Gestión de Personaje (Jugadores)',
-        cmd: '/mision',
-        copyValue: '/mision',
-        args: '',
-        desc: 'Realiza tu tirada de habilidad o tecnica en un hilo de Misiones.'
-      },
-      {
-        category: 'jugadores',
-        categoryLabel: '👤 Gestión de Personaje (Jugadores)',
-        cmd: '/objeto',
-        copyValue: '/objeto',
-        args: '',
-        desc: 'Revisa los objetos de la sala (ver), entrega (dar) o gestiona ítems.'
-      },
-      {
-        category: 'jugadores',
-        categoryLabel: '👤 Gestión de Personaje (Jugadores)',
-        cmd: '/pasarturno',
-        copyValue: '/pasarturno',
-        args: '',
-        desc: 'Cede tu turno activo a otro jugador de la sala.'
-      },
-
-      // 🎲 Combate y Dados (Jugadores)
-      {
-        category: 'combate',
-        categoryLabel: '🎲 Combate y Dados (Jugadores)',
-        cmd: '/ataque',
-        copyValue: '/ataque',
-        args: '',
-        desc: 'Realiza un ataque directo contra un enemigo o NPC.',
-        subcmds: [
-          { name: 'basico', desc: 'Ataque básico: elige enemigo, describe tu acción y opcionalmente usa una habilidad o define letalidad.' },
-          { name: 'tecnica', desc: 'Ataque con técnica: elige enemigo, técnica y describe tu acción; opcionalmente define letalidad.' },
-          { name: 'objeto', desc: 'Ataque con objeto: elige enemigo, usa un objeto y describe tu acción; opcionalmente define letalidad.' }
-        ]
-      },
-      {
-        category: 'combate',
-        categoryLabel: '🎲 Combate y Dados (Jugadores)',
-        cmd: '/accion',
-        copyValue: '/accion',
-        args: '',
-        desc: 'Ejecuta una maniobra táctica en combate.',
-        subcmds: [
-          { name: 'basica', desc: 'Acción básica: describe tu acción, opcionalmente usa una habilidad, declara estrategia o intenta inducir un estado.' },
-          { name: 'tecnica', desc: 'Acción con técnica: elige una técnica, describe tu acción, declara estrategia o intenta inducir un estado.' },
-          { name: 'objeto', desc: 'Acción con objeto: elige un objeto y describe tu acción.' },
-          { name: 'berserker', desc: 'Acción berserker: elige una técnica para entrar en modo berserker.' },
-          { name: 'curarme', desc: 'Autocuración: elige una técnica para curarte a ti mismo.' },
-          { name: 'curar-aliado', desc: 'Curar aliado: elige a quién curar, una técnica y describe tu acción.' }
-        ]
-      },
-      {
-        category: 'combate',
-        categoryLabel: '🎲 Combate y Dados (Jugadores)',
-        cmd: '/dado',
-        copyValue: '/dado',
-        args: '',
-        desc: 'Lanza dados simples (roll D5/D10/D20, roll-personalizado o roll-habilidad).'
-      },
-      {
-        category: 'combate',
-        categoryLabel: '🎲 Combate y Dados (Jugadores)',
-        cmd: '/iniciativa',
-        copyValue: '/iniciativa',
-        args: '',
-        desc: 'Sistema de iniciativa de combate.',
-        subcmds: [
-          { name: 'lanzar', desc: 'Lanza la iniciativa entre todos los jugadores de la sala activa.' },
-          { name: 'ver', desc: 'Consulta el orden actual de iniciativa.' }
-        ]
-      },
-
-      // 🧙‍♂️ Herramientas de Narrador / DM
-      {
-        category: 'narrador',
-        categoryLabel: '🧙‍♂️ Herramientas de Narrador / DM',
-        cmd: '!rol',
-        copyValue: '!rol',
-        args: '(+ imagen opcional)',
-        desc: 'Abre o cierra la sesión de rol en tu mapa o hilo asignado.'
-      },
-      {
-        category: 'narrador',
-        categoryLabel: '🧙‍♂️ Herramientas de Narrador / DM',
-        cmd: '!mapa',
-        copyValue: '!mapa',
-        args: '(+ imagen adjunta)',
-        desc: 'Actualiza la imagen del escenario/entorno actual de la sala.'
-      },
-      {
-        category: 'narrador',
-        categoryLabel: '🧙‍♂️ Herramientas de Narrador / DM',
-        cmd: '!!narrador',
-        copyValue: '!!narrador',
-        args: '',
-        desc: 'Fija tu tupper en modo Narrador global (usa !!off para desfijarlo).'
-      },
-      {
-        category: 'narrador',
-        categoryLabel: '🧙‍♂️ Herramientas de Narrador / DM',
-        cmd: '/sala',
-        copyValue: '/sala',
-        args: '',
-        desc: 'Configura la sala: modolibre, abrir-cerrar, maxplayer, kick, ban o desban.'
-      },
-      {
-        category: 'narrador',
-        categoryLabel: '🧙‍♂️ Herramientas de Narrador / DM',
-        cmd: '/turno',
-        copyValue: '/turno',
-        args: '',
-        desc: 'Asigna turno exclusivo (principal) o añade/quita turno (compartido) a un jugador.'
-      },
-      {
-        category: 'narrador',
-        categoryLabel: '🧙‍♂️ Herramientas de Narrador / DM',
-        cmd: '/actualizarmenu',
-        copyValue: '/actualizarmenu',
-        args: '',
-        desc: 'Reenvía y refresca el panel de botones de la sala activa.'
-      },
-      {
-        category: 'narrador',
-        categoryLabel: '🧙‍♂️ Herramientas de Narrador / DM',
-        cmd: '/npc',
-        copyValue: '/npc',
-        args: '',
-        desc: 'Crea (crear-sencillo / crear-completo), edita, activa/desactiva, copia o elimina NPCs.'
-      },
-      {
-        category: 'narrador',
-        categoryLabel: '🧙‍♂️ Herramientas de Narrador / DM',
-        cmd: '/npc-ataque y /npc-accion',
-        copyValue: '/npc-ataque',
-        args: '',
-        desc: 'Ejecuta ataques o tiradas de acción controlando a un NPC de la sala.'
-      },
-      {
-        category: 'narrador',
-        categoryLabel: '🧙‍♂️ Herramientas de Narrador / DM',
-        cmd: '/daño y /curar',
-        copyValue: '/daño',
-        args: '',
-        desc: 'Aplica daño o curación (individual o multiple) a jugadores o NPCs.'
-      },
-      {
-        category: 'narrador',
-        categoryLabel: '🧙‍♂️ Herramientas de Narrador / DM',
-        cmd: '/estado',
-        copyValue: '/estado',
-        args: '',
-        desc: 'Consulta (ver), aplica (otorgar), crea (crear-otorgar) o remueve (quitar) estados alterados.'
-      },
-      {
-        category: 'narrador',
-        categoryLabel: '🧙‍♂️ Herramientas de Narrador / DM',
-        cmd: '/objetocrear',
-        copyValue: '/objetocrear',
-        args: '',
-        desc: 'Crea armas de ataque, armas de defensa, objetos curativos o de utilidad para la sala.'
-      },
-      {
-        category: 'narrador',
-        categoryLabel: '🧙‍♂️ Herramientas de Narrador / DM',
-        cmd: '/variables',
-        copyValue: '/variables',
-        args: '',
-        desc: 'Crea y modifica contadores personalizados por jugador en el mapa (ej. dinero, cordura, energía).'
-      },
-      {
-        category: 'narrador',
-        categoryLabel: '🧙‍♂️ Herramientas de Narrador / DM',
-        cmd: '/selector-aleatorio',
-        copyValue: '/selector-aleatorio',
-        args: '',
-        desc: 'Elige al azar entre varias opciones para aplicar eventos o castigos a jugadores.'
-      },
-      {
-        category: 'narrador',
-        categoryLabel: '🧙‍♂️ Herramientas de Narrador / DM',
-        cmd: '/crearmision',
-        copyValue: '/crearmision',
-        args: '',
-        desc: 'Crea una misión pública con dificultad, acierto mínimo y habilidad requerida en un hilo.'
-      },
-      {
-        category: 'narrador',
-        categoryLabel: '🧙‍♂️ Herramientas de Narrador / DM',
-        cmd: '/registrar-narrador',
-        copyValue: '/registrar-narrador',
-        args: '(Admin)',
-        desc: 'Asigna un mapa nuevo a un usuario narrador.'
-      }
+      // Registro
+      { category: 'registro', categoryLabel: '📝 Registro Jugadores', categoryNote: 'Estos comandos se escriben en el canal 〘🔧〙𝑅𝑒𝑔𝑖𝑠𝑡𝑟𝑜𝑠', cmd: '!registro', copyValue: '!registro', args: '(+ imagen adjunta)', desc: 'Crea un nuevo personaje desde cero (puedes tener varios guardados).' },
+      { category: 'registro', categoryLabel: '📝 Registro Jugadores', categoryNote: 'Estos comandos se escriben en el canal 〘🔧〙𝑅𝑒𝑔𝑖𝑠𝑡𝑟𝑜𝑠', cmd: '!imagen', copyValue: '!imagen', args: '(+ imagen adjunta)', desc: 'Cambia la imagen de tu personaje activo.' },
+      { category: 'registro', categoryLabel: '📝 Registro Jugadores', categoryNote: 'Estos comandos se escriben en el canal 〘🔧〙𝑅𝑒𝑔𝑖𝑠𝑡𝑟𝑜𝑠', cmd: '!tecnica', copyValue: '!tecnica', args: '(+ imagen adjunta)', desc: 'Registra una nueva técnica (Ataque, Defensa, Utilidad, Berserker o Curativa).' },
+      { category: 'registro', categoryLabel: '📝 Registro Jugadores', categoryNote: 'Estos comandos se escriben en el canal 〘🔧〙𝑅𝑒𝑔𝑖𝑠𝑡𝑟𝑜𝑠', cmd: '!transformacion', copyValue: '!transformacion', args: '(+ imagen adjunta)', desc: 'Crea una transformación con mejoras de habilidades.' },
+      { category: 'registro', categoryLabel: '📝 Registro Jugadores', categoryNote: 'Estos comandos se escriben en el canal 〘🔧〙𝑅𝑒𝑔𝑖𝑠𝑡𝑟𝑜𝑠', cmd: '!armadura', copyValue: '!armadura', args: '(+ imagen adjunta)', desc: 'Registra una armadura que otorga bonos pasivos de stats.' },
+      // Jugadores
+      { category: 'jugadores', categoryLabel: '👤 Gestión de Personaje (Jugadores)', cmd: '/ver', copyValue: '/ver', args: '', desc: 'Consulta la ficha completa, stats, habilidades, técnicas y estados de un personaje.' },
+      { category: 'jugadores', categoryLabel: '👤 Gestión de Personaje (Jugadores)', cmd: '/editar', copyValue: '/editar', args: '', desc: 'Modifica nombre, prefijo, raza, lore, o elimina/sacrifica personajes de tu lista.' },
+      { category: 'jugadores', categoryLabel: '👤 Gestión de Personaje (Jugadores)', cmd: '/cambiar', copyValue: '/cambiar', args: '', desc: 'Cambia tu personaje activo por otro de tu lista (solo fuera de sala activa).' },
+      { category: 'jugadores', categoryLabel: '👤 Gestión de Personaje (Jugadores)', cmd: '/tecnica', copyValue: '/tecnica', args: '', desc: 'Consulta, edita nombre/descripción o elimina técnicas registradas.' },
+      { category: 'jugadores', categoryLabel: '👤 Gestión de Personaje (Jugadores)', cmd: '/transformacion', copyValue: '/transformacion', args: '', desc: 'Mejora (redistribuye puntos) o elimina una transformación.' },
+      { category: 'jugadores', categoryLabel: '👤 Gestión de Personaje (Jugadores)', cmd: '/transformarse', copyValue: '/transformarse', args: '', desc: 'Activa o desactiva una transformación en medio de una sala de rol.' },
+      { category: 'jugadores', categoryLabel: '👤 Gestión de Personaje (Jugadores)', cmd: '/formato', copyValue: '/formato', args: '', desc: 'Activa o desactiva el formateo automático de acciones (**), diálogos y código (++).' },
+      { category: 'jugadores', categoryLabel: '👤 Gestión de Personaje (Jugadores)', cmd: '/maestria', copyValue: '/maestria', args: '', desc: 'Gasta tus puntos de maestría acumulados para subir HP y stats.' },
+      { category: 'jugadores', categoryLabel: '👤 Gestión de Personaje (Jugadores)', cmd: '/entrenar', copyValue: '/entrenar', args: '', desc: 'Entrena una habilidad o tecnica en la Zona de Entrenamiento.' },
+      { category: 'jugadores', categoryLabel: '👤 Gestión de Personaje (Jugadores)', cmd: '/mision', copyValue: '/mision', args: '', desc: 'Realiza tu tirada de habilidad o tecnica en un hilo de Misiones.' },
+      { category: 'jugadores', categoryLabel: '👤 Gestión de Personaje (Jugadores)', cmd: '/objeto', copyValue: '/objeto', args: '', desc: 'Revisa los objetos de la sala (ver), entrega (dar) o gestiona ítems.' },
+      { category: 'jugadores', categoryLabel: '👤 Gestión de Personaje (Jugadores)', cmd: '/pasarturno', copyValue: '/pasarturno', args: '', desc: 'Cede tu turno activo a otro jugador de la sala.' },
+      // Combate
+      { category: 'combate', categoryLabel: '🎲 Combate y Dados (Jugadores)', cmd: '/ataque', copyValue: '/ataque', args: '', desc: 'Realiza un ataque directo contra un enemigo o NPC.', subcmds: [
+        { name: 'basico', desc: 'Ataque básico: elige enemigo, describe tu acción y opcionalmente usa una habilidad o define letalidad.' },
+        { name: 'tecnica', desc: 'Ataque con técnica: elige enemigo, técnica y describe tu acción; opcionalmente define letalidad.' },
+        { name: 'objeto', desc: 'Ataque con objeto: elige enemigo, usa un objeto y describe tu acción; opcionalmente define letalidad.' }
+      ]},
+      { category: 'combate', categoryLabel: '🎲 Combate y Dados (Jugadores)', cmd: '/accion', copyValue: '/accion', args: '', desc: 'Ejecuta una maniobra táctica en combate.', subcmds: [
+        { name: 'basica', desc: 'Acción básica: describe tu acción, opcionalmente usa una habilidad, declara estrategia o intenta inducir un estado.' },
+        { name: 'tecnica', desc: 'Acción con técnica: elige una técnica, describe tu acción, declara estrategia o intenta inducir un estado.' },
+        { name: 'objeto', desc: 'Acción con objeto: elige un objeto y describe tu acción.' },
+        { name: 'berserker', desc: 'Acción berserker: elige una técnica para entrar en modo berserker.' },
+        { name: 'curarme', desc: 'Autocuración: elige una técnica para curarte a ti mismo.' },
+        { name: 'curar-aliado', desc: 'Curar aliado: elige a quién curar, una técnica y describe tu acción.' }
+      ]},
+      { category: 'combate', categoryLabel: '🎲 Combate y Dados (Jugadores)', cmd: '/dado', copyValue: '/dado', args: '', desc: 'Lanza dados simples (roll D5/D10/D20, roll-personalizado o roll-habilidad).' },
+      { category: 'combate', categoryLabel: '🎲 Combate y Dados (Jugadores)', cmd: '/iniciativa', copyValue: '/iniciativa', args: '', desc: 'Sistema de iniciativa de combate.', subcmds: [
+        { name: 'lanzar', desc: 'Lanza la iniciativa entre todos los jugadores de la sala activa.' },
+        { name: 'ver', desc: 'Consulta el orden actual de iniciativa.' }
+      ]},
+      // Narrador
+      { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / DM', cmd: '!rol', copyValue: '!rol', args: '(+ imagen opcional)', desc: 'Abre o cierra la sesión de rol en tu mapa o hilo asignado.' },
+      { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / DM', cmd: '!mapa', copyValue: '!mapa', args: '(+ imagen adjunta)', desc: 'Actualiza la imagen del escenario/entorno actual de la sala.' },
+      { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / DM', cmd: '!!narrador', copyValue: '!!narrador', args: '', desc: 'Fija tu tupper en modo Narrador global (usa !!off para desfijarlo).' },
+      { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / DM', cmd: '/sala', copyValue: '/sala', args: '', desc: 'Configura la sala: modolibre, abrir-cerrar, maxplayer, kick, ban o desban.' },
+      { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / DM', cmd: '/turno', copyValue: '/turno', args: '', desc: 'Asigna turnos a jugadores.', subcmds: [
+        { name: 'principal', desc: 'Asigna turno exclusivo (principal) a un jugador.' },
+        { name: 'compartido', desc: 'Añade o quita turno compartido a un jugador.' }
+      ]},
+      { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / DM', cmd: '/actualizarmenu', copyValue: '/actualizarmenu', args: '', desc: 'Reenvía y refresca el panel de botones de la sala activa.' },
+      { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / DM', cmd: '/npc', copyValue: '/npc', args: '', desc: 'Gestiona NPCs de la sala.', subcmds: [
+        { name: 'crear-sencillo', desc: 'Crea un NPC sencillo.' },
+        { name: 'crear-completo', desc: 'Crea un NPC con ficha detallada.' },
+        { name: 'editar', desc: 'Edita un NPC existente.' },
+        { name: 'activar/desactivar', desc: 'Activa o desactiva un NPC.' },
+        { name: 'copiar', desc: 'Copia un NPC.' },
+        { name: 'eliminar', desc: 'Elimina un NPC.' }
+      ]},
+      { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / DM', cmd: '/npc-ataque y /npc-accion', copyValue: '/npc-ataque', args: '', desc: 'Ejecuta ataques o tiradas de acción controlando a un NPC de la sala.' },
+      { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / DM', cmd: '/daño y /curar', copyValue: '/daño', args: '', desc: 'Aplica daño o curación (individual o múltiple) a jugadores o NPCs.' },
+      { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / DM', cmd: '/estado', copyValue: '/estado', args: '', desc: 'Gestiona los estados de los jugadores.', subcmds: [
+        { name: 'ver', desc: 'Consulta la descripción de un estado.' },
+        { name: 'otorgar', desc: 'Otorga un estado a un jugador de la sala (solo narrador).' },
+        { name: 'quitar', desc: 'Quita el estado activo de un jugador (solo narrador).' },
+        { name: 'crear-otorgar', desc: 'Crea y otorga un estado personalizado a un jugador (solo narrador).' }
+      ]},
+      { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / DM', cmd: '/objetocrear', copyValue: '/objetocrear', args: '', desc: 'Crea armas de ataque, armas de defensa, objetos curativos o de utilidad para la sala.' },
+      { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / DM', cmd: '/variables', copyValue: '/variables', args: '', desc: 'Crea y modifica contadores personalizados por jugador en el mapa (ej. dinero, cordura, energía).' },
+      { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / DM', cmd: '/selector-aleatorio', copyValue: '/selector-aleatorio', args: '', desc: 'Elige al azar entre varias opciones para aplicar eventos o castigos a jugadores.' },
+      { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / DM', cmd: '/crearmision', copyValue: '/crearmision', args: '', desc: 'Crea una misión pública con dificultad, acierto mínimo y habilidad requerida en un hilo.' },
+      { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / DM', cmd: '/registrar-narrador', copyValue: '/registrar-narrador', args: '(Admin)', desc: 'Asigna un mapa nuevo a un usuario narrador.' },
+      { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / DM', cmd: '/reload', copyValue: '/reload', args: '', desc: 'Recarga los comandos del bot (solo administrador).' }
     ];
 
-    // Estado de la aplicación
     let activeTab = 'guia';
     let selectedCategory = 'all';
     let searchQuery = '';
     let toastTimeout = null;
 
-    // =========================================================================
-    // FUNCIÓN DE COPIADO AL PORTAPAPELES (Compatible con iFrames y Navegadores)
-    // =========================================================================
     function copyText(text) {
       const tempInput = document.createElement('textarea');
       tempInput.value = text;
@@ -1561,7 +1231,6 @@
       tempInput.style.opacity = '0';
       document.body.appendChild(tempInput);
       tempInput.select();
-
       try {
         document.execCommand('copy');
         showToast(`Copiado: ${text}`);
@@ -1576,10 +1245,8 @@
       const toast = document.getElementById('toast-notification');
       const toastMsg = document.getElementById('toast-message');
       toastMsg.textContent = message;
-
       toast.classList.remove('opacity-0', 'translate-y-4');
       toast.classList.add('opacity-100', 'translate-y-0');
-
       if (toastTimeout) clearTimeout(toastTimeout);
       toastTimeout = setTimeout(() => {
         toast.classList.remove('opacity-100', 'translate-y-0');
@@ -1587,13 +1254,10 @@
       }, 2200);
     }
 
-    // =========================================================================
-    // NAVEGACIÓN POR PESTAÑAS
-    // =========================================================================
+    // Navegación de pestañas (desktop + móvil)
     function switchTab(tabId) {
       activeTab = tabId;
 
-      // Actualizar botones de navegación
       document.querySelectorAll('.tab-btn').forEach(btn => {
         const isTarget = btn.getAttribute('data-tab') === tabId;
         if (isTarget) {
@@ -1605,7 +1269,17 @@
         }
       });
 
-      // Mostrar panel correspondiente
+      document.querySelectorAll('.tab-btn-mobile').forEach(btn => {
+        const isTarget = btn.getAttribute('data-tab') === tabId;
+        if (isTarget) {
+          btn.classList.add('text-discord-blurple');
+          btn.classList.remove('text-discord-muted');
+        } else {
+          btn.classList.remove('text-discord-blurple');
+          btn.classList.add('text-discord-muted');
+        }
+      });
+
       document.querySelectorAll('.tab-panel').forEach(panel => {
         if (panel.id === `tab-${tabId}`) {
           panel.classList.remove('hidden');
@@ -1615,37 +1289,36 @@
           panel.classList.remove('tab-content-active');
         }
       });
+
+      // Scroll al inicio
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // =========================================================================
-    // INTERACCIÓN EN SIMULADOR DE SALA DE ROL
-    // =========================================================================
     function highlightRoleBtn(title, description) {
       const descEl = document.getElementById('panel-preview-desc');
       descEl.innerHTML = `<strong class="text-indigo-300 block mb-1">${title}</strong>${description}`;
     }
 
-    // =========================================================================
-    // RENDERIZADO Y FILTRADO DE COMANDOS
-    // =========================================================================
     function updateCategoryCounts() {
       const total = COMMANDS_DATA.length;
+      const registro = COMMANDS_DATA.filter(c => c.category === 'registro').length;
       const jugadores = COMMANDS_DATA.filter(c => c.category === 'jugadores').length;
       const combate = COMMANDS_DATA.filter(c => c.category === 'combate').length;
       const narrador = COMMANDS_DATA.filter(c => c.category === 'narrador').length;
 
-      document.getElementById('cmd-badge-count').textContent = total;
+      const badge = document.getElementById('cmd-badge-count');
+      if (badge) badge.textContent = total;
+      const badgeDesktop = document.getElementById('cmd-badge-count-desktop');
+      if (badgeDesktop) badgeDesktop.textContent = total;
       document.getElementById('count-all').textContent = total;
+      document.getElementById('count-registro').textContent = registro;
       document.getElementById('count-jugadores').textContent = jugadores;
       document.getElementById('count-combate').textContent = combate;
       document.getElementById('count-narrador').textContent = narrador;
     }
 
     function normalizeText(str) {
-      return str
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '');
+      return str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     }
 
     function renderCommands() {
@@ -1657,7 +1330,6 @@
         const matchesCat = selectedCategory === 'all' || item.category === selectedCategory;
         if (!matchesCat) return false;
         if (!normalizedQuery) return true;
-
         const haystack = normalizeText(`${item.cmd} ${item.args} ${item.desc} ${item.categoryLabel}`);
         return haystack.includes(normalizedQuery);
       });
@@ -1667,50 +1339,48 @@
         emptyState.classList.remove('hidden');
         return;
       }
-
       emptyState.classList.add('hidden');
 
-      // Agrupar por categoría para mantener la organización visual clara
       const groups = [
-        { id: 'jugadores', title: '👤 Creación y Gestión de Personaje (Jugadores)', accent: 'border-indigo-500/40', badge: 'bg-indigo-500/20 text-indigo-300' },
-        { id: 'combate', title: '🎲 Combate y Dados (Jugadores)', accent: 'border-rose-500/40', badge: 'bg-rose-500/20 text-rose-300' },
-        { id: 'narrador', title: '🧙‍♂️ Herramientas de Narrador / DM', accent: 'border-amber-500/40', badge: 'bg-amber-500/20 text-amber-300' }
+        { id: 'registro', title: '📝 Registro Jugadores', badge: 'bg-emerald-500/20 text-emerald-300' },
+        { id: 'jugadores', title: '👤 Gestión de Personaje (Jugadores)', badge: 'bg-indigo-500/20 text-indigo-300' },
+        { id: 'combate', title: '🎲 Combate y Dados (Jugadores)', badge: 'bg-rose-500/20 text-rose-300' },
+        { id: 'narrador', title: '🧙‍♂️ Herramientas de Narrador / DM', badge: 'bg-amber-500/20 text-amber-300' }
       ];
 
       let html = '';
-
       groups.forEach(group => {
         const itemsInGroup = filtered.filter(c => c.category === group.id);
         if (itemsInGroup.length === 0) return;
 
         html += `
-          <div class="space-y-4">
+          <div class="space-y-3 sm:space-y-4">
             <div class="flex items-center justify-between border-b border-discord-light pb-2.5">
-              <h3 class="text-lg font-bold text-white">${group.title}</h3>
+              <h3 class="text-base sm:text-lg font-bold text-white">${group.title}</h3>
               <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full ${group.badge}">${itemsInGroup.length}</span>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            ${group.id === 'registro' ? `<div class="bg-discord-base/50 p-3 rounded-xl border border-discord-light/40"><p class="text-xs text-discord-text leading-relaxed">${itemsInGroup[0].categoryNote || ''}</p></div>` : ''}
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-3.5">
         `;
 
         itemsInGroup.forEach(item => {
           const isDualCommand = item.cmd.includes(' y ');
           let copyButtonsHtml = '';
-
           if (isDualCommand) {
             const parts = item.cmd.split(' y ').map(s => s.trim());
             copyButtonsHtml = `
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button onclick="copyText('${parts[0]}')" class="px-2.5 py-1.5 rounded-lg bg-discord-darkest hover:bg-discord-blurple text-xs font-semibold text-discord-text hover:text-white border border-discord-light transition">
+              <div class="grid grid-cols-2 gap-1.5 w-full sm:flex sm:items-center sm:gap-1.5 sm:w-auto">
+                <button onclick="copyText('${parts[0]}')" class="px-2.5 py-2 sm:py-1.5 rounded-lg bg-discord-darkest hover:bg-discord-blurple text-xs font-semibold text-discord-text hover:text-white border border-discord-light transition text-center">
                   Copiar ${parts[0]}
                 </button>
-                <button onclick="copyText('${parts[1]}')" class="px-2.5 py-1.5 rounded-lg bg-discord-darkest hover:bg-discord-blurple text-xs font-semibold text-discord-text hover:text-white border border-discord-light transition">
+                <button onclick="copyText('${parts[1]}')" class="px-2.5 py-2 sm:py-1.5 rounded-lg bg-discord-darkest hover:bg-discord-blurple text-xs font-semibold text-discord-text hover:text-white border border-discord-light transition text-center">
                   Copiar ${parts[1]}
                 </button>
               </div>
             `;
           } else {
             copyButtonsHtml = `
-              <button onclick="copyText('${item.copyValue}')" class="shrink-0 px-3 py-1.5 rounded-lg bg-discord-darkest hover:bg-discord-blurple text-xs font-semibold text-discord-text hover:text-white border border-discord-light flex items-center gap-1.5 transition">
+              <button onclick="copyText('${item.copyValue}')" class="w-full sm:w-auto px-3 py-2 sm:py-1.5 rounded-lg bg-discord-darkest hover:bg-discord-blurple text-xs font-semibold text-discord-text hover:text-white border border-discord-light flex items-center justify-center gap-1.5 transition">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
                 </svg>
@@ -1720,23 +1390,31 @@
           }
 
           html += `
-            <div class="bg-discord-darker hover:bg-discord-base/90 p-4 rounded-xl border border-discord-light hover:border-discord-blurple/60 transition flex flex-col justify-between gap-3 shadow-sm">
-              <div class="flex items-start justify-between gap-3">
-                <div class="flex flex-wrap items-center gap-2">
-                  <code class="font-mono text-sm sm:text-base font-bold text-indigo-300 bg-discord-darkest px-2.5 py-1 rounded-lg border border-discord-light/60">${item.cmd}</code>
-                  ${item.args ? `<span class="text-xs font-medium text-amber-300 bg-amber-500/10 px-2 py-0.5 rounded-md border border-amber-500/20">${item.args}</span>` : ''}
+            <div class="cmd-card bg-discord-darker hover:bg-discord-base/90 p-3.5 sm:p-4 rounded-xl border border-discord-light hover:border-discord-blurple/60 flex flex-col gap-2.5 sm:gap-3 shadow-sm">
+              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-3">
+                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 min-w-0">
+                  <code class="font-mono text-sm sm:text-base font-bold text-indigo-300 bg-discord-darkest px-2.5 py-1 rounded-lg border border-discord-light/60 break-all">${item.cmd}</code>
+                  ${item.args ? `<span class="text-[11px] sm:text-xs font-medium text-amber-300 bg-amber-500/10 px-2 py-0.5 rounded-md border border-amber-500/20">${item.args}</span>` : ''}
                 </div>
                 ${copyButtonsHtml}
               </div>
               <p class="text-sm text-discord-text leading-relaxed">${item.desc}</p>
+              ${item.subcmds && item.subcmds.length > 0 ? `
+                <div class="mt-1 p-2.5 rounded-lg border border-discord-light/40 bg-discord-darkest/50">
+                  <p class="text-[10px] font-bold text-discord-muted uppercase tracking-wider mb-1.5">Subcomandos:</p>
+                  ${item.subcmds.map(sc => `
+                    <div class="mb-1.5 last:mb-0">
+                      <code class="font-mono text-xs text-indigo-300 bg-discord-darkest px-2 py-0.5 rounded border border-discord-light/50">${sc.name}</code>
+                      <span class="text-xs text-discord-muted block sm:inline mt-0.5 sm:mt-0 sm:ml-1">${sc.desc}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
             </div>
           `;
         });
 
-        html += `
-            </div>
-          </div>
-        `;
+        html += `</div></div>`;
       });
 
       container.innerHTML = html;
@@ -1746,9 +1424,15 @@
       selectedCategory = 'all';
       searchQuery = '';
       document.getElementById('cmd-search-input').value = '';
-      document.getElementById('global-search-input').value = '';
+      const globalInput = document.getElementById('global-search-input');
+      if (globalInput) globalInput.value = '';
+      const desktopInput = document.getElementById('global-search-input-desktop');
+      if (desktopInput) desktopInput.value = '';
       document.getElementById('cmd-search-clear').classList.add('hidden');
-      document.getElementById('global-search-clear').classList.add('hidden');
+      const globalClear = document.getElementById('global-search-clear');
+      if (globalClear) globalClear.classList.add('hidden');
+      const desktopClear = document.getElementById('global-search-clear-desktop');
+      if (desktopClear) desktopClear.classList.add('hidden');
       updateCategoryButtonsUI();
       renderCommands();
     }
@@ -1766,21 +1450,21 @@
       });
     }
 
-    // =========================================================================
-    // EVENT LISTENERS E INICIALIZACIÓN
-    // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
       updateCategoryCounts();
       renderCommands();
 
-      // Eventos de cambio de pestaña
+      // Desktop tabs
       document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          switchTab(btn.getAttribute('data-tab'));
-        });
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
       });
 
-      // Eventos de filtros de categoría
+      // Mobile bottom nav
+      document.querySelectorAll('.tab-btn-mobile').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+      });
+
+      // Category filters
       document.querySelectorAll('.cat-filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           selectedCategory = btn.getAttribute('data-category');
@@ -1789,36 +1473,38 @@
         });
       });
 
-      // Sincronización entre buscador global y buscador de comandos
-      const globalInput = document.getElementById('global-search-input');
-      const globalClear = document.getElementById('global-search-clear');
+      // Búsqueda: móvil y desktop
+      const globalInputMobile = document.getElementById('global-search-input');
+      const globalClearMobile = document.getElementById('global-search-clear');
+      const globalInputDesktop = document.getElementById('global-search-input-desktop');
+      const globalClearDesktop = document.getElementById('global-search-clear-desktop');
       const cmdInput = document.getElementById('cmd-search-input');
       const cmdClear = document.getElementById('cmd-search-clear');
 
-      function handleSearchChange(val, fromGlobal) {
+      function handleSearchChange(val, source) {
         searchQuery = val;
-        globalInput.value = val;
-        cmdInput.value = val;
+        if (globalInputMobile) globalInputMobile.value = val;
+        if (globalInputDesktop) globalInputDesktop.value = val;
+        if (cmdInput) cmdInput.value = val;
 
-        if (val.length > 0) {
-          globalClear.classList.remove('hidden');
-          cmdClear.classList.remove('hidden');
-          if (fromGlobal && activeTab !== 'comandos') {
-            switchTab('comandos');
-          }
-        } else {
-          globalClear.classList.add('hidden');
-          cmdClear.classList.add('hidden');
+        const showClear = val.length > 0;
+        if (globalClearMobile) globalClearMobile.classList.toggle('hidden', !showClear);
+        if (globalClearDesktop) globalClearDesktop.classList.toggle('hidden', !showClear);
+        if (cmdClear) cmdClear.classList.toggle('hidden', !showClear);
+
+        if (showClear && (source === 'global-mobile' || source === 'global-desktop') && activeTab !== 'comandos') {
+          switchTab('comandos');
         }
-
         renderCommands();
       }
 
-      globalInput.addEventListener('input', (e) => handleSearchChange(e.target.value, true));
-      cmdInput.addEventListener('input', (e) => handleSearchChange(e.target.value, false));
+      if (globalInputMobile) globalInputMobile.addEventListener('input', (e) => handleSearchChange(e.target.value, 'global-mobile'));
+      if (globalInputDesktop) globalInputDesktop.addEventListener('input', (e) => handleSearchChange(e.target.value, 'global-desktop'));
+      if (cmdInput) cmdInput.addEventListener('input', (e) => handleSearchChange(e.target.value, 'cmd'));
 
-      globalClear.addEventListener('click', () => handleSearchChange('', false));
-      cmdClear.addEventListener('click', () => handleSearchChange('', false));
+      if (globalClearMobile) globalClearMobile.addEventListener('click', () => handleSearchChange('', 'clear'));
+      if (globalClearDesktop) globalClearDesktop.addEventListener('click', () => handleSearchChange('', 'clear'));
+      if (cmdClear) cmdClear.addEventListener('click', () => handleSearchChange('', 'clear'));
     });
   </script>
 </body>
