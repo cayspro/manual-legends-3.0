@@ -1061,6 +1061,9 @@
             </h2>
             <p class="text-discord-muted mt-1 text-sm">
               Filtra por categoría o escribe para buscar comandos por nombre o descripción. Pulsa <strong>Copiar</strong> para llevarlo directo a Discord.
+              <br>
+              <br>
+              Para ver todos los comandos en Discord usa <code class="bg-black/30 px-1.5 py-0.5 rounded font-mono text-xs">/legends-comandos</code>
             </p>
           </div>
 
@@ -1080,10 +1083,7 @@
         </div>
 
         <div class="mt-4 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="category-filters">
-          <button data-category="all" class="cat-filter-btn active-cat whitespace-nowrap px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-discord-blurple text-white shadow transition">
-            Todos (<span id="count-all">0</span>)
-          </button>
-          <button data-category="registro" class="cat-filter-btn whitespace-nowrap px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-discord-darkest text-discord-muted hover:text-white hover:bg-discord-light transition">
+          <button data-category="registro" class="cat-filter-btn active-cat whitespace-nowrap px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-discord-blurple text-white shadow transition">
             📝 Registro (<span id="count-registro">0</span>)
           </button>
           <button data-category="jugadores" class="cat-filter-btn whitespace-nowrap px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-discord-darkest text-discord-muted hover:text-white hover:bg-discord-light transition">
@@ -1220,7 +1220,7 @@
     ];
 
     let activeTab = 'guia';
-    let selectedCategory = 'all';
+    let selectedCategory = 'registro';
     let searchQuery = '';
     let toastTimeout = null;
 
@@ -1310,7 +1310,6 @@
       if (badge) badge.textContent = total;
       const badgeDesktop = document.getElementById('cmd-badge-count-desktop');
       if (badgeDesktop) badgeDesktop.textContent = total;
-      document.getElementById('count-all').textContent = total;
       document.getElementById('count-registro').textContent = registro;
       document.getElementById('count-jugadores').textContent = jugadores;
       document.getElementById('count-combate').textContent = combate;
@@ -1327,7 +1326,7 @@
       const normalizedQuery = normalizeText(searchQuery.trim());
 
       const filtered = COMMANDS_DATA.filter(item => {
-        const matchesCat = selectedCategory === 'all' || item.category === selectedCategory;
+        const matchesCat = item.category === selectedCategory;
         if (!matchesCat) return false;
         if (!normalizedQuery) return true;
         const haystack = normalizeText(`${item.cmd} ${item.args} ${item.desc} ${item.categoryLabel}`);
@@ -1421,7 +1420,7 @@
     }
 
     function resetCommandFilters() {
-      selectedCategory = 'all';
+      selectedCategory = 'registro';
       searchQuery = '';
       document.getElementById('cmd-search-input').value = '';
       const globalInput = document.getElementById('global-search-input');
