@@ -684,13 +684,147 @@
             </p>
             <ol class="mt-3 space-y-2.5 sm:space-y-3 text-sm sm:text-base text-discord-text list-decimal list-inside">
               <li>Lanzas tu <code class="font-mono text-indigo-300 bg-discord-darkest px-1 py-0.5 rounded">/Ataque</code>. La precisión y el daño dependen de tus stats.</li>
-              <li>El rival <strong class="text-white">defiende automáticamente</strong> según sus stats.</li>
+              <li>El rival aplica su <strong class="text-white">Resistencia</strong> y, si posee técnicas u objetos defensivos (como <strong class="text-white">Defensa</strong>, <strong class="text-white">Arma de Defensa</strong> o <strong class="text-white">Parry</strong>), recibe un menú para reaccionar al golpe.</li>
               <li>Al terminar, el rival obtiene un <strong class="text-white text-emerald-400">Mini-Turno de Contraataque</strong>.</li>
             </ol>
             <div class="mt-4 bg-discord-darkest p-3 rounded-lg border border-discord-light/50">
               <p class="text-xs text-discord-text leading-relaxed">
                 <strong class="text-emerald-400">Mini-turno de contraataque (opcional):</strong> es una regla en la que ambos pueden acordar usar si les gusta la idea. Consiste en que por cada ataque que recibas, puedes hacer un contraataque de vuelta (no acción), y sin perder tu turno principal que sigue.
               </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tipos de Ataque, Defensa y Parry -->
+      <div class="bg-discord-darker rounded-2xl border border-discord-light overflow-hidden shadow-lg">
+        <div class="bg-discord-base px-4 sm:px-6 py-3.5 sm:py-4 border-b border-discord-light flex items-center gap-2.5 sm:gap-3">
+          <span class="px-3 sm:px-4 py-1.5 rounded-xl bg-sky-600 text-white font-bold text-[11px] sm:text-xs whitespace-nowrap">Tipos y Reacciones</span>
+          <h3 class="text-base sm:text-xl font-bold text-white leading-tight">Tipos de Ataque, Defensa y Parry</h3>
+        </div>
+        <div class="p-4 sm:p-6 space-y-5 sm:space-y-6">
+          <!-- Subsección 1: Tipos de Ataque -->
+          <div class="space-y-3">
+            <div class="flex items-center gap-2 border-b border-discord-light/50 pb-2">
+              <span class="text-rose-400 font-bold text-xs sm:text-sm uppercase tracking-wider">⚔️ Tipos de Ataque (/ataque y !tecnica)</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+              <div class="bg-discord-base p-3.5 sm:p-4 rounded-xl border border-discord-light">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="font-bold text-white text-sm sm:text-base">🥊 Ataque Básico</h4>
+                  <code class="text-[11px] font-mono bg-discord-darkest text-indigo-300 px-2 py-0.5 rounded">/ataque basico</code>
+                </div>
+                <p class="text-xs sm:text-sm text-discord-text mt-2 leading-relaxed">
+                  Usa <strong class="text-white">D20</strong> para precisión y <strong class="text-white">D10 + Letalidad</strong> para daño. Permite añadir opcionalmente <strong class="text-white">1 habilidad ofensiva</strong> (de precisión o potencia).
+                </p>
+              </div>
+
+              <div class="bg-discord-base p-3.5 sm:p-4 rounded-xl border border-discord-light">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="font-bold text-white text-sm sm:text-base">⚔️ Técnica de Ataque</h4>
+                  <code class="text-[11px] font-mono bg-discord-darkest text-indigo-300 px-2 py-0.5 rounded">/ataque tecnica</code>
+                </div>
+                <p class="text-xs sm:text-sm text-discord-text mt-2 leading-relaxed">
+                  Sube de nivel al usarse, escala con tu stat de <strong class="text-white">Letalidad</strong> y vincula hasta <strong class="text-white">1 habilidad de Precisión</strong> y <strong class="text-white">1 de Potencia</strong>.
+                </p>
+              </div>
+
+              <div class="bg-discord-base p-3.5 sm:p-4 rounded-xl border border-discord-light">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="font-bold text-white text-sm sm:text-base">🔫 Arma de Ataque</h4>
+                  <code class="text-[11px] font-mono bg-discord-darkest text-indigo-300 px-2 py-0.5 rounded">/ataque tecnica</code>
+                </div>
+                <p class="text-xs sm:text-sm text-discord-text mt-2 leading-relaxed">
+                  Otorga <strong class="text-rose-300">Daño Extra fijo (+5 a +20)</strong> en lugar de sumar tu stat de Letalidad, a cambio de una penalización de precisión (<strong class="text-amber-300">-1 a -16</strong>).
+                </p>
+              </div>
+
+              <div class="bg-discord-base p-3.5 sm:p-4 rounded-xl border border-discord-light">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="font-bold text-white text-sm sm:text-base">🧪 Objeto de Ataque</h4>
+                  <code class="text-[11px] font-mono bg-discord-darkest text-indigo-300 px-2 py-0.5 rounded">/ataque objeto</code>
+                </div>
+                <p class="text-xs sm:text-sm text-discord-text mt-2 leading-relaxed">
+                  Ítem consumible creado para la sala con precisión y daño fijo propios. Consume <strong class="text-white">1 unidad</strong> cada vez que se utiliza.
+                </p>
+              </div>
+            </div>
+            <div class="bg-discord-darkest p-3 rounded-lg border border-discord-light/50 text-xs text-discord-text leading-relaxed">
+              <strong class="text-amber-300">Críticos y Letalidad:</strong> en el <strong class="text-white">D20</strong> de precisión, sacar <strong class="text-white">16–19</strong> aplica Crítico (<strong class="text-white">x1.5</strong>), sacar <strong class="text-white">20</strong> aplica Super Crítico (<strong class="text-white">x2</strong>) y sacar <strong class="text-rose-400">1</strong> es Pifia (<strong class="text-rose-400">-20</strong>). El modo <strong class="text-white">No Letal</strong> deja al rival con mínimo <strong class="text-white">1 HP</strong> (inconsciente), mientras que <strong class="text-rose-400">Letal</strong> puede bajarlo a <strong class="text-rose-400">0 HP</strong> (muerte).
+            </div>
+          </div>
+
+          <!-- Subsección 2: Tipos de Defensa y Parry -->
+          <div class="space-y-3">
+            <div class="flex items-center gap-2 border-b border-discord-light/50 pb-2">
+              <span class="text-emerald-400 font-bold text-xs sm:text-sm uppercase tracking-wider">🛡️ Tipos de Defensa y Parry (reacción al recibir daño)</span>
+            </div>
+            <p class="text-xs sm:text-sm text-discord-text leading-relaxed">
+              Cuando un ataque supera tu <strong class="text-white">Resistencia</strong> y aún causa daño, el bot abre tu menú de defensas: tiras <strong class="text-white">D10 + nivel + habilidad + modificadores</strong> contra la <strong class="text-white">Eficacia</strong> del atacante (<strong class="text-emerald-300">10</strong> multiplica tu tirada <strong class="text-emerald-300">x2</strong>; <strong class="text-rose-400">1</strong> resta <strong class="text-rose-400">-10</strong>). Si fallas, recibes el <strong class="text-white">100%</strong> del daño.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+              <div class="bg-discord-base p-3.5 sm:p-4 rounded-xl border border-discord-light">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="font-bold text-white text-sm sm:text-base">🛡️ Técnica de Defensa</h4>
+                  <code class="text-[11px] font-mono bg-discord-darkest text-emerald-300 px-2 py-0.5 rounded">!tecnica</code>
+                </div>
+                <p class="text-xs sm:text-sm text-discord-text mt-2 leading-relaxed">
+                  Vincula <strong class="text-white">1 habilidad de Resistencia</strong>. Si supera la Eficacia del atacante, reduce el daño entrante a la <strong class="text-emerald-300">mitad (50%)</strong>.
+                </p>
+              </div>
+
+              <div class="bg-discord-base p-3.5 sm:p-4 rounded-xl border border-discord-light">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="font-bold text-white text-sm sm:text-base">⚒️ Arma de Defensa</h4>
+                  <code class="text-[11px] font-mono bg-discord-darkest text-emerald-300 px-2 py-0.5 rounded">!tecnica</code>
+                </div>
+                <p class="text-xs sm:text-sm text-discord-text mt-2 leading-relaxed">
+                  Otorga <strong class="text-emerald-300">Protección Extra fija (+2 a +20)</strong> antes de dividir el daño a la mitad, a cambio de penalización de control (<strong class="text-amber-300">-1 a -10</strong>).
+                </p>
+              </div>
+
+              <div class="bg-discord-base p-3.5 sm:p-4 rounded-xl border border-discord-light sm:col-span-2">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="font-bold text-white text-sm sm:text-base">🧪 Objeto de Defensa</h4>
+                  <code class="text-[11px] font-mono bg-discord-darkest text-emerald-300 px-2 py-0.5 rounded">Sala</code>
+                </div>
+                <p class="text-xs sm:text-sm text-discord-text mt-2 leading-relaxed">
+                  Escudo o consumible de sala con eficacia y protección fija propias. Consume <strong class="text-white">1 unidad</strong> al utilizarse.
+                </p>
+              </div>
+
+              <!-- Tarjeta destacada de Parry -->
+              <div class="bg-discord-base p-3.5 sm:p-5 rounded-xl border border-cyan-500/40 border-l-4 border-l-cyan-400 sm:col-span-2 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h4 class="font-bold text-white text-sm sm:text-base">🔰💫 Técnica de Parry (Contraataque Anticipado)</h4>
+                  <code class="text-[11px] font-mono bg-discord-darkest text-cyan-300 px-2 py-0.5 rounded">!tecnica → Parry</code>
+                </div>
+                <ul class="text-xs sm:text-sm text-discord-text space-y-1.5 list-disc list-inside leading-relaxed">
+                  <li><strong class="text-cyan-300">Efecto al acertar:</strong> mitiga y <strong class="text-white">devuelve entre 20% y 100% del daño directamente al atacante</strong> sin gastar tu turno (no letal: deja al atacante con mínimo <strong class="text-white">1 HP</strong>).</li>
+                  <li><strong class="text-white">Habilidad vinculada:</strong> puede vincularse opcionalmente a una <strong class="text-white">habilidad ofensiva</strong> para aumentar la probabilidad de acierto en la tirada.</li>
+                  <li><strong class="text-amber-300">Desventaja:</strong> aplica una penalización fija a la tirada de defensa y añade una <strong class="text-rose-300">alta fatiga</strong> tanto a la técnica de Parry como a la habilidad vinculada hasta descansarlas.</li>
+                </ul>
+                <div class="overflow-x-auto">
+                  <table class="w-full text-left text-xs border-collapse bg-discord-darkest rounded-lg overflow-hidden">
+                    <thead>
+                      <tr class="border-b border-discord-light text-discord-muted uppercase">
+                        <th class="px-3 py-2">Porcentaje Parry</th>
+                        <th class="px-3 py-2">Penalización</th>
+                        <th class="px-3 py-2">Daño Recibido</th>
+                        <th class="px-3 py-2">Daño Devuelto</th>
+                        <th class="px-3 py-2">Fatiga (Téc. y Hab.)</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-discord-light/40 text-discord-text">
+                      <tr><td class="px-3 py-1.5 font-bold text-cyan-300">20%</td><td class="px-3 py-1.5">-1</td><td class="px-3 py-1.5">80%</td><td class="px-3 py-1.5">20%</td><td class="px-3 py-1.5 text-amber-300">+1</td></tr>
+                      <tr><td class="px-3 py-1.5 font-bold text-cyan-300">40%</td><td class="px-3 py-1.5">-2</td><td class="px-3 py-1.5">60%</td><td class="px-3 py-1.5">40%</td><td class="px-3 py-1.5 text-amber-300">+3</td></tr>
+                      <tr><td class="px-3 py-1.5 font-bold text-cyan-300">50%</td><td class="px-3 py-1.5">-3</td><td class="px-3 py-1.5">50%</td><td class="px-3 py-1.5">50%</td><td class="px-3 py-1.5 text-amber-300">+4</td></tr>
+                      <tr><td class="px-3 py-1.5 font-bold text-cyan-300">80%</td><td class="px-3 py-1.5">-4</td><td class="px-3 py-1.5">20%</td><td class="px-3 py-1.5">80%</td><td class="px-3 py-1.5 text-rose-300">+5</td></tr>
+                      <tr><td class="px-3 py-1.5 font-bold text-cyan-300">100%</td><td class="px-3 py-1.5">-5</td><td class="px-3 py-1.5">0% (piso 1)</td><td class="px-3 py-1.5">100%</td><td class="px-3 py-1.5 text-rose-300">+7</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -1252,7 +1386,7 @@
       // Registro
       { category: 'registro', categoryLabel: '📝 Registro Jugadores', categoryNote: 'Estos comandos se escriben en el canal 〘🔧〙𝑅𝑒𝑔𝑖𝑠𝑡𝑟𝑜𝑠', cmd: '!registro', copyValue: '!registro', args: '(+ imagen adjunta)', desc: 'Crea un nuevo personaje desde cero (puedes tener varios guardados).' },
       { category: 'registro', categoryLabel: '📝 Registro Jugadores', categoryNote: 'Estos comandos se escriben en el canal 〘🔧〙𝑅𝑒𝑔𝑖𝑠𝑡𝑟𝑜𝑠', cmd: '!imagen', copyValue: '!imagen', args: '(+ imagen adjunta)', desc: 'Cambia la imagen de tu personaje activo.' },
-      { category: 'registro', categoryLabel: '📝 Registro Jugadores', categoryNote: 'Estos comandos se escriben en el canal 〘🔧〙𝑅𝑒𝑔𝑖𝑠𝑡𝑟𝑜𝑠', cmd: '!tecnica', copyValue: '!tecnica', args: '(+ imagen adjunta)', desc: 'Registra una nueva técnica (Ataque, Defensa, Utilidad, Berserker o Curativa).' },
+      { category: 'registro', categoryLabel: '📝 Registro Jugadores', categoryNote: 'Estos comandos se escriben en el canal 〘🔧〙𝑅𝑒𝑔𝑖𝑠𝑡𝑟𝑜𝑠', cmd: '!tecnica', copyValue: '!tecnica', args: '(+ imagen adjunta)', desc: 'Registra una nueva técnica (Ataque, Arma de Ataque, Defensa, Arma de Defensa, Parry, Utilidad, Berserker o Curativa).' },
       { category: 'registro', categoryLabel: '📝 Registro Jugadores', categoryNote: 'Estos comandos se escriben en el canal 〘🔧〙𝑅𝑒𝑔𝑖𝑠𝑡𝑟𝑜𝑠', cmd: '!transformacion', copyValue: '!transformacion', args: '(+ imagen adjunta)', desc: 'Crea una transformación con mejoras de habilidades.' },
       { category: 'registro', categoryLabel: '📝 Registro Jugadores', categoryNote: 'Estos comandos se escriben en el canal 〘🔧〙𝑅𝑒𝑔𝑖𝑠𝑡𝑟𝑜𝑠', cmd: '!armadura', copyValue: '!armadura', args: '(+ imagen adjunta)', desc: 'Registra una armadura que otorga bonos pasivos de stats.' },
       // Jugadores
