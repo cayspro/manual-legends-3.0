@@ -1289,6 +1289,7 @@
               <li><code class="font-mono text-indigo-300 bg-discord-darkest px-1 py-0.5 rounded">/accion objeto</code></li>
               <li><code class="font-mono text-indigo-300 bg-discord-darkest px-1 py-0.5 rounded">/accion berserker</code></li>
               <li><code class="font-mono text-indigo-300 bg-discord-darkest px-1 py-0.5 rounded">/accion curar-aliado</code></li>
+              <li><code class="font-mono text-indigo-300 bg-discord-darkest px-1 py-0.5 rounded">/accion curar-grupo</code></li>
               <li><code class="font-mono text-indigo-300 bg-discord-darkest px-1 py-0.5 rounded">/accion curarme</code></li>
             </ul>
           </div>
@@ -1389,6 +1390,38 @@
                 </ul>
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- /grupal -->
+      <div class="bg-discord-darker rounded-2xl border border-discord-light overflow-hidden shadow-lg">
+        <div class="bg-discord-base px-4 sm:px-6 py-3.5 sm:py-4 border-b border-discord-light flex flex-wrap items-center gap-2.5 sm:gap-3">
+          <span class="px-3 sm:px-4 py-1.5 rounded-xl bg-sky-600 text-white font-bold text-[11px] sm:text-xs whitespace-nowrap">Combate y Retos en Equipo</span>
+          <h3 class="text-base sm:text-xl font-bold text-white leading-tight">/grupal</h3>
+        </div>
+        <div class="p-4 sm:p-6 space-y-4 text-sm sm:text-base">
+          <p class="text-discord-text">
+            Coordina acciones, asaltos y colisiones de poderes entre <strong class="text-white">múltiples jugadores y/o NPCs</strong> (grupo vs jefe, jefe vs grupo, grupo vs grupo o mixto vs mixto).
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="bg-discord-base p-3.5 rounded-xl border border-discord-light">
+              <p class="font-mono text-sky-300 font-bold text-xs sm:text-sm">/grupal accion</p>
+              <p class="text-xs sm:text-sm text-discord-muted mt-1">Suma directa de todas las tiradas del grupo para superar una meta alta (<strong class="text-white">5–500</strong>). Puede ser libre o exigir una habilidad específica.</p>
+            </div>
+            <div class="bg-discord-base p-3.5 rounded-xl border border-discord-light">
+              <p class="font-mono text-rose-300 font-bold text-xs sm:text-sm">/grupal ataque</p>
+              <p class="text-xs sm:text-sm text-discord-muted mt-1">Precisión y Eficacia combinan la mejor + <strong class="text-white">+25%</strong> por cada aliado. El daño suma el <strong class="text-white">100%</strong> de todos los atacantes (modo <strong class="text-white">Área</strong> o <strong class="text-white">Repartido</strong>) con defensas/parry simultáneos.</p>
+            </div>
+            <div class="bg-discord-base p-3.5 rounded-xl border border-discord-light">
+              <p class="font-mono text-amber-300 font-bold text-xs sm:text-sm">/grupal choque</p>
+              <p class="text-xs sm:text-sm text-discord-muted mt-1">Dos bandos (🔥 A vs ❄️ B) chocan su <strong class="text-white">Poder Total</strong> (Precisión + Daño). La diferencia impacta al bando perdedor.</p>
+            </div>
+          </div>
+          <div class="bg-discord-darkest p-3.5 rounded-xl border border-discord-light/60 text-xs sm:text-sm text-discord-text space-y-1.5">
+            <p>• <strong class="text-white">Aprobación y gestión:</strong> en sala libre lo gestiona quien lo ejecuta; en sala con narrador, si lo abre un jugador el narrador aprueba primero (y puede ceder la gestión).</p>
+            <p>• <strong class="text-white">Botón 🚫 Rechazar:</strong> permite indicar públicamente que no harás equipo para conservar tu turno individual.</p>
+            <p>• <strong class="text-white">Técnicas excluidas:</strong> las <code class="text-amber-300">berserker</code> y <code class="text-emerald-300">curativa</code> se usan aparte con <code class="text-indigo-300">/accion</code>, pero si ya tienes un buff berserker activo sí potencia tu tirada grupal.</p>
           </div>
         </div>
       </div>
@@ -1861,7 +1894,13 @@
         { name: 'objeto', desc: 'Acción con objeto: elige un objeto y describe tu acción.' },
         { name: 'berserker', desc: 'Acción berserker: elige una técnica para entrar en modo berserker.' },
         { name: 'curarme', desc: 'Autocuración: elige una técnica para curarte a ti mismo.' },
-        { name: 'curar-aliado', desc: 'Curar aliado: elige a quién curar, una técnica y describe tu acción.' }
+        { name: 'curar-aliado', desc: 'Curar aliado: elige a quién curar, una técnica y describe tu acción.' },
+        { name: 'curar-grupo', desc: 'Curación grupal: selecciona múltiples aliados (y opcionalmente a ti) y divide la curación total equitativamente.' }
+      ]},
+      { category: 'combate', categoryLabel: '🎲 Combate y Dados (Jugadores)', cmd: '/grupal', copyValue: '/grupal', args: '', desc: 'Acciones cooperativas, ataques combinados y choques de poderes entre grupos de jugadores y/o NPCs.', subcmds: [
+        { name: 'accion', desc: 'Reto cooperativo: suma directa de tiradas contra una dificultad alta (5-500). Permite restringir a una habilidad específica o acceso solo por invitación.' },
+        { name: 'ataque', desc: 'Asalto grupal (PvP, PvE, grupo vs jefe, jefe vs grupo, mixto vs mixto). Precisión/Eficacia = mejor + 25% por aliado; Daño = suma del 100% (área o repartido) con defensas/parry simultáneos.' },
+        { name: 'choque', desc: 'Colisión de poderes entre Bando A (🔥) y Bando B (❄️). Compara Poder Total (Precisión + Daño) y la diferencia golpea al bando perdedor.' }
       ]},
       { category: 'combate', categoryLabel: '🎲 Combate y Dados (Jugadores)', cmd: '/dado', copyValue: '/dado', args: '', desc: 'Lanza dados simples (roll D5/D10/D20, roll-personalizado o roll-habilidad).' },
       { category: 'combate', categoryLabel: '🎲 Combate y Dados (Jugadores)', cmd: '/iniciativa', copyValue: '/iniciativa', args: '', desc: 'Sistema de iniciativa de combate.', subcmds: [
