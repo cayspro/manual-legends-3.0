@@ -620,6 +620,7 @@
                 <li><strong class="text-white">🧙‍♂️ Turno Jugadores:</strong> abre el chat para que todos roleen libremente.</li>
                 <li><strong class="text-white">💬 Diálogo / 🎲 Tiradas:</strong> alterna entre texto libre o solo comandos de dados.</li>
                 <li><strong class="text-white">👥 Múltiples Narradores (máx. 10):</strong> una misma sala admite hasta 10 narradores con <code class="code-chip text-indigo-300">/registrar-narrador</code> (canal opcional) y <code class="code-chip text-indigo-300">/eliminar-narrador</code> (los usuarios pueden retirarse a sí mismos).</li>
+                <li><strong class="text-white">🧹 Cierre automático por inactividad (24 h):</strong> las salas activas con <strong class="text-white">0 jugadores</strong> durante 24 horas seguidas se cierran automáticamente con el método habitual. Los canales o hilos eliminados manualmente en Discord también se limpian automáticamente de la base de datos.</li>
               </ul>
             </div>
           </div>
@@ -1802,7 +1803,7 @@
       ]},
 
       // Narrador / Admin (3 prefijos + 16 entradas = 18 slash)
-      { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / Admin', cmd: '!rol', copyValue: '!rol', args: '+ imagen opcional', desc: 'Abre o cierra la sesión de rol en tu mapa o hilo asignado.' },
+      { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / Admin', cmd: '!rol', copyValue: '!rol', args: '+ imagen opcional', desc: 'Abre o cierra la sesión de rol en tu mapa o hilo asignado. Si una sala activa pasa 24h con 0 jugadores, se cierra automáticamente.' },
       { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / Admin', cmd: '!mapa', copyValue: '!mapa', args: '+ imagen', desc: 'Actualiza la imagen del escenario/entorno actual de la sala.' },
       { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / Admin', cmd: '!!narrador', copyValue: '!!narrador', args: 'Tupper', desc: 'Fija tu tupper en modo Narrador global (usa !!off para desfijarlo).' },
       { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / Admin', cmd: '/sala', copyValue: '/sala', args: '', desc: 'Configura la sala activa.', subcmds: [
