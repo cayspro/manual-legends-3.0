@@ -1073,7 +1073,7 @@
           <span>⚔️</span> COMBATE Y PVP
         </h2>
         <p class="text-discord-muted mt-1 text-sm sm:text-base">
-          Todo lo que necesitas saber para jugar cada turno, usar /ataque y /accion, y gestionar estados sin narrador.
+          Todo lo que necesitas saber para jugar cada turno, usar /ataque, /accion y /grupal, y gestionar estados sin narrador.
         </p>
       </div>
 
@@ -1396,32 +1396,149 @@
 
       <!-- /grupal -->
       <div class="bg-discord-darker rounded-2xl border border-discord-light overflow-hidden shadow-lg">
-        <div class="bg-discord-base px-4 sm:px-6 py-3.5 sm:py-4 border-b border-discord-light flex flex-wrap items-center gap-2.5 sm:gap-3">
-          <span class="px-3 sm:px-4 py-1.5 rounded-xl bg-sky-600 text-white font-bold text-[11px] sm:text-xs whitespace-nowrap">Combate y Retos en Equipo</span>
-          <h3 class="text-base sm:text-xl font-bold text-white leading-tight">/grupal</h3>
+        <div class="bg-discord-base px-4 sm:px-6 py-3.5 sm:py-4 border-b border-discord-light flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 min-w-0">
+            <span class="px-3 sm:px-4 py-1.5 rounded-xl bg-sky-600 text-white font-bold text-[11px] sm:text-xs whitespace-nowrap">Combate y Retos en Equipo</span>
+            <h3 class="text-base sm:text-xl font-bold text-white leading-tight">/grupal</h3>
+          </div>
+          <button onclick="copyText('/grupal')" class="w-full sm:w-auto text-xs font-semibold bg-discord-darkest hover:bg-discord-hover text-discord-text px-3 py-2 sm:py-1.5 rounded-lg border border-discord-light flex items-center justify-center gap-1.5 transition">
+            <span>Copiar /grupal</span>
+          </button>
         </div>
-        <div class="p-4 sm:p-6 space-y-4 text-sm sm:text-base">
-          <p class="text-discord-text">
-            Coordina acciones, asaltos y colisiones de poderes entre <strong class="text-white">múltiples jugadores y/o NPCs</strong> (grupo vs jefe, jefe vs grupo, grupo vs grupo o mixto vs mixto).
+
+        <div class="p-4 sm:p-6 space-y-5 sm:space-y-6 text-sm sm:text-base">
+          <p class="text-discord-text leading-relaxed">
+            Coordina retos cooperativos, asaltos y colisiones de poderes entre <strong class="text-white">múltiples jugadores y/o NPCs</strong> en un solo evento animado (grupo vs jefe, supervillano vs grupo, grupo vs grupo o mixto vs mixto). Solo puede haber <strong class="text-white">1 evento grupal activo a la vez por canal</strong>.
           </p>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-            <div class="bg-discord-base p-3.5 rounded-xl border border-discord-light">
-              <p class="font-mono text-sky-300 font-bold text-xs sm:text-sm">/grupal accion</p>
-              <p class="text-xs sm:text-sm text-discord-muted mt-1">Suma directa de todas las tiradas del grupo para superar una meta alta (<strong class="text-white">5–500</strong>). Puede ser libre o exigir una habilidad específica.</p>
+
+          <!-- Sección 1: Paso a paso -->
+          <div class="space-y-3">
+            <div class="flex items-center gap-2 border-b border-discord-light/50 pb-2">
+              <span class="text-sky-400 font-bold text-xs sm:text-sm uppercase tracking-wider">🧭 ¿Cómo se usa paso a paso?</span>
             </div>
-            <div class="bg-discord-base p-3.5 rounded-xl border border-discord-light">
-              <p class="font-mono text-rose-300 font-bold text-xs sm:text-sm">/grupal ataque</p>
-              <p class="text-xs sm:text-sm text-discord-muted mt-1">Precisión y Eficacia combinan la mejor + <strong class="text-white">+25%</strong> por cada aliado. El daño suma el <strong class="text-white">100%</strong> de todos los atacantes (modo <strong class="text-white">Área</strong> o <strong class="text-white">Repartido</strong>) con defensas/parry simultáneos.</p>
-            </div>
-            <div class="bg-discord-base p-3.5 rounded-xl border border-discord-light">
-              <p class="font-mono text-amber-300 font-bold text-xs sm:text-sm">/grupal choque</p>
-              <p class="text-xs sm:text-sm text-discord-muted mt-1">Dos bandos (🔥 A vs ❄️ B) chocan su <strong class="text-white">Poder Total</strong> (Precisión + Daño). La diferencia impacta al bando perdedor.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div class="bg-discord-base p-3.5 sm:p-4 rounded-xl border border-discord-light space-y-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-lg bg-sky-600 text-white font-bold flex items-center justify-center text-xs shrink-0">1</span>
+                  <h4 class="font-bold text-white text-sm">Abrir o Proponer</h4>
+                </div>
+                <p class="text-xs sm:text-sm text-discord-text leading-relaxed">
+                  En <strong class="text-white">sala libre</strong>, quien ejecuta <code class="font-mono text-indigo-300 bg-discord-darkest px-1 py-0.5 rounded">/grupal</code> lo gestiona directo. En <strong class="text-white">sala con narrador</strong>, el narrador abre el lobby directo; si lo abre un jugador, el narrador recibe botones para <strong class="text-emerald-300">aprobar</strong> (gestionando él o cediendo la gestión) o <strong class="text-rose-300">rechazar</strong>.
+                </p>
+              </div>
+
+              <div class="bg-discord-base p-3.5 sm:p-4 rounded-xl border border-discord-light space-y-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-lg bg-emerald-600 text-white font-bold flex items-center justify-center text-xs shrink-0">2</span>
+                  <h4 class="font-bold text-white text-sm">Unirse o Rechazar</h4>
+                </div>
+                <p class="text-xs sm:text-sm text-discord-text leading-relaxed">
+                  Pulsa <strong class="text-white">✨ Unirme</strong>, <strong class="text-white">⚔️ Atacante</strong>, <strong class="text-white">🔥 Bando A</strong> o <strong class="text-white">❄️ Bando B</strong> para elegir en privado (<em class="text-discord-muted">Básica, Habilidad, Técnica u Objeto</em>) y escribir tu acción breve. En <code class="font-mono text-rose-300">/grupal ataque</code>, <strong class="text-white">🛡️ Defensor</strong> entra en <strong class="text-white">1 clic</strong>. Si no harás equipo, pulsa <strong class="text-rose-300">🚫 Rechazar</strong>: todos verán que conservas tu turno individual.
+                </p>
+              </div>
+
+              <div class="bg-discord-base p-3.5 sm:p-4 rounded-xl border border-discord-light space-y-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-lg bg-amber-500 text-white font-bold flex items-center justify-center text-xs shrink-0">3</span>
+                  <h4 class="font-bold text-white text-sm">Panel ⚙️ Gestionar</h4>
+                </div>
+                <p class="text-xs sm:text-sm text-discord-text leading-relaxed">
+                  Exclusivo del <strong class="text-white">gestor o narrador</strong>. Permite <strong class="text-white">invitar jugadores</strong> (en acceso cerrado), <strong class="text-white">excluir/quitar</strong> participantes, <strong class="text-white">anular un potenciador</strong> (dejarlo en tirada básica), <strong class="text-white">añadir NPCs</strong> (eligiendo bando, cantidad y daño extra) y <strong class="text-white">ajustar reglas</strong> en vivo.
+                </p>
+              </div>
+
+              <div class="bg-discord-base p-3.5 sm:p-4 rounded-xl border border-discord-light space-y-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-lg bg-purple-600 text-white font-bold flex items-center justify-center text-xs shrink-0">4</span>
+                  <h4 class="font-bold text-white text-sm">Resolver y Defensas</h4>
+                </div>
+                <p class="text-xs sm:text-sm text-discord-text leading-relaxed">
+                  Al pulsar <strong class="text-white">🚀 Resolver</strong> inicia la secuencia de embeds animados. Si varios jugadores reciben daño en un ataque o choque, se abre una <strong class="text-white">ventana paralela de 90 s</strong> donde todos eligen su defensa o parry al mismo tiempo. El gestor puede pulsar <strong class="text-white">⏭️ Resolver Defensas</strong> si alguien no responde.
+                </p>
+              </div>
             </div>
           </div>
-          <div class="bg-discord-darkest p-3.5 rounded-xl border border-discord-light/60 text-xs sm:text-sm text-discord-text space-y-1.5">
-            <p>• <strong class="text-white">Aprobación y gestión:</strong> en sala libre lo gestiona quien lo ejecuta; en sala con narrador, si lo abre un jugador el narrador aprueba primero (y puede ceder la gestión).</p>
-            <p>• <strong class="text-white">Botón 🚫 Rechazar:</strong> permite indicar públicamente que no harás equipo para conservar tu turno individual.</p>
-            <p>• <strong class="text-white">Técnicas excluidas:</strong> las <code class="text-amber-300">berserker</code> y <code class="text-emerald-300">curativa</code> se usan aparte con <code class="text-indigo-300">/accion</code>, pero si ya tienes un buff berserker activo sí potencia tu tirada grupal.</p>
+
+          <!-- Sección 2: Los 3 modos -->
+          <div class="space-y-3">
+            <div class="flex items-center gap-2 border-b border-discord-light/50 pb-2">
+              <span class="text-rose-400 font-bold text-xs sm:text-sm uppercase tracking-wider">⚔️ Los 3 modos de /grupal y sus fórmulas</span>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 sm:gap-4">
+              <!-- Modo 1: accion -->
+              <div class="bg-discord-base p-4 rounded-xl border border-discord-light border-t-4 border-t-sky-500 space-y-2.5 flex flex-col">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="font-mono text-sky-300 font-bold text-sm">/grupal accion</p>
+                  <span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-sky-500/20 text-sky-300">Cooperativo</span>
+                </div>
+                <p class="text-xs sm:text-sm text-discord-text leading-relaxed">
+                  Para superar un obstáculo o reto conjunto sumando las tiradas de todos contra una <strong class="text-white">dificultad alta (5–500)</strong>.
+                </p>
+                <ul class="text-xs text-discord-muted space-y-1.5 list-disc list-inside leading-relaxed">
+                  <li><strong class="text-white">Suma directa:</strong> <code class="text-sky-200">Total = suma de tiradas</code>. Éxito si <strong class="text-emerald-300">Total ≥ Dificultad</strong>.</li>
+                  <li><strong class="text-white">Restricción opcional:</strong> puede ser <strong class="text-white">Libre</strong> o exigir una <strong class="text-white">habilidad específica</strong> (solo entran esa habilidad o técnicas vinculadas a ella).</li>
+                  <li><strong class="text-white">XP justa:</strong> cada jugador gana experiencia con una dificultad equivalente (<code class="text-sky-200">Dificultad ÷ participantes</code>, rango 1–35).</li>
+                </ul>
+              </div>
+
+              <!-- Modo 2: ataque -->
+              <div class="bg-discord-base p-4 rounded-xl border border-discord-light border-t-4 border-t-rose-500 space-y-2.5 flex flex-col">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="font-mono text-rose-300 font-bold text-sm">/grupal ataque</p>
+                  <span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-rose-500/20 text-rose-300">Asalto</span>
+                </div>
+                <p class="text-xs sm:text-sm text-discord-text leading-relaxed">
+                  Enfrenta a un <strong class="text-white">Bando Atacante</strong> contra un <strong class="text-white">Bando Defensor</strong> (PvE, PvP, grupo vs jefe, jefe vs grupo o mixto).
+                </p>
+                <ul class="text-xs text-discord-muted space-y-1.5 list-disc list-inside leading-relaxed">
+                  <li><strong class="text-white">Precisión y Eficacia:</strong> la mejor tirada + <strong class="text-white">25%</strong> de cada aliado adicional. <em>Ej.: tiradas 22, 18 y 14 → 22 + 4 + 3 = <strong class="text-amber-300">29</strong>.</em></li>
+                  <li><strong class="text-white">Crítico grupal:</strong> con 1 atacante es igual a <code class="text-indigo-300">/ataque</code> (<strong class="text-white">×1.5 / ×2</strong>). Con 2+ atacantes escala en <strong class="text-white">×1.25 / ×1.5 / ×1.75</strong>.</li>
+                  <li><strong class="text-white">Daño (100%):</strong> suma <strong class="text-white">todo el daño bruto</strong> de cada atacante × crítico. Contra varios objetivos usa <strong class="text-white">💥 Área completa</strong> (100% c/u, conserva la fuerza de un supervillano) o <strong class="text-white">⚖️ Repartido</strong> (dividido entre los impactados). En <strong class="text-white">Automático</strong> aplica Área si hay 1 atacante y Repartido si son varios.</li>
+                  <li><strong class="text-white">Parry grupal:</strong> si un defensor logra Parry, el daño devuelto se <strong class="text-white">reparte</strong> entre todos los atacantes (no letal).</li>
+                </ul>
+              </div>
+
+              <!-- Modo 3: choque -->
+              <div class="bg-discord-base p-4 rounded-xl border border-discord-light border-t-4 border-t-amber-500 space-y-2.5 flex flex-col">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="font-mono text-amber-300 font-bold text-sm">/grupal choque</p>
+                  <span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">Colisión</span>
+                </div>
+                <p class="text-xs sm:text-sm text-discord-text leading-relaxed">
+                  Choque frontal de poderes entre <strong class="text-white">🔥 Bando A</strong> y <strong class="text-white">❄️ Bando B</strong>. Ambos atacan simultáneamente.
+                </p>
+                <ul class="text-xs text-discord-muted space-y-1.5 list-disc list-inside leading-relaxed">
+                  <li><strong class="text-white">Poder Total:</strong> cada bando calcula <code class="text-amber-200">Precisión Grupal + Daño Total</code> (con sinergia +25% y crítico grupal).</li>
+                  <li><strong class="text-white">Empate exacto:</strong> ambos ataques se neutralizan y nadie recibe daño.</li>
+                  <li><strong class="text-white">Ganador del choque:</strong> golpea al bando perdedor con la <strong class="text-rose-300">diferencia de poder</strong> (en modo <strong class="text-white">Área</strong> o <strong class="text-white">Repartido</strong>). Cada perdedor resta su Resistencia y puede intentar defenderse o hacer Parry.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sección 3: Notas importantes y Curación Grupal -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+            <div class="bg-discord-darkest p-3.5 sm:p-4 rounded-xl border border-discord-light/60 border-l-4 border-l-amber-400 text-xs sm:text-sm text-discord-text space-y-1.5">
+              <p class="text-amber-300 font-bold text-xs uppercase tracking-wider">⚠️ Notas importantes</p>
+              <p>• <strong class="text-white">Técnicas excluidas:</strong> <code class="text-amber-300">berserker</code> y <code class="text-emerald-300">curativa</code> no se eligen dentro de <code class="text-indigo-300">/grupal</code>; se usan con <code class="text-indigo-300">/accion</code>.</p>
+              <p>• <strong class="text-white">Buff Berserker previo:</strong> si ya activaste <code class="text-indigo-300">/accion berserker</code> antes de unirte, ese buff <strong class="text-emerald-300">sí potencia tu tirada grupal (💥⏫)</strong> y se consume al resolver.</p>
+              <p>• <strong class="text-white">Estados y fatiga:</strong> al terminar, los estados activos descuentan <strong class="text-white">1 turno</strong> y se aplica la fatiga/XP normal a cada participante.</p>
+            </div>
+
+            <div class="bg-discord-darkest p-3.5 sm:p-4 rounded-xl border border-emerald-500/40 border-l-4 border-l-emerald-400 text-xs sm:text-sm text-discord-text space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <p class="text-emerald-300 font-bold text-xs uppercase tracking-wider">💚 Curación Grupal (/accion curar-grupo)</p>
+                <button onclick="copyText('/accion curar-grupo')" class="text-[11px] font-semibold bg-discord-base hover:bg-discord-hover text-emerald-300 px-2.5 py-1 rounded-lg border border-emerald-500/40 transition">
+                  Copiar
+                </button>
+              </div>
+              <p>
+                ¿Necesitas curar a varios aliados a la vez? Usa <code class="font-mono text-emerald-300 bg-discord-base px-1 py-0.5 rounded">/accion curar-grupo</code> con una técnica <code class="text-emerald-300">curativa</code>.
+              </p>
+              <p>
+                Antes de pedir aprobación, el bot te deja elegir <strong class="text-white">🌟 Todos los aliados vivos</strong> o marcarlos individualmente (con opción <code class="text-indigo-300">incluirme</code> activa por defecto). La curación total se <strong class="text-white">divide equitativamente</strong> entre los objetivos seleccionados (con bonus <strong class="text-emerald-300">×2</strong> si igualas exactamente la dificultad).
+              </p>
+            </div>
           </div>
         </div>
       </div>
