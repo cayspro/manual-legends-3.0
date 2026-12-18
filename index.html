@@ -156,6 +156,9 @@
         <button data-tab="stats" class="tab-btn group flex items-center gap-2 px-4 py-3 text-sm font-semibold rounded-t-xl border-b-2 border-transparent text-discord-muted hover:text-white hover:bg-discord-base/50 whitespace-nowrap transition-all">
           <span>📊</span><span>Stats y Progresión</span>
         </button>
+        <button data-tab="habilidades" class="tab-btn group flex items-center gap-2 px-4 py-3 text-sm font-semibold rounded-t-xl border-b-2 border-transparent text-discord-muted hover:text-white hover:bg-discord-base/50 whitespace-nowrap transition-all">
+          <span>⚡</span><span>Habilidades y Equipo</span>
+        </button>
         <button data-tab="combate" class="tab-btn group flex items-center gap-2 px-4 py-3 text-sm font-semibold rounded-t-xl border-b-2 border-transparent text-discord-muted hover:text-white hover:bg-discord-base/50 whitespace-nowrap transition-all">
           <span>⚔️</span><span>Combate y PvP</span>
         </button>
@@ -602,9 +605,9 @@
               <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold">🏋️ Entrenando</span>
               <span class="text-xs text-amber-300 font-semibold">3 intentos (1 c/4h)</span>
             </div>
-            <h4 class="text-base sm:text-lg font-bold text-white">Zona de Entrenamiento</h4>
+            <h4 class="text-base sm:text-lg font-bold text-white">Entrenamiento en Cataclismos</h4>
             <p class="text-sm text-discord-text leading-relaxed">
-              Ve a los hilos de la <strong>Zona de Entrenamiento</strong> y usa <code class="font-mono text-amber-300 bg-discord-darkest px-1.5 py-0.5 rounded">/entrenar habilidad</code> o <code class="font-mono text-amber-300 bg-discord-darkest px-1.5 py-0.5 rounded">/entrenar tecnica</code> eligiendo una dificultad (<strong>1 a 32</strong>). A mayor dificultad, mayor ganancia. (Tienes 3 intentos que se recargan 1 cada 4 horas).
+              Ejecútalo directamente en el canal <code class="font-mono text-amber-300 bg-discord-darkest px-1.5 py-0.5 rounded">#cataclismos</code> (sin necesidad de mensaje de roleplay previo) usando <code class="font-mono text-amber-300 bg-discord-darkest px-1.5 py-0.5 rounded">/entrenar habilidad</code> o <code class="font-mono text-amber-300 bg-discord-darkest px-1.5 py-0.5 rounded">/entrenar tecnica</code> y eligiendo una dificultad (<strong>1 a 32</strong>). A mayor dificultad, mayor ganancia. (Tienes 3 intentos con recarga +1 cada 4h, +2 a las 8h y +3 a las 12h).
             </p>
           </div>
 
@@ -613,10 +616,451 @@
               <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">🗺️ Misiones</span>
               <span class="text-xs text-emerald-300 font-semibold">1 intento c/6h</span>
             </div>
-            <h4 class="text-base sm:text-lg font-bold text-white">Zona de Misiones</h4>
+            <h4 class="text-base sm:text-lg font-bold text-white">Misiones en Cataclismos</h4>
             <p class="text-sm text-discord-text leading-relaxed">
-              Ve a los hilos de la <strong>Zona de Misiones</strong> y usa <code class="font-mono text-emerald-300 bg-discord-darkest px-1.5 py-0.5 rounded">/mision habilidad</code> o <code class="font-mono text-emerald-300 bg-discord-darkest px-1.5 py-0.5 rounded">/mision tecnica</code> para aportar progreso y ganar recompensas extra. (1 intento cada 6 horas).
+              Cuando haya una misión activa en el canal <code class="font-mono text-emerald-300 bg-discord-darkest px-1.5 py-0.5 rounded">#cataclismos</code>, ejecútalo directamente ahí (sin texto previo) con <code class="font-mono text-emerald-300 bg-discord-darkest px-1.5 py-0.5 rounded">/mision habilidad</code> o <code class="font-mono text-emerald-300 bg-discord-darkest px-1.5 py-0.5 rounded">/mision tecnica</code> usando la habilidad requerida para aportar progreso y ganar recompensas extra al completarla. (1 intento cada 6h; las misiones duran 24h y se renuevan automáticamente).
             </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ¿Para qué sirve la Maestría? -->
+      <div class="bg-discord-darker rounded-2xl border border-discord-light overflow-hidden shadow-lg">
+        <div class="bg-discord-base px-4 sm:px-6 py-3.5 sm:py-4 border-b border-discord-light flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 sm:gap-3">
+            <span class="px-3 py-1 rounded-xl bg-purple-600 text-white font-bold text-xs">💮 Maestría</span>
+            <h3 class="text-base sm:text-xl font-bold text-white">¿Para qué sirve la Maestría?</h3>
+          </div>
+          <span class="text-xs text-purple-300 font-semibold bg-purple-500/15 px-2.5 py-1 rounded-lg border border-purple-500/30">Tope: Nivel 20</span>
+        </div>
+
+        <div class="p-4 sm:p-6 space-y-4 sm:space-y-5">
+          <div class="bg-discord-base/70 border-l-4 border-purple-400 p-3.5 sm:p-4 rounded-r-xl text-sm text-discord-text leading-relaxed">
+            La <strong class="text-white">💮 Maestría</strong> refleja la experiencia global de tu personaje (máximo <strong class="text-white">Nivel 20</strong>). Se gana automáticamente al rolear en salas activas con mensajes de al menos <strong class="text-white">50 caracteres</strong> (sin off-rol <code class="text-indigo-300">/</code> ni spoilers <code class="text-indigo-300">|</code>). Tiene un límite diario que se reinicia todos los días a las <strong class="text-white">03:00</strong> (hasta <strong class="text-white">2 niveles/día</strong> por debajo de Maestría 10, y <strong class="text-white">1 nivel/día</strong> desde Maestría 10). También puedes transferir la Maestría de un personaje eliminado a otro usando <code class="font-mono text-indigo-300 bg-discord-darkest px-1.5 py-0.5 rounded">/editar</code>.
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+            <div class="bg-discord-base p-4 rounded-xl border border-discord-light space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="font-bold text-white text-sm sm:text-base">1. Subir Stats Base</h4>
+                <code class="text-[11px] font-mono bg-discord-darkest text-indigo-300 px-2 py-0.5 rounded">/maestria</code>
+              </div>
+              <p class="text-xs sm:text-sm text-discord-muted leading-relaxed">
+                Genera puntos según <code class="text-purple-300">⌊Maestría × 1.50⌋ + 5</code>. Cada punto suma <strong class="text-white">+5 HP</strong> o <strong class="text-white">+1</strong> a Reflejos, Eficacia, Resistencia o Letalidad (úsalos fuera de sala activa).
+              </p>
+            </div>
+
+            <div class="bg-discord-base p-4 rounded-xl border border-discord-light space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="font-bold text-white text-sm sm:text-base">2. Acelerar XP de Técnicas</h4>
+                <span class="text-[11px] font-bold bg-emerald-500/15 text-emerald-300 px-2 py-0.5 rounded">Nv. 1+</span>
+              </div>
+              <p class="text-xs sm:text-sm text-discord-muted leading-relaxed">
+                A partir de Maestría 1 multiplica la experiencia que ganan tus <strong class="text-white">técnicas</strong> en combate (<code class="text-indigo-300">/ataque</code>, <code class="text-indigo-300">/accion</code>) y en <code class="text-amber-300">/entrenar tecnica</code>.
+              </p>
+            </div>
+
+            <div class="bg-discord-base p-4 rounded-xl border border-discord-light space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="font-bold text-white text-sm sm:text-base">3. Transformaciones</h4>
+                <code class="text-[11px] font-mono bg-discord-darkest text-purple-300 px-2 py-0.5 rounded">!transformacion</code>
+              </div>
+              <p class="text-xs sm:text-sm text-discord-muted leading-relaxed">
+                Exige <strong class="text-white">Maestría ≥ 1</strong>, amplía tu cupo de formas (<strong class="text-white">3</strong> en Nv.1–4, <strong class="text-white">5</strong> en 5–9, <strong class="text-white">6</strong> en 10–14, <strong class="text-white">7</strong> en 15–20) y te da <code class="text-purple-300">⌊Maestría⌋</code> puntos para potenciar habilidades en cada forma.
+              </p>
+            </div>
+
+            <div class="bg-discord-base p-4 rounded-xl border border-discord-light space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="font-bold text-white text-sm sm:text-base">4. Más Técnicas</h4>
+                <code class="text-[11px] font-mono bg-discord-darkest text-amber-300 px-2 py-0.5 rounded">!tecnica</code>
+              </div>
+              <p class="text-xs sm:text-sm text-discord-muted leading-relaxed">
+                De base puedes registrar <strong class="text-white">15 técnicas</strong>. Desde <strong class="text-white">Maestría 5</strong> desbloqueas <strong class="text-white">+1 ranura por nivel</strong> hasta un máximo de <strong class="text-white">25 técnicas</strong> (en Maestría 15).
+              </p>
+            </div>
+
+            <div class="bg-discord-base p-4 rounded-xl border border-discord-light space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="font-bold text-white text-sm sm:text-base">5. Forjar más Armaduras</h4>
+                <code class="text-[11px] font-mono bg-discord-darkest text-sky-300 px-2 py-0.5 rounded">!armadura</code>
+              </div>
+              <p class="text-xs sm:text-sm text-discord-muted leading-relaxed">
+                A partir de <strong class="text-white">Maestría 10</strong> desbloqueas la capacidad de registrar más de una armadura propia con bonos de stats equilibrados.
+              </p>
+            </div>
+
+            <div class="bg-discord-base p-4 rounded-xl border border-discord-blurple/40 flex flex-col justify-between gap-3">
+              <div>
+                <h4 class="font-bold text-indigo-300 text-sm sm:text-base">⚡ Explora el Sistema Completo</h4>
+                <p class="text-xs sm:text-sm text-discord-muted mt-1 leading-relaxed">
+                  Consulta la guía detallada de habilidades, tipos de técnicas, objetos y transformaciones.
+                </p>
+              </div>
+              <button onclick="switchTab('habilidades')" class="w-full px-3 py-2 rounded-lg bg-discord-blurple hover:bg-discord-blurpleHover text-white text-xs font-semibold transition">
+                Ir a Habilidades y Equipo →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PESTAÑA 3B: HABILIDADES, TÉCNICAS, OBJETOS Y TRANSFORMACIONES ===== -->
+    <section id="tab-habilidades" class="tab-panel hidden space-y-5 sm:space-y-8">
+      <!-- Hero -->
+      <div class="bg-gradient-to-r from-discord-darker to-discord-base p-4 sm:p-6 rounded-2xl border border-discord-light shadow-md space-y-4">
+        <div>
+          <h2 class="text-lg sm:text-2xl font-bold text-white flex items-center gap-2.5">
+            <span>⚡</span> HABILIDADES, TÉCNICAS, OBJETOS Y TRANSFORMACIONES
+          </h2>
+          <p class="text-discord-muted mt-1 text-sm sm:text-base">
+            Guía completa de las capacidades de tu personaje: cómo funcionan las 25 habilidades, cómo registrar y usar técnicas, cómo operan los objetos de sala y cómo potenciar tu ficha con transformaciones.
+          </p>
+        </div>
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
+          <button onclick="scrollToSection('sec-habilidades')" class="px-3 py-2 rounded-xl bg-discord-darkest hover:bg-discord-blurple text-xs sm:text-sm font-semibold text-white border border-discord-light transition flex items-center justify-center gap-1.5">
+            <span>🎯</span><span>Habilidades (25)</span>
+          </button>
+          <button onclick="scrollToSection('sec-tecnicas')" class="px-3 py-2 rounded-xl bg-discord-darkest hover:bg-discord-blurple text-xs sm:text-sm font-semibold text-white border border-discord-light transition flex items-center justify-center gap-1.5">
+            <span>⚔️</span><span>Técnicas (8 tipos)</span>
+          </button>
+          <button onclick="scrollToSection('sec-objetos')" class="px-3 py-2 rounded-xl bg-discord-darkest hover:bg-discord-blurple text-xs sm:text-sm font-semibold text-white border border-discord-light transition flex items-center justify-center gap-1.5">
+            <span>🎒</span><span>Objetos (4 tipos)</span>
+          </button>
+          <button onclick="scrollToSection('sec-transformaciones')" class="px-3 py-2 rounded-xl bg-discord-darkest hover:bg-discord-blurple text-xs sm:text-sm font-semibold text-white border border-discord-light transition flex items-center justify-center gap-1.5">
+            <span>🧬</span><span>Transformaciones</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- BLOQUE 1: HABILIDADES -->
+      <div id="sec-habilidades" class="scroll-mt-28 bg-discord-darker rounded-2xl border border-discord-light overflow-hidden shadow-lg">
+        <div class="bg-discord-base px-4 sm:px-6 py-3.5 sm:py-4 border-b border-discord-light flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 sm:gap-3">
+            <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-discord-blurple text-white font-bold flex items-center justify-center text-xs sm:text-sm shrink-0">1</span>
+            <h3 class="text-base sm:text-xl font-bold text-white">🎯 Habilidades (Nivel 0–10)</h3>
+          </div>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-300 border border-sky-500/30">25 Habilidades Globales</span>
+        </div>
+
+        <div class="p-4 sm:p-6 space-y-5">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+            <div class="bg-discord-base p-4 rounded-xl border border-discord-light space-y-2">
+              <h4 class="font-bold text-white text-sm sm:text-base">🧩 Cómo se configuran al crear personaje</h4>
+              <ul class="text-xs sm:text-sm text-discord-text space-y-1.5 list-disc list-inside leading-relaxed">
+                <li><strong class="text-white">Innatas (20 pts):</strong> en <code class="text-amber-300">!registro</code> repartes 20 puntos de 2 en 2 (máx. Nv. 10 inicial).</li>
+                <li><strong class="text-white">Especialización:</strong> defines multiplicadores de XP (<code class="text-amber-300">x0.2</code> a <code class="text-amber-300">x2.0</code> en pasos de <code class="text-amber-300">0.2</code>) manteniendo el balance en <strong class="text-white">0</strong>.</li>
+                <li><strong class="text-white">Vinculación a Stats:</strong> ligas 1 habilidad a cada stat de combate (<strong class="text-sky-300">Reflejos</strong>, <strong class="text-amber-300">Eficacia</strong>, <strong class="text-emerald-300">Resistencia</strong> y <strong class="text-rose-300">Letalidad</strong>) para sumarles su nivel automáticamente.</li>
+              </ul>
+            </div>
+
+            <div class="bg-discord-base p-4 rounded-xl border border-discord-light space-y-2">
+              <h4 class="font-bold text-white text-sm sm:text-base">🎲 Uso, Progresión y Fatiga</h4>
+              <ul class="text-xs sm:text-sm text-discord-text space-y-1.5 list-disc list-inside leading-relaxed">
+                <li><strong class="text-white">En tiradas:</strong> siempre se suma la parte entera <code class="text-indigo-300">⌊nivel⌋</code>. Sus etiquetas definen si aportan a <strong class="text-white">Precisión</strong> (D20), <strong class="text-white">Potencia</strong> (D10 de daño), <strong class="text-white">Defensa</strong> o <strong class="text-white">Curación</strong>.</li>
+                <li><strong class="text-white">Subir nivel (máx. 10):</strong> ganan XP al usarlas en <code class="text-indigo-300">/ataque</code>, <code class="text-indigo-300">/accion</code>, <code class="text-amber-300">/entrenar habilidad</code> y <code class="text-emerald-300">/mision habilidad</code>, escalando según tu Especialización.</li>
+                <li><strong class="text-white">Fatiga (<code class="text-rose-300">uso</code>):</strong> usar una habilidad repetidamente sin descansar resta <code class="text-rose-300">uso</code> a su nivel efectivo hasta que descanses haciendo otras acciones.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="bg-discord-darkest p-3.5 rounded-xl border border-discord-light/60 flex flex-wrap items-center gap-2 text-xs">
+            <span class="font-bold text-discord-muted uppercase tracking-wider mr-1">Comandos de acceso:</span>
+            <code class="font-mono text-amber-300 bg-discord-base px-2 py-1 rounded border border-discord-light/50">!registro</code>
+            <code class="font-mono text-indigo-300 bg-discord-base px-2 py-1 rounded border border-discord-light/50">/ver → Habilidades</code>
+            <code class="font-mono text-indigo-300 bg-discord-base px-2 py-1 rounded border border-discord-light/50">/ataque basico</code>
+            <code class="font-mono text-indigo-300 bg-discord-base px-2 py-1 rounded border border-discord-light/50">/accion basica</code>
+            <code class="font-mono text-indigo-300 bg-discord-base px-2 py-1 rounded border border-discord-light/50">/dado roll-habilidad</code>
+            <code class="font-mono text-amber-300 bg-discord-base px-2 py-1 rounded border border-discord-light/50">/entrenar habilidad</code>
+            <code class="font-mono text-emerald-300 bg-discord-base px-2 py-1 rounded border border-discord-light/50">/mision habilidad</code>
+          </div>
+
+          <!-- Filtros de catálogo de habilidades -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="font-bold text-white text-sm sm:text-base">📚 Catálogo de las 25 Habilidades</h4>
+              <span class="text-xs text-discord-muted">Incluye roles de combate y afinidades</span>
+            </div>
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="skill-category-filters">
+              <button data-skill-cat="todas" class="skill-filter-btn whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-semibold bg-discord-blurple text-white shadow transition">
+                Todas (25)
+              </button>
+              <button data-skill-cat="mental" class="skill-filter-btn whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-semibold bg-discord-base text-discord-muted hover:text-white hover:bg-discord-light transition">
+                🧠 Mentales (4)
+              </button>
+              <button data-skill-cat="social" class="skill-filter-btn whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-semibold bg-discord-base text-discord-muted hover:text-white hover:bg-discord-light transition">
+                🗣️ Sociales (3)
+              </button>
+              <button data-skill-cat="supervivencia" class="skill-filter-btn whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-semibold bg-discord-base text-discord-muted hover:text-white hover:bg-discord-light transition">
+                🏕️ Supervivencia (6)
+              </button>
+              <button data-skill-cat="fisica" class="skill-filter-btn whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-semibold bg-discord-base text-discord-muted hover:text-white hover:bg-discord-light transition">
+                💪 Físicas (6)
+              </button>
+              <button data-skill-cat="combate" class="skill-filter-btn whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-semibold bg-discord-base text-discord-muted hover:text-white hover:bg-discord-light transition">
+                ⚔️ Combate (6)
+              </button>
+            </div>
+            <div id="skills-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOQUE 2: TÉCNICAS -->
+      <div id="sec-tecnicas" class="scroll-mt-28 bg-discord-darker rounded-2xl border border-discord-light overflow-hidden shadow-lg">
+        <div class="bg-discord-base px-4 sm:px-6 py-3.5 sm:py-4 border-b border-discord-light flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 sm:gap-3">
+            <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-amber-500 text-white font-bold flex items-center justify-center text-xs sm:text-sm shrink-0">2</span>
+            <h3 class="text-base sm:text-xl font-bold text-white">⚔️ Técnicas (Registro y 8 Tipos)</h3>
+          </div>
+          <button onclick="copyText('!tecnica')" class="text-xs font-semibold bg-discord-darkest hover:bg-discord-blurple text-discord-text hover:text-white px-3 py-1.5 rounded-lg border border-discord-light transition">
+            Copiar !tecnica
+          </button>
+        </div>
+
+        <div class="p-4 sm:p-6 space-y-5">
+          <div class="bg-discord-base/70 border-l-4 border-amber-400 p-3.5 sm:p-4 rounded-r-xl text-xs sm:text-sm text-discord-text leading-relaxed space-y-2">
+            <p>
+              <strong class="text-white">Cómo registrarlas:</strong> ve al canal <span class="font-mono text-indigo-300 bg-discord-blurple/15 px-1.5 py-0.5 rounded">〘🔧〙𝑅𝑒𝑔𝑖𝑠𝑡𝑟𝑜𝑠</span> (fuera de sala activa) y escribe <code class="font-mono text-amber-300 bg-discord-darkest px-1.5 py-0.5 rounded">!tecnica</code> <strong>adjuntando una imagen en el mismo mensaje</strong>. El asistente te pedirá elegir el tipo, definir nombre y descripción, ajustar parámetros (si aplica) y vincular habilidades.
+            </p>
+            <p>
+              <strong class="text-white">Límites y nivel:</strong> empiezas con espacio para <strong class="text-white">15 técnicas</strong>. Desde <strong class="text-white">Maestría 5</strong> desbloqueas +1 espacio por nivel hasta un máximo de <strong class="text-white">25 técnicas</strong> (Maestría 15). Todas inician en Nv. 0, suben hasta Nv. 10 escalando con tu <strong class="text-white">Maestría</strong> y acumulan fatiga (<code class="text-rose-300">uso</code>) al repetirlas.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+            <div class="bg-discord-base p-4 rounded-xl border border-discord-light space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="font-bold text-white text-sm sm:text-base">🖐️ Acción / Utilidad</h4>
+                <code class="text-[11px] font-mono bg-discord-darkest text-indigo-300 px-2 py-0.5 rounded">/accion tecnica</code>
+              </div>
+              <p class="text-xs sm:text-sm text-discord-muted leading-relaxed">
+                Soporte, movilidad, sigilo o control del campo de batalla. Vincula opcionalmente <strong class="text-white">1 habilidad</strong> cualquiera para sumar su nivel a la tirada de D20.
+              </p>
+            </div>
+
+            <div class="bg-discord-base p-4 rounded-xl border border-discord-light space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="font-bold text-white text-sm sm:text-base">⚔️ Técnica de Ataque</h4>
+                <code class="text-[11px] font-mono bg-discord-darkest text-rose-300 px-2 py-0.5 rounded">/ataque tecnica</code>
+              </div>
+              <p class="text-xs sm:text-sm text-discord-muted leading-relaxed">
+                Golpe ofensivo puro que escala con tu stat de <strong class="text-white">Letalidad</strong>. Permite vincular <strong class="text-white">1 habilidad de Precisión</strong> (para acertar) y <strong class="text-white">1 de Potencia</strong> (para el daño).
+              </p>
+            </div>
+
+            <div class="bg-discord-base p-4 rounded-xl border border-discord-light space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="font-bold text-white text-sm sm:text-base">🔫 Arma de Ataque</h4>
+                <code class="text-[11px] font-mono bg-discord-darkest text-rose-300 px-2 py-0.5 rounded">/ataque tecnica</code>
+              </div>
+              <p class="text-xs sm:text-sm text-discord-muted leading-relaxed">
+                Armamento personal con <strong class="text-rose-300">Daño Extra fijo (+5 a +20)</strong> en lugar de sumar tu Letalidad, a cambio de penalización de precisión (<strong class="text-amber-300">-1 a -16</strong>). Vincula 1 hab. de Precisión y 1 de Potencia.
+              </p>
+            </div>
+
+            <div class="bg-discord-base p-4 rounded-xl border border-discord-light space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="font-bold text-white text-sm sm:text-base">🛡️ Técnica de Defensa</h4>
+                <span class="text-[11px] font-bold bg-emerald-500/15 text-emerald-300 px-2 py-0.5 rounded">Reacción al daño</span>
+              </div>
+              <p class="text-xs sm:text-sm text-discord-muted leading-relaxed">
+                Vincula <strong class="text-white">1 habilidad de Defensa/Resistencia</strong>. Se activa en el menú automático al recibir daño; si tu D10 supera la Eficacia rival, reduce el daño a la <strong class="text-emerald-300">mitad (50%)</strong>.
+              </p>
+            </div>
+
+            <div class="bg-discord-base p-4 rounded-xl border border-discord-light space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="font-bold text-white text-sm sm:text-base">⚒️ Arma de Defensa</h4>
+                <span class="text-[11px] font-bold bg-emerald-500/15 text-emerald-300 px-2 py-0.5 rounded">Reacción al daño</span>
+              </div>
+              <p class="text-xs sm:text-sm text-discord-muted leading-relaxed">
+                Escudo o cobertura con <strong class="text-emerald-300">Protección Extra fija (+2 a +20)</strong> que se resta antes de dividir el daño a la mitad, a cambio de penalización de control (<strong class="text-amber-300">-1 a -10</strong>). Vincula 1 hab. defensiva.
+              </p>
+            </div>
+
+            <div class="bg-discord-base p-4 rounded-xl border border-cyan-500/40 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="font-bold text-white text-sm sm:text-base">🔰💫 Técnica de Parry</h4>
+                <span class="text-[11px] font-bold bg-cyan-500/15 text-cyan-300 px-2 py-0.5 rounded">Reacción al daño</span>
+              </div>
+              <p class="text-xs sm:text-sm text-discord-muted leading-relaxed">
+                Intercepta y <strong class="text-cyan-300">devuelve 20%–100% del daño al atacante</strong> (no letal, piso 1 HP). Puede vincular 1 hab. ofensiva, pero impone penalización (<strong class="text-amber-300">-1 a -5</strong>) y alta fatiga (<strong class="text-rose-300">+1 a +7</strong>) a técnica y habilidad.
+              </p>
+            </div>
+
+            <div class="bg-discord-base p-4 rounded-xl border border-discord-light space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="font-bold text-white text-sm sm:text-base">💚 Técnica Curativa</h4>
+                <code class="text-[11px] font-mono bg-discord-darkest text-emerald-300 px-2 py-0.5 rounded">/accion curarme / curar-aliado</code>
+              </div>
+              <p class="text-xs sm:text-sm text-discord-muted leading-relaxed">
+                Vincula una hab. de <strong class="text-white">Curación</strong> (<code class="text-emerald-300">🩺 Medicina</code>). Al acertar, restaura HP igual a la dificultad elegida (<strong class="text-white">x2</strong> si sacas el número exacto, tope HP máx.) y suma <code class="text-rose-300">⌊dificultad/2⌋</code> de fatiga.
+              </p>
+            </div>
+
+            <div class="bg-discord-base p-4 rounded-xl border border-rose-500/30 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="font-bold text-white text-sm sm:text-base">💢 Técnica Berserker</h4>
+                <code class="text-[11px] font-mono bg-discord-darkest text-rose-300 px-2 py-0.5 rounded">/accion berserker</code>
+              </div>
+              <p class="text-xs sm:text-sm text-discord-muted leading-relaxed">
+                Acción libre (costo 0). Potencia <strong class="text-white">1 o 2 habilidades</strong> (hasta +10 c/u) para tu próxima tirada a cambio de perder <strong class="text-rose-300">1 HP por nivel potenciado</strong> (piso 1 HP) y fatigarlas. Bloqueada si alguna ya tiene fatiga.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-discord-darkest p-3.5 rounded-xl border border-discord-light/60 flex flex-wrap items-center gap-2 text-xs">
+            <span class="font-bold text-discord-muted uppercase tracking-wider mr-1">Comandos de acceso:</span>
+            <code class="font-mono text-amber-300 bg-discord-base px-2 py-1 rounded border border-discord-light/50">!tecnica</code>
+            <code class="font-mono text-indigo-300 bg-discord-base px-2 py-1 rounded border border-discord-light/50">/tecnica ver · editar-nombre · editar-descripcion · eliminar</code>
+            <code class="font-mono text-indigo-300 bg-discord-base px-2 py-1 rounded border border-discord-light/50">/ver → Técnicas</code>
+            <code class="font-mono text-indigo-300 bg-discord-base px-2 py-1 rounded border border-discord-light/50">/ataque tecnica</code>
+            <code class="font-mono text-indigo-300 bg-discord-base px-2 py-1 rounded border border-discord-light/50">/accion tecnica · berserker · curarme · curar-aliado</code>
+            <code class="font-mono text-amber-300 bg-discord-base px-2 py-1 rounded border border-discord-light/50">/entrenar tecnica</code>
+            <code class="font-mono text-emerald-300 bg-discord-base px-2 py-1 rounded border border-discord-light/50">/mision tecnica</code>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOQUE 3: OBJETOS -->
+      <div id="sec-objetos" class="scroll-mt-28 bg-discord-darker rounded-2xl border border-discord-light overflow-hidden shadow-lg">
+        <div class="bg-discord-base px-4 sm:px-6 py-3.5 sm:py-4 border-b border-discord-light flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 sm:gap-3">
+            <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-emerald-600 text-white font-bold flex items-center justify-center text-xs sm:text-sm shrink-0">3</span>
+            <h3 class="text-base sm:text-xl font-bold text-white">🎒 Objetos de Sala (4 Tipos)</h3>
+          </div>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30">Por Sala · Consumibles</span>
+        </div>
+
+        <div class="p-4 sm:p-6 space-y-5">
+          <div class="bg-discord-base/70 border-l-4 border-emerald-400 p-3.5 sm:p-4 rounded-r-xl text-xs sm:text-sm text-discord-text leading-relaxed space-y-1.5">
+            <p>
+              <strong class="text-white">Cómo funcionan:</strong> los objetos pertenecen a una <strong class="text-white">sala de rol específica</strong> y son creados y repartidos por el <strong class="text-white">Narrador</strong>. Cada ítem en tu inventario tiene un contador de unidades (<code class="text-amber-300">×N</code>) y consume <strong class="text-white">1 unidad</strong> cada vez que lo utilizas en combate o acción.
+            </p>
+            <p>
+              <strong class="text-white">Creación (Narrador):</strong> primero envía una imagen en el canal con la palabra <code class="text-amber-300 bg-discord-darkest px-1.5 py-0.5 rounded">foto</code> y luego ejecuta <code class="text-indigo-300 bg-discord-darkest px-1.5 py-0.5 rounded">/objetocrear</code>. Después repártelo con <code class="text-indigo-300 bg-discord-darkest px-1.5 py-0.5 rounded">/objeto dar</code>.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+            <div class="bg-discord-base p-4 rounded-xl border border-discord-light space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="font-bold text-white text-sm sm:text-base">⚔️ Arma de Ataque</h4>
+                <code class="text-[11px] font-mono bg-discord-darkest text-rose-300 px-2 py-0.5 rounded">/ataque objeto</code>
+              </div>
+              <p class="text-xs sm:text-sm text-discord-muted leading-relaxed">
+                Posee <strong class="text-rose-300">Daño Fijo (5–20)</strong> y <strong class="text-white">Precisión propia (0–20</strong> menos imprecisión 0–15<strong class="text-white">)</strong>. Consume 1 unidad al atacar.
+              </p>
+            </div>
+
+            <div class="bg-discord-base p-4 rounded-xl border border-discord-light space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="font-bold text-white text-sm sm:text-base">🛡️ Arma / Ítem de Defensa</h4>
+                <span class="text-[11px] font-bold bg-emerald-500/15 text-emerald-300 px-2 py-0.5 rounded">Reacción al daño</span>
+              </div>
+              <p class="text-xs sm:text-sm text-discord-muted leading-relaxed">
+                Otorga <strong class="text-emerald-300">Protección Fija (2–50)</strong> y <strong class="text-white">Eficacia defensiva (0–10</strong> menos ineficacia 0–10<strong class="text-white">)</strong> al aparecer en tu menú defensivo.
+              </p>
+            </div>
+
+            <div class="bg-discord-base p-4 rounded-xl border border-discord-light space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="font-bold text-white text-sm sm:text-base">🧰 Objeto de Utilidad</h4>
+                <code class="text-[11px] font-mono bg-discord-darkest text-amber-300 px-2 py-0.5 rounded">/accion objeto</code>
+              </div>
+              <p class="text-xs sm:text-sm text-discord-muted leading-relaxed">
+                Ítem táctico de rol (llave, bengala, cuerda, artefacto...) que añade un bono de <strong class="text-amber-300">Ventaja (0–20)</strong> a tu tirada de D20.
+              </p>
+            </div>
+
+            <div class="bg-discord-base p-4 rounded-xl border border-discord-light space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="font-bold text-white text-sm sm:text-base">⛑️ Objeto Curativo</h4>
+                <code class="text-[11px] font-mono bg-discord-darkest text-emerald-300 px-2 py-0.5 rounded">/accion objeto</code>
+              </div>
+              <p class="text-xs sm:text-sm text-discord-muted leading-relaxed">
+                Sana según su grado: <strong class="text-white">1d10</strong> (Curita), <strong class="text-white">2d10</strong> (Primeros auxilios), <strong class="text-white">3d10</strong> (Estabilización), <strong class="text-white">4d10</strong> (Cirugía) o <strong class="text-emerald-300">Regeneración total</strong>, más HP extra fijo (0–99).
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-discord-darkest p-3.5 rounded-xl border border-discord-light/60 space-y-2 text-xs">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-bold text-indigo-300 uppercase tracking-wider">Jugadores:</span>
+              <code class="font-mono text-indigo-300 bg-discord-base px-2 py-1 rounded border border-discord-light/50">/objeto ver</code>
+              <code class="font-mono text-indigo-300 bg-discord-base px-2 py-1 rounded border border-discord-light/50">/ataque objeto</code>
+              <code class="font-mono text-indigo-300 bg-discord-base px-2 py-1 rounded border border-discord-light/50">/accion objeto</code>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-bold text-amber-300 uppercase tracking-wider">Narrador:</span>
+              <code class="font-mono text-amber-300 bg-discord-base px-2 py-1 rounded border border-discord-light/50">/objetocrear arma-ataque · arma-defensa · utilidad · curativo</code>
+              <code class="font-mono text-amber-300 bg-discord-base px-2 py-1 rounded border border-discord-light/50">/objeto dar · quitar · eliminar</code>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOQUE 4: TRANSFORMACIONES -->
+      <div id="sec-transformaciones" class="scroll-mt-28 bg-discord-darker rounded-2xl border border-discord-light overflow-hidden shadow-lg">
+        <div class="bg-discord-base px-4 sm:px-6 py-3.5 sm:py-4 border-b border-discord-light flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 sm:gap-3">
+            <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-purple-600 text-white font-bold flex items-center justify-center text-xs sm:text-sm shrink-0">4</span>
+            <h3 class="text-base sm:text-xl font-bold text-white">🧬 Transformaciones</h3>
+          </div>
+          <button onclick="copyText('!transformacion')" class="text-xs font-semibold bg-discord-darkest hover:bg-discord-blurple text-discord-text hover:text-white px-3 py-1.5 rounded-lg border border-discord-light transition">
+            Copiar !transformacion
+          </button>
+        </div>
+
+        <div class="p-4 sm:p-6 space-y-5">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+            <div class="bg-discord-base p-4 rounded-xl border border-discord-light space-y-2">
+              <h4 class="font-bold text-white text-sm sm:text-base">📝 Registro y Puntos</h4>
+              <ul class="text-xs sm:text-sm text-discord-text space-y-1.5 list-disc list-inside leading-relaxed">
+                <li>Escribe <code class="text-purple-300">!transformacion</code> <strong>adjuntando imagen</strong> en <code class="text-indigo-300">〘🔧〙𝑅𝑒𝑔𝑖𝑠𝑡𝑟𝑜𝑠</code> (fuera de sala activa, requiere <strong class="text-white">Maestría ≥ 1</strong>).</li>
+                <li>Defines <strong class="text-white">Nombre</strong>, <strong class="text-white">Estatura</strong> y <strong class="text-white">Explicación</strong>, y repartes puntos de potenciación iguales a <code class="text-purple-300">⌊Maestría⌋</code> entre tus habilidades (máx. <strong class="text-white">+10</strong> por habilidad; en tiradas sin fatiga el nivel efectivo tiene tope 10).</li>
+                <li>Cuando subas más de Maestría, usa <code class="text-indigo-300">/transformacion mejorar</code> para redistribuir e invertir tus nuevos puntos.</li>
+              </ul>
+            </div>
+
+            <div class="bg-discord-base p-4 rounded-xl border border-discord-light space-y-2">
+              <h4 class="font-bold text-white text-sm sm:text-base">⚡ Activación en Sala (Costo 0)</h4>
+              <ul class="text-xs sm:text-sm text-discord-text space-y-1.5 list-disc list-inside leading-relaxed">
+                <li>Usa <code class="text-indigo-300">/transformarse</code> dentro de una sala activa para cambiar de forma en cualquier momento <strong class="text-white">sin gastar tu turno</strong>.</li>
+                <li>Actualiza automáticamente tu <strong class="text-white">nombre, avatar y estatura</strong> en el Tupper y el menú de la sala.</li>
+                <li>Aplica sus bonos a las habilidades potenciadas mientras no estén fatigadas. Para volver a la normalidad, elige <strong class="text-white">Estado Base</strong> en <code class="text-indigo-300">/transformarse</code>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse bg-discord-darkest rounded-xl overflow-hidden border border-discord-light/60">
+              <thead>
+                <tr class="border-b border-discord-light text-discord-muted uppercase bg-discord-base/60">
+                  <th class="px-3.5 py-2.5">Nivel de 💮 Maestría</th>
+                  <th class="px-3.5 py-2.5">Límite de Formas (incl. Estado Base)</th>
+                  <th class="px-3.5 py-2.5">Puntos para Potenciar Habilidades</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-discord-light/40 text-discord-text">
+                <tr><td class="px-3.5 py-2 font-semibold text-rose-300">Maestría 0</td><td class="px-3.5 py-2">Bloqueado (solo Estado Base)</td><td class="px-3.5 py-2">—</td></tr>
+                <tr><td class="px-3.5 py-2 font-semibold text-purple-300">Maestría 1 – 4</td><td class="px-3.5 py-2">Hasta <strong class="text-white">3</strong> formas</td><td class="px-3.5 py-2">1 – 4 pts</td></tr>
+                <tr><td class="px-3.5 py-2 font-semibold text-purple-300">Maestría 5 – 9</td><td class="px-3.5 py-2">Hasta <strong class="text-white">5</strong> formas</td><td class="px-3.5 py-2">5 – 9 pts</td></tr>
+                <tr><td class="px-3.5 py-2 font-semibold text-purple-300">Maestría 10 – 14</td><td class="px-3.5 py-2">Hasta <strong class="text-white">6</strong> formas</td><td class="px-3.5 py-2">10 – 14 pts</td></tr>
+                <tr><td class="px-3.5 py-2 font-semibold text-emerald-300">Maestría 15 – 20</td><td class="px-3.5 py-2">Hasta <strong class="text-white">7</strong> formas (máximo)</td><td class="px-3.5 py-2">15 – 20 pts</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="bg-discord-darkest p-3.5 rounded-xl border border-discord-light/60 flex flex-wrap items-center gap-2 text-xs">
+            <span class="font-bold text-discord-muted uppercase tracking-wider mr-1">Comandos de acceso:</span>
+            <code class="font-mono text-purple-300 bg-discord-base px-2 py-1 rounded border border-discord-light/50">!transformacion</code>
+            <code class="font-mono text-indigo-300 bg-discord-base px-2 py-1 rounded border border-discord-light/50">/transformarse</code>
+            <code class="font-mono text-indigo-300 bg-discord-base px-2 py-1 rounded border border-discord-light/50">/transformacion mejorar</code>
+            <code class="font-mono text-indigo-300 bg-discord-base px-2 py-1 rounded border border-discord-light/50">/transformacion eliminar</code>
+            <code class="font-mono text-indigo-300 bg-discord-base px-2 py-1 rounded border border-discord-light/50">/ver → Transformaciones</code>
           </div>
         </div>
       </div>
@@ -1357,25 +1801,28 @@
 
   <!-- BARRA DE NAVEGACIÓN INFERIOR (solo móvil) -->
   <nav class="bottom-nav fixed bottom-0 left-0 right-0 z-50 md:hidden bg-discord-darker border-t border-discord-darkest shadow-[0_-4px_20px_rgba(0,0,0,0.4)]">
-    <div class="grid grid-cols-6">
-      <button data-tab="guia" class="tab-btn-mobile flex flex-col items-center justify-center py-2 gap-0.5 text-[10px] font-semibold text-discord-blurple">
-        <span class="text-lg leading-none">📖</span><span>Guía</span>
+    <div class="grid grid-cols-7">
+      <button data-tab="guia" class="tab-btn-mobile flex flex-col items-center justify-center py-2 px-0.5 gap-0.5 text-[9px] sm:text-[10px] font-semibold text-discord-blurple">
+        <span class="text-lg leading-none">📖</span><span class="truncate max-w-full">Guía</span>
       </button>
-      <button data-tab="sala" class="tab-btn-mobile flex flex-col items-center justify-center py-2 gap-0.5 text-[10px] font-semibold text-discord-muted">
-        <span class="text-lg leading-none">🎭</span><span>Sala</span>
+      <button data-tab="sala" class="tab-btn-mobile flex flex-col items-center justify-center py-2 px-0.5 gap-0.5 text-[9px] sm:text-[10px] font-semibold text-discord-muted">
+        <span class="text-lg leading-none">🎭</span><span class="truncate max-w-full">Sala</span>
       </button>
-      <button data-tab="stats" class="tab-btn-mobile flex flex-col items-center justify-center py-2 gap-0.5 text-[10px] font-semibold text-discord-muted">
-        <span class="text-lg leading-none">📊</span><span>Stats</span>
+      <button data-tab="stats" class="tab-btn-mobile flex flex-col items-center justify-center py-2 px-0.5 gap-0.5 text-[9px] sm:text-[10px] font-semibold text-discord-muted">
+        <span class="text-lg leading-none">📊</span><span class="truncate max-w-full">Stats</span>
       </button>
-      <button data-tab="combate" class="tab-btn-mobile flex flex-col items-center justify-center py-2 gap-0.5 text-[10px] font-semibold text-discord-muted">
-        <span class="text-lg leading-none">⚔️</span><span>Combate</span>
+      <button data-tab="habilidades" class="tab-btn-mobile flex flex-col items-center justify-center py-2 px-0.5 gap-0.5 text-[9px] sm:text-[10px] font-semibold text-discord-muted">
+        <span class="text-lg leading-none">⚡</span><span class="truncate max-w-full">Habs</span>
       </button>
-      <button data-tab="estados" class="tab-btn-mobile flex flex-col items-center justify-center py-2 gap-0.5 text-[10px] font-semibold text-discord-muted">
-        <span class="text-lg leading-none">📋</span><span>Estados</span>
+      <button data-tab="combate" class="tab-btn-mobile flex flex-col items-center justify-center py-2 px-0.5 gap-0.5 text-[9px] sm:text-[10px] font-semibold text-discord-muted">
+        <span class="text-lg leading-none">⚔️</span><span class="truncate max-w-full">Combate</span>
       </button>
-      <button data-tab="comandos" class="tab-btn-mobile flex flex-col items-center justify-center py-2 gap-0.5 text-[10px] font-semibold text-discord-muted relative">
-        <span class="text-lg leading-none">🛠️</span><span>Comandos</span>
-        <span id="cmd-badge-count" class="absolute top-1 right-1/2 translate-x-5 min-w-[18px] text-center px-1 py-0.2 text-[9px] font-bold rounded-full bg-discord-blurple text-white">36</span>
+      <button data-tab="estados" class="tab-btn-mobile flex flex-col items-center justify-center py-2 px-0.5 gap-0.5 text-[9px] sm:text-[10px] font-semibold text-discord-muted">
+        <span class="text-lg leading-none">📋</span><span class="truncate max-w-full">Estados</span>
+      </button>
+      <button data-tab="comandos" class="tab-btn-mobile flex flex-col items-center justify-center py-2 px-0.5 gap-0.5 text-[9px] sm:text-[10px] font-semibold text-discord-muted relative">
+        <span class="text-lg leading-none">🛠️</span><span class="truncate max-w-full">Cmds</span>
+        <span id="cmd-badge-count" class="absolute top-1 right-1/2 translate-x-4 min-w-[16px] text-center px-1 py-0.2 text-[9px] font-bold rounded-full bg-discord-blurple text-white">36</span>
       </button>
     </div>
   </nav>
@@ -1398,8 +1845,8 @@
       { category: 'jugadores', categoryLabel: '👤 Gestión de Personaje (Jugadores)', cmd: '/transformarse', copyValue: '/transformarse', args: '', desc: 'Activa o desactiva una transformación en medio de una sala de rol.' },
       { category: 'jugadores', categoryLabel: '👤 Gestión de Personaje (Jugadores)', cmd: '/formato', copyValue: '/formato', args: '', desc: 'Activa o desactiva el formateo automático de acciones (**), diálogos y código (++).' },
       { category: 'jugadores', categoryLabel: '👤 Gestión de Personaje (Jugadores)', cmd: '/maestria', copyValue: '/maestria', args: '', desc: 'Gasta tus puntos de maestría acumulados para subir HP y stats.' },
-      { category: 'jugadores', categoryLabel: '👤 Gestión de Personaje (Jugadores)', cmd: '/entrenar', copyValue: '/entrenar', args: '', desc: 'Entrena una habilidad o tecnica en la Zona de Entrenamiento.' },
-      { category: 'jugadores', categoryLabel: '👤 Gestión de Personaje (Jugadores)', cmd: '/mision', copyValue: '/mision', args: '', desc: 'Realiza tu tirada de habilidad o tecnica en un hilo de Misiones.' },
+      { category: 'jugadores', categoryLabel: '👤 Gestión de Personaje (Jugadores)', cmd: '/entrenar', copyValue: '/entrenar', args: '', desc: 'Entrena una habilidad o técnica directamente en el canal de Cataclismos.' },
+      { category: 'jugadores', categoryLabel: '👤 Gestión de Personaje (Jugadores)', cmd: '/mision', copyValue: '/mision', args: '', desc: 'Realiza tu tirada de habilidad o técnica en la misión activa del canal de Cataclismos.' },
       { category: 'jugadores', categoryLabel: '👤 Gestión de Personaje (Jugadores)', cmd: '/objeto', copyValue: '/objeto', args: '', desc: 'Revisa los objetos de la sala (ver), entrega (dar) o gestiona ítems.' },
       { category: 'jugadores', categoryLabel: '👤 Gestión de Personaje (Jugadores)', cmd: '/pasarturno', copyValue: '/pasarturno', args: '', desc: 'Cede tu turno activo a otro jugador de la sala.' },
       // Combate
@@ -1450,15 +1897,105 @@
       { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / DM', cmd: '/objetocrear', copyValue: '/objetocrear', args: '', desc: 'Crea armas de ataque, armas de defensa, objetos curativos o de utilidad para la sala. ⚠️ Envía primero una imagen con la palabra "foto".' },
       { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / DM', cmd: '/variables', copyValue: '/variables', args: '', desc: 'Crea y modifica contadores personalizados por jugador en el mapa (ej. dinero, cordura, energía).' },
       { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / DM', cmd: '/selector-aleatorio', copyValue: '/selector-aleatorio', args: '', desc: 'Elige al azar entre varias opciones para aplicar eventos o castigos a jugadores.' },
-      { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / DM', cmd: '/crearmision', copyValue: '/crearmision', args: '', desc: 'Crea una misión pública con dificultad, acierto mínimo y habilidad requerida en un hilo.' },
+      { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / DM', cmd: '/crearmision', copyValue: '/crearmision', args: '', desc: 'Añade una misión al contenedor del canal de Cataclismos. ⚠️ Envía primero una imagen con la palabra "foto".' },
       { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / DM', cmd: '/registrar-narrador', copyValue: '/registrar-narrador', args: '(Admin)', desc: 'Asigna un mapa nuevo a un usuario narrador.' },
       { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / DM', cmd: '/reload', copyValue: '/reload', args: '', desc: 'Recarga los comandos del bot (solo administrador).' }
     ];
 
+    const SKILLS_DATA = [
+      // MENTALES
+      { nombre: '🧠 Psiónico', descripcion: 'Dominio sobre tu propia psique para que tu mente bloquee intentos de intrusión telepática, control mental por hipnosis y ataques psíquicos que busquen fragmentar tus recuerdos.', tags: ['mental'] },
+      { nombre: '🤓 Erudito', descripcion: 'Conocimiento académico y razonamiento lógico. Abarca historia, política, religión, culturas del mundo y análisis de datos.', tags: ['mental'] },
+      { nombre: '🏗️ Ingeniería', descripcion: 'Comprensión de sistemas complejos, desde mecanismos antiguos y arquitectura hasta robótica, estructuras y desactivación de trampas.', tags: ['mental'] },
+      { nombre: '🕵️ Rastreo/Investigación', descripcion: 'Capacidad de rastrear, deducir, seguir huellas, interpretar pistas y cazar un objetivo.', tags: ['mental'] },
+      // SOCIALES
+      { nombre: '😡 Intimidación', descripcion: 'Coacción de voluntad mediante la presencia física, amenazas directas o manipulación psicológica para forzar la cooperación.', tags: ['social'] },
+      { nombre: '😏 Engaño', descripcion: 'Habilidad para la falsificación de documentos, el uso de disfraces y la construcción de mentiras creíbles sin ser detectado.', tags: ['social'] },
+      { nombre: '🗣️ Carisma', descripcion: 'El arte de la persuasión y el liderazgo. Se usa para convencer mediante la diplomacia, inspirar a aliados en batalla y coordinar grupos bajo presión.', tags: ['social'] },
+      // EXPLORACIÓN Y SUPERVIVENCIA
+      { nombre: '😎 Sigilo', descripcion: 'Capacidad de desplazarse sin producir sonido, ocultarse en entornos desfavorables y realizar acciones de forma inadvertida.', tags: ['supervivencia'] },
+      { nombre: '👟 Percepción', descripcion: 'Agudeza de los sentidos para detectar detalles sutiles, enemigos ocultos, ruidos lejanos o irregularidades en el entorno.', tags: ['supervivencia'] },
+      { nombre: '🏕️ Supervivencia', descripcion: 'Conocimiento del medio natural: rastreo, orientación, búsqueda de recursos (agua/alimento) y construcción de refugios improvisados.', tags: ['supervivencia'] },
+      { nombre: '🐾 Domador', descripcion: 'Disciplina para calmar, adiestrar y someter a criaturas salvajes o bestias de carga.', tags: ['supervivencia'] },
+      { nombre: '🩺 Medicina', descripcion: 'Conocimiento técnico para diagnosticar enfermedades, aplicar primeros auxilios, realizar cirugías y estabilizar heridos.', tags: ['supervivencia', 'curacion'] },
+      { nombre: '🧪 Alquimista Boticario', descripcion: 'Identificación y combinación de reactivos químicos o naturales para la creación de pociones, elixires, aceites o venenos.', tags: ['supervivencia'] },
+      // FÍSICAS
+      { nombre: '💫 Rapidez', descripcion: 'Reflejos de combate, velocidad de reacción y agilidad motriz en distancias cortas o acciones instantáneas.', tags: ['fisica', 'reflejos', 'defensa'] },
+      { nombre: '🏃 Atletismo', descripcion: 'Desempeño en actividades físicas prolongadas como escalar, nadar, correr grandes distancias o saltar obstáculos.', tags: ['fisica', 'potencia', 'resistencia'] },
+      { nombre: '🤸 Acrobacia', descripcion: 'Control del equilibrio en superficies precarias, ejecución de maniobras evasivas (parkour) y reducción de daño por caídas.', tags: ['fisica', 'defensa', 'precision', 'reflejos'] },
+      { nombre: '💪 Fuerza Bruta', descripcion: 'Aplicación de potencia física pura para levantar, empujar, romper o cargar objetos pesados donde la técnica es secundaria.', tags: ['fisica', 'potencia', 'defensa', 'letalidad'] },
+      { nombre: '🧱 Robustez', descripcion: 'Capacidad defensiva del cuerpo para resistir el dolor, soportar climas extremos y mantener la conciencia tras traumas físicos severos.', tags: ['fisica', 'defensa', 'resistencia'] },
+      { nombre: '🤍 Chi/Maná/Ki', descripcion: 'Cantidad de energía vital, magia y ki; así como su control y potencia.', tags: ['fisica', 'defensa', 'potencia', 'resistencia'] },
+      // COMBATE
+      { nombre: '🪓 Armas de Filo', descripcion: 'Maestría técnica en el uso de herramientas de corte versátiles como espadas de mano o hachas de guerra.', tags: ['combate', 'precision', 'eficacia'] },
+      { nombre: '🗡️ Armas Cortas', descripcion: 'Especialización en armas de corto alcance y alta velocidad, como dagas, cuchillos de combate y espadas cortas.', tags: ['combate', 'precision', 'eficacia'] },
+      { nombre: '⚔️ Armas Largas', descripcion: 'Manejo de armas que requieren gran alcance o dos manos, incluyendo lanzas, alabardas y mandobles.', tags: ['combate', 'precision', 'eficacia'] },
+      { nombre: '🔨 Destreza de Impacto', descripcion: 'Uso de armas/técnicas contundentes como mazos y martillos, además del manejo técnico del escudo para el golpeo.', tags: ['combate', 'defensa', 'potencia', 'letalidad'] },
+      { nombre: '🏹 Precisión a Distancia', descripcion: 'Puntería y recarga de arcos, ballestas, snipers, hondas y cualquier tipo de proyectil arrojadizo.', tags: ['combate', 'precision', 'eficacia'] },
+      { nombre: '👊 Combate Desarmado', descripcion: 'Dominio de artes marciales, agarres, proyecciones y lucha cuerpo a cuerpo sin uso de implementos.', tags: ['combate', 'precision', 'defensa', 'eficacia'] }
+    ];
+
     let activeTab = 'guia';
     let selectedCategory = 'registro';
+    let selectedSkillCategory = 'todas';
     let searchQuery = '';
     let toastTimeout = null;
+
+    function scrollToSection(sectionId) {
+      const el = document.getElementById(sectionId);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderSkills() {
+      const container = document.getElementById('skills-container');
+      if (!container) return;
+
+      const catLabels = {
+        mental: { label: '🧠 Mental', cls: 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30' },
+        social: { label: '🗣️ Social', cls: 'bg-pink-500/20 text-pink-300 border-pink-500/30' },
+        supervivencia: { label: '🏕️ Supervivencia', cls: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
+        fisica: { label: '💪 Física', cls: 'bg-amber-500/20 text-amber-300 border-amber-500/30' },
+        combate: { label: '⚔️ Combate', cls: 'bg-rose-500/20 text-rose-300 border-rose-500/30' }
+      };
+
+      const roleBadges = {
+        precision: { label: '🎯 Precisión', cls: 'bg-sky-500/15 text-sky-300 border-sky-500/30' },
+        potencia: { label: '💥 Potencia', cls: 'bg-orange-500/15 text-orange-300 border-orange-500/30' },
+        defensa: { label: '🛡️ Defensa', cls: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' },
+        curacion: { label: '💚 Curación', cls: 'bg-teal-500/15 text-teal-300 border-teal-500/30' }
+      };
+
+      const statBadges = {
+        reflejos: { label: '👁️ Reflejos', cls: 'bg-discord-darkest text-sky-300 border-discord-light' },
+        eficacia: { label: '🏹 Eficacia', cls: 'bg-discord-darkest text-amber-300 border-discord-light' },
+        resistencia: { label: '🧱 Resistencia', cls: 'bg-discord-darkest text-emerald-300 border-discord-light' },
+        letalidad: { label: '🩸 Letalidad', cls: 'bg-discord-darkest text-rose-300 border-discord-light' }
+      };
+
+      const list = selectedSkillCategory === 'todas'
+        ? SKILLS_DATA
+        : SKILLS_DATA.filter(s => s.tags.includes(selectedSkillCategory));
+
+      container.innerHTML = list.map(skill => {
+        const catTag = skill.tags.find(t => catLabels[t]);
+        const catCfg = catLabels[catTag];
+        const roles = skill.tags.filter(t => roleBadges[t]).map(t => `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-md border ${roleBadges[t].cls}">${roleBadges[t].label}</span>`).join('');
+        const stats = skill.tags.filter(t => statBadges[t]).map(t => `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-md border ${statBadges[t].cls}">${statBadges[t].label}</span>`).join('');
+
+        return `
+          <div class="bg-discord-base p-3.5 rounded-xl border border-discord-light/70 flex flex-col justify-between gap-2.5">
+            <div class="space-y-1.5">
+              <div class="flex items-start justify-between gap-2">
+                <h5 class="font-bold text-white text-sm leading-snug">${skill.nombre}</h5>
+                ${catCfg ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-md border shrink-0 ${catCfg.cls}">${catCfg.label}</span>` : ''}
+              </div>
+              <p class="text-xs text-discord-muted leading-relaxed">${skill.descripcion}</p>
+            </div>
+            ${(roles || stats) ? `<div class="flex flex-wrap gap-1.5 pt-1 border-t border-discord-light/40">${roles}${stats}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
 
     function copyText(text) {
       const tempInput = document.createElement('textarea');
@@ -1688,6 +2225,23 @@
     document.addEventListener('DOMContentLoaded', () => {
       updateCategoryCounts();
       renderCommands();
+      renderSkills();
+
+      // Skill category filters
+      document.querySelectorAll('.skill-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedSkillCategory = btn.getAttribute('data-skill-cat');
+          document.querySelectorAll('.skill-filter-btn').forEach(b => {
+            const active = b.getAttribute('data-skill-cat') === selectedSkillCategory;
+            b.classList.toggle('bg-discord-blurple', active);
+            b.classList.toggle('text-white', active);
+            b.classList.toggle('shadow', active);
+            b.classList.toggle('bg-discord-base', !active);
+            b.classList.toggle('text-discord-muted', !active);
+          });
+          renderSkills();
+        });
+      });
 
       // Desktop tabs
       document.querySelectorAll('.tab-btn').forEach(btn => {
