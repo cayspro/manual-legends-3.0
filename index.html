@@ -843,7 +843,7 @@
           <span>📋</span> ESTADOS
         </h2>
         <p class="text-discord-muted mt-1 text-sm sm:text-base">
-          Todo sobre los estados: qué son, cómo se ponen y cómo se quitan tanto en PvP sin narrador como en salas con narrador.
+          Todo sobre los estados múltiples en jugadores y NPCs: cómo funcionan sus turnos, qué stats modifican y cómo se aplican o crean.
         </p>
       </div>
 
@@ -851,13 +851,30 @@
       <div class="bg-discord-darker rounded-2xl border border-discord-light overflow-hidden shadow-lg">
         <div class="bg-discord-base px-4 sm:px-6 py-3.5 sm:py-4 border-b border-discord-light flex items-center gap-2.5 sm:gap-3">
           <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-discord-blurple text-white font-bold flex items-center justify-center text-xs sm:text-sm shrink-0">1</span>
-          <h3 class="text-base sm:text-xl font-bold text-white">¿Qué son los Estados?</h3>
+          <h3 class="text-base sm:text-xl font-bold text-white">¿Qué son los Estados y Cómo Duran?</h3>
         </div>
-        <div class="p-4 sm:p-6">
-          <div class="bg-discord-base p-3.5 sm:p-4 rounded-xl border border-discord-light">
+        <div class="p-4 sm:p-6 space-y-3 sm:space-y-4">
+          <div class="bg-discord-base p-3.5 sm:p-4 rounded-xl border border-discord-light space-y-3">
             <p class="text-sm sm:text-base text-discord-text leading-relaxed">
-              Los estados son condiciones temporales que afectan a tu personaje durante el combate o el rol. Algunos modifican tus <strong class="text-white">stats</strong> (Vida, Resistencia, Reflejos, Precisión) y otros cambian lo que tu personaje <strong class="text-white">puede o no puede hacer</strong> en el rol sin tocar sus atributos.
+              Los estados son condiciones temporales que afectan a jugadores y NPCs durante el combate o el rol. Un mismo personaje puede acumular <strong class="text-white">múltiples estados simultáneos</strong>, cada uno con su propio contador de turnos. También existen estados <strong class="text-white">decorativos/narrativos</strong> que no alteran números sino lo que el personaje puede hacer.
             </p>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="bg-discord-darkest px-2.5 py-1 rounded-lg border border-discord-light/60 text-discord-text"><strong class="text-white">💗 HP</strong> <span class="text-discord-muted">(por turno)</span></span>
+              <span class="bg-discord-darkest px-2.5 py-1 rounded-lg border border-discord-light/60 text-discord-text"><strong class="text-white">👟 Reflejos</strong></span>
+              <span class="bg-discord-darkest px-2.5 py-1 rounded-lg border border-discord-light/60 text-discord-text"><strong class="text-white">🏹 Eficacia</strong></span>
+              <span class="bg-discord-darkest px-2.5 py-1 rounded-lg border border-discord-light/60 text-discord-text"><strong class="text-white">🧱 Resistencia</strong></span>
+              <span class="bg-discord-darkest px-2.5 py-1 rounded-lg border border-discord-light/60 text-discord-text"><strong class="text-white">🩸 Letalidad</strong></span>
+              <span class="bg-discord-darkest px-2.5 py-1 rounded-lg border border-discord-light/60 text-discord-text"><strong class="text-white">🛡️ Indefensión</strong> <span class="text-discord-muted">(defensa)</span></span>
+              <span class="bg-discord-darkest px-2.5 py-1 rounded-lg border border-discord-light/60 text-discord-text"><strong class="text-white">🎯 Imprecisión</strong> <span class="text-discord-muted">(precisión)</span></span>
+            </div>
+          </div>
+          <div class="bg-discord-base p-3.5 sm:p-4 rounded-xl border border-discord-light border-l-4 border-indigo-400">
+            <p class="text-xs font-bold uppercase tracking-wider text-indigo-300 mb-1.5">⏳ Regla de Turnos y Aplicación</p>
+            <ul class="text-sm text-discord-text space-y-1.5 list-disc list-inside">
+              <li>La duración de un estado <strong class="text-white">solo se reduce en 1 turno</strong> cuando el afectado realiza una <code class="font-mono text-indigo-300 bg-discord-darkest px-1 py-0.5 rounded">/accion</code>, ejecuta un <code class="font-mono text-indigo-300 bg-discord-darkest px-1 py-0.5 rounded">/ataque</code>, se defiende o recibe un ataque enemigo (si sobrevive).</li>
+              <li>Al resolverse la tirada, el bot muestra <strong class="text-white">todos los estados activos</strong> en un único resumen detallando los stats afectados, su descripción y los turnos restantes.</li>
+              <li>El daño por turno en <strong class="text-white">💗 HP</strong> tiene un piso mínimo de <strong class="text-white">10 HP</strong>; las curaciones por estado respetan el tope de <strong class="text-white">HP Máximo</strong>. Al llegar a <strong class="text-white">0 turnos</strong>, el estado se elimina y se avisa automáticamente.</li>
+            </ul>
           </div>
         </div>
       </div>
@@ -877,7 +894,7 @@
               Tú mismo aplicas el estado mediante una <code class="font-mono text-indigo-300 bg-discord-darkest px-1 py-0.5 rounded">/accion</code> con autoaprobación, eligiendo tu propia dificultad (representa lo difícil que será que el objetivo se libere de él).
             </p>
             <ul class="text-sm text-discord-text space-y-2 list-disc list-inside">
-              <li class="text-emerald-400">✅ Si aciertas tu dificultad: el estado se aplica. Usa <code class="font-mono text-indigo-300 bg-discord-darkest px-1 py-0.5 rounded">/estado otorgar</code> o <code class="font-mono text-indigo-300 bg-discord-darkest px-1 py-0.5 rounded">/estado crear-otorgar</code> para dejarlo constancia.</li>
+              <li class="text-emerald-400">✅ Si aciertas tu dificultad: el estado se aplica. Usa <code class="font-mono text-indigo-300 bg-discord-darkest px-1 py-0.5 rounded">/estado otorgar</code> o <code class="font-mono text-indigo-300 bg-discord-darkest px-1 py-0.5 rounded">/estado crear-otorgar</code> para aplicarlo al jugador o NPC.</li>
               <li class="text-rose-400">❌ Si fallas tu dificultad: pierdes tu turno y el estado no se aplica.</li>
             </ul>
           </div>
@@ -887,10 +904,19 @@
               <span class="text-amber-400 font-bold text-xs uppercase tracking-wider">📖 Sala con Narrador</span>
             </div>
             <p class="text-sm text-discord-text mb-3">
-              Es el <strong class="text-white">Narrador</strong> quien asigna los estados según lo que sucede en la historia (por ejemplo, si tu personaje recibe un golpe de fuego, el narrador puede ponerte <strong class="text-white">Quemado</strong>).
+              Es el <strong class="text-white">Narrador</strong> quien asigna los estados según lo que sucede en la historia (por ejemplo, si tu personaje recibe un golpe de fuego, el narrador puede ponerte <strong class="text-white">🔥 Quemado</strong>).
             </p>
             <p class="text-sm text-discord-text">
               Tú, como jugador, también puedes proponer estados en tus acciones, pero el Narrador tiene la última palabra sobre si se aplican y con qué efectos.
+            </p>
+          </div>
+
+          <div class="bg-discord-base p-3.5 sm:p-5 rounded-xl border border-discord-light border-l-4 border-purple-400">
+            <div class="flex items-center gap-2 mb-2 border-b border-discord-light/40 pb-2">
+              <span class="text-purple-300 font-bold text-xs uppercase tracking-wider">✨ Estados Personalizados (/estado crear-otorgar)</span>
+            </div>
+            <p class="text-sm text-discord-text">
+              Permite crear un estado a medida indicando obligatoriamente <strong class="text-white">jugador/NPC</strong>, <strong class="text-white">nombre</strong>, <strong class="text-white">emoji</strong> (desde la lista sugerida o escribiendo un emoji válido propio), <strong class="text-white">descripción</strong> y <strong class="text-white">turnos</strong> (1–50). Además, puedes sumar o restar opcionalmente cualquiera de los 7 stats (<strong class="text-white">💗 hp</strong>, <strong class="text-white">👟 reflejos</strong>, <strong class="text-white">🏹 eficacia</strong>, <strong class="text-white">🧱 resistencia</strong>, <strong class="text-white">🩸 letalidad</strong>, <strong class="text-white">🛡️ indefención</strong>, <strong class="text-white">🎯 imprecisión</strong>) o dejarlos en 0 para un estado puramente narrativo.
             </p>
           </div>
         </div>
@@ -908,10 +934,10 @@
               <span class="text-emerald-400 font-bold text-xs uppercase tracking-wider">🆚 PvP sin narrador</span>
             </div>
             <p class="text-sm text-discord-text mb-3">
-              Para quitarte un estado negativo, usas tu turno con una <code class="font-mono text-indigo-300 bg-discord-darkest px-1 py-0.5 rounded">/accion</code> intentando superar la dificultad con la que se te puso el estado.
+              Además de expirar automáticamente al acabarse sus turnos, para quitarte antes un estado negativo usas tu turno con una <code class="font-mono text-indigo-300 bg-discord-darkest px-1 py-0.5 rounded">/accion</code> intentando superar la dificultad con la que se te puso el estado.
             </p>
             <ul class="text-sm text-discord-text space-y-2 list-disc list-inside">
-              <li class="text-emerald-400">✅ Si aciertas: te quitas el estado con <code class="font-mono text-indigo-300 bg-discord-darkest px-1 py-0.5 rounded">/estado quitar</code> y recuperas tu turno.</li>
+              <li class="text-emerald-400">✅ Si aciertas: te quitas el estado elegido (o todos) con <code class="font-mono text-indigo-300 bg-discord-darkest px-1 py-0.5 rounded">/estado quitar</code> y recuperas tu turno.</li>
               <li class="text-rose-400">❌ Si fallas: pierdes el turno por completo y el estado se mantiene.</li>
               <li><strong class="text-white">Nota:</strong> En tu primer turno bajo un estado que quita turno, simplemente no puedes actuar ese turno.</li>
             </ul>
@@ -922,7 +948,7 @@
               <span class="text-amber-400 font-bold text-xs uppercase tracking-wider">📖 Sala con Narrador</span>
             </div>
             <p class="text-sm text-discord-text">
-              El Narrador decide cuándo un estado se retira naturalmente según la historia. Pero tú, como jugador, puedes intentar quitártelo de la <strong class="text-white">misma forma que en PvP sin narrador</strong>: con una <code class="font-mono text-indigo-300 bg-discord-darkest px-1 py-0.5 rounded">/accion</code> superando la dificultad, siempre que tenga coherencia con lo que está ocurriendo en la escena.
+              Los estados desaparecen solos al terminar su duración en turnos, o cuando el Narrador decide retirarlos con <code class="font-mono text-indigo-300 bg-discord-darkest px-1 py-0.5 rounded">/estado quitar</code> (pudiendo elegir un estado concreto o todos). Como jugador, también puedes intentar quitártelo con una <code class="font-mono text-indigo-300 bg-discord-darkest px-1 py-0.5 rounded">/accion</code> superando la dificultad, siempre que tenga coherencia con la escena.
             </p>
           </div>
         </div>
@@ -932,119 +958,195 @@
       <div class="bg-discord-darker rounded-2xl border border-discord-light overflow-hidden shadow-lg">
         <div class="bg-discord-base px-4 sm:px-6 py-3.5 sm:py-4 border-b border-discord-light flex items-center gap-2.5 sm:gap-3">
           <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-discord-blurple text-white font-bold flex items-center justify-center text-xs sm:text-sm shrink-0">4</span>
-          <h3 class="text-base sm:text-xl font-bold text-white">Estados que Alteran tus Stats</h3>
+          <h3 class="text-base sm:text-xl font-bold text-white">Estados Predeterminados que Alteran tus Stats</h3>
         </div>
         <div class="p-4 sm:p-6 space-y-3">
           <p class="text-sm text-discord-text">
-            Modifican directamente tu <strong class="text-white">Vida (❤️)</strong>, <strong class="text-white">Resistencia/Defensa (🛡️)</strong>, <strong class="text-white">Reflejos (👁️)</strong> o <strong class="text-white">Precisión (🎯)</strong>.
+            Modifican directamente tu <strong class="text-white">HP (💗)</strong>, <strong class="text-white">Reflejos (👟)</strong>, <strong class="text-white">Eficacia (🏹)</strong>, <strong class="text-white">Resistencia (🧱)</strong>, <strong class="text-white">Letalidad (🩸)</strong>, <strong class="text-white">Indefensión (🛡️)</strong> o <strong class="text-white">Imprecisión (🎯)</strong>. Todos muestran su simbología en los autocomplete.
           </p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">
             <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
-              <span class="text-lg shrink-0">🩸</span>
-              <div><p class="text-xs text-rose-400 font-bold">Envenenado</p><p class="text-xs text-discord-text">-10 HP por turno (Mínimo 10 HP)</p></div>
+              <span class="text-lg shrink-0">🧪</span>
+              <div class="min-w-0">
+                <p class="text-xs text-rose-400 font-bold">Envenenado <span class="text-discord-muted font-normal">· -10💗 · ⏳ 5t</span></p>
+                <p class="text-xs text-discord-text">Una toxina corrosiva recorre tus venas mermando tu vitalidad.</p>
+              </div>
             </div>
             <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
               <span class="text-lg shrink-0">🔥</span>
-              <div><p class="text-xs text-rose-400 font-bold">Quemado</p><p class="text-xs text-discord-text">-8 HP (Mínimo 20 HP) y -5 RES por 1 turno</p></div>
+              <div class="min-w-0">
+                <p class="text-xs text-rose-400 font-bold">Quemado <span class="text-discord-muted font-normal">· -8💗 -5🧱 · ⏳ 5t</span></p>
+                <p class="text-xs text-discord-text">Llamas abrasadoras consumen tu cuerpo y agrietan tu defensa.</p>
+              </div>
             </div>
             <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
               <span class="text-lg shrink-0">🩸</span>
-              <div><p class="text-xs text-rose-400 font-bold">Sangrando</p><p class="text-xs text-discord-text">-11 HP por turno (Mínimo 10 HP)</p></div>
+              <div class="min-w-0">
+                <p class="text-xs text-rose-400 font-bold">Sangrando <span class="text-discord-muted font-normal">· -11💗 · ⏳ 5t</span></p>
+                <p class="text-xs text-discord-text">Una herida abierta drena sin cesar tu fluido vital en combate.</p>
+              </div>
             </div>
             <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
               <span class="text-lg shrink-0">☢️</span>
-              <div><p class="text-xs text-rose-400 font-bold">Corroído</p><p class="text-xs text-discord-text">-10 Resistencia</p></div>
+              <div class="min-w-0">
+                <p class="text-xs text-rose-400 font-bold">Corroído <span class="text-discord-muted font-normal">· -10🧱 · ⏳ 5t</span></p>
+                <p class="text-xs text-discord-text">Un agente cáustico degrada tu armadura y temple físico.</p>
+              </div>
             </div>
             <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
               <span class="text-lg shrink-0">🥴</span>
-              <div><p class="text-xs text-sky-400 font-bold">Aturdido</p><p class="text-xs text-discord-text">-10 Imprecisión por 1 turno</p></div>
+              <div class="min-w-0">
+                <p class="text-xs text-sky-400 font-bold">Aturdido <span class="text-discord-muted font-normal">· -10🎯 · ⏳ 1t</span></p>
+                <p class="text-xs text-discord-text">Un golpe seco nubla tu mente y desajusta por completo tu puntería.</p>
+              </div>
             </div>
             <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
               <span class="text-lg shrink-0">😵</span>
-              <div><p class="text-xs text-sky-400 font-bold">Desequilibrado</p><p class="text-xs text-discord-text">-10 Indefensión por 1 turno</p></div>
+              <div class="min-w-0">
+                <p class="text-xs text-sky-400 font-bold">Desequilibrado <span class="text-discord-muted font-normal">· -10🛡️ · ⏳ 1t</span></p>
+                <p class="text-xs text-discord-text">Tu postura cede y quedas expuesto ante cualquier réplica enemiga.</p>
+              </div>
             </div>
             <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
               <span class="text-lg shrink-0">🐌</span>
-              <div><p class="text-xs text-sky-400 font-bold">Pesado</p><p class="text-xs text-discord-text">-6 Reflejos</p></div>
+              <div class="min-w-0">
+                <p class="text-xs text-sky-400 font-bold">Pesado <span class="text-discord-muted font-normal">· -6👟 · ⏳ 5t</span></p>
+                <p class="text-xs text-discord-text">Un lastre antinatural vuelve lentos y torpes tus reflejos.</p>
+              </div>
             </div>
             <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
               <span class="text-lg shrink-0">🦺</span>
-              <div><p class="text-xs text-emerald-400 font-bold">Blindado</p><p class="text-xs text-discord-text">+10 Resistencia</p></div>
+              <div class="min-w-0">
+                <p class="text-xs text-emerald-400 font-bold">Blindado <span class="text-discord-muted font-normal">· +10🧱 · ⏳ 3t</span></p>
+                <p class="text-xs text-discord-text">Una coraza o cobertura arcana refuerza tu aguante ante impactos.</p>
+              </div>
             </div>
             <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
-              <span class="text-lg shrink-0">👁️‍🗨️🚫</span>
-              <div><p class="text-xs text-purple-400 font-bold">Cegado</p><p class="text-xs text-discord-text">-15 Imprecisión por 1 turno</p></div>
+              <span class="text-lg shrink-0">👀🚫</span>
+              <div class="min-w-0">
+                <p class="text-xs text-purple-400 font-bold">Cegado <span class="text-discord-muted font-normal">· -15🎯 · ⏳ 2t</span></p>
+                <p class="text-xs text-discord-text">La oscuridad o un destello impide distinguir siluetas y blancos.</p>
+              </div>
             </div>
             <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
-              <span class="text-lg shrink-0">☄️</span>
-              <div><p class="text-xs text-emerald-400 font-bold">Acelerado</p><p class="text-xs text-discord-text">+8 Reflejos</p></div>
+              <span class="text-lg shrink-0">💨</span>
+              <div class="min-w-0">
+                <p class="text-xs text-emerald-400 font-bold">Acelerado <span class="text-discord-muted font-normal">· +8👟 · ⏳ 4t</span></p>
+                <p class="text-xs text-discord-text">Tu pulso y velocidad se disparan, volviéndote difícil de alcanzar.</p>
+              </div>
             </div>
             <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
               <span class="text-lg shrink-0">⚡</span>
-              <div><p class="text-xs text-purple-400 font-bold">Electrificado</p><p class="text-xs text-discord-text">-6 Reflejos y -6 Imprecisión</p></div>
+              <div class="min-w-0">
+                <p class="text-xs text-purple-400 font-bold">Electrificado <span class="text-discord-muted font-normal">· -6👟 -6🎯 · ⏳ 3t</span></p>
+                <p class="text-xs text-discord-text">Descargas constantes sacuden tus músculos y entorpecen tu mira.</p>
+              </div>
             </div>
             <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
               <span class="text-lg shrink-0">⛓️</span>
-              <div><p class="text-xs text-purple-400 font-bold">Inmovilizado</p><p class="text-xs text-discord-text">No puedes moverte y -10 Reflejos</p></div>
+              <div class="min-w-0">
+                <p class="text-xs text-purple-400 font-bold">Inmovilizado <span class="text-discord-muted font-normal">· -10👟 · ⏳ 2t</span></p>
+                <p class="text-xs text-discord-text">Ataduras férreas te fijan al suelo e impiden esquivar ataques.</p>
+              </div>
             </div>
             <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
               <span class="text-lg shrink-0">💤</span>
-              <div><p class="text-xs text-indigo-400 font-bold">Dormido</p><p class="text-xs text-discord-text">No puedes moverte, -10 Reflejos y -5 Indefensión</p></div>
+              <div class="min-w-0">
+                <p class="text-xs text-indigo-400 font-bold">Dormido <span class="text-discord-muted font-normal">· -10👟 -5🛡️ · ⏳ 3t</span></p>
+                <p class="text-xs text-discord-text">Un sopor profundo apaga tu guardia y anula tus reacciones.</p>
+              </div>
+            </div>
+            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
+              <span class="text-lg shrink-0">🥶</span>
+              <div class="min-w-0">
+                <p class="text-xs text-indigo-400 font-bold">Congelado <span class="text-discord-muted font-normal">· -12👟 -8🛡️ · ⏳ 2t</span></p>
+                <p class="text-xs text-discord-text">Hielo sólido aprisiona tus extremidades dejándote a merced del golpe.</p>
+              </div>
+            </div>
+            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
+              <span class="text-lg shrink-0">😱</span>
+              <div class="min-w-0">
+                <p class="text-xs text-amber-400 font-bold">Asustado <span class="text-discord-muted font-normal">· -5🏹 -5🎯 · ⏳ 3t</span></p>
+                <p class="text-xs text-discord-text">El pavor paraliza tu instinto y hace vacilar cada ofensiva.</p>
+              </div>
+            </div>
+            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
+              <span class="text-lg shrink-0">🧠</span>
+              <div class="min-w-0">
+                <p class="text-xs text-amber-400 font-bold">Hipnotizado <span class="text-discord-muted font-normal">· -6🏹 -6🛡️ · ⏳ 3t</span></p>
+                <p class="text-xs text-discord-text">Tu voluntad flaquea bajo un influjo ajeno que debilita tu guardia.</p>
+              </div>
+            </div>
+            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
+              <span class="text-lg shrink-0">👣</span>
+              <div class="min-w-0">
+                <p class="text-xs text-emerald-400 font-bold">Invisible <span class="text-discord-muted font-normal">· +10👟 · ⏳ 3t</span></p>
+                <p class="text-xs text-discord-text">La luz se curva a tu alrededor, dificultando rastrear tu silueta.</p>
+              </div>
+            </div>
+            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
+              <span class="text-lg shrink-0">👻</span>
+              <div class="min-w-0">
+                <p class="text-xs text-emerald-400 font-bold">Intangible <span class="text-discord-muted font-normal">· +12👟 +8🧱 · ⏳ 2t</span></p>
+                <p class="text-xs text-discord-text">Tu forma etérea atraviesa el acero como una bruma fantasmal.</p>
+              </div>
+            </div>
+            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
+              <span class="text-lg shrink-0">🥀</span>
+              <div class="min-w-0">
+                <p class="text-xs text-purple-400 font-bold">Debilitado <span class="text-discord-muted font-normal">· -4🏹 -6🩸 · ⏳ 5t</span></p>
+                <p class="text-xs text-discord-text">El vigor abandona tus músculos restando fuerza y técnica a tus golpes.</p>
+              </div>
+            </div>
+            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
+              <span class="text-lg shrink-0">😡</span>
+              <div class="min-w-0">
+                <p class="text-xs text-amber-400 font-bold">Enfurecido <span class="text-discord-muted font-normal">· +6🩸 -6🛡️ · ⏳ 4t</span></p>
+                <p class="text-xs text-discord-text">Una rabia ciega potencia tu letalidad a costa de descuidar la defensa.</p>
+              </div>
+            </div>
+            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
+              <span class="text-lg shrink-0">🤢</span>
+              <div class="min-w-0">
+                <p class="text-xs text-rose-400 font-bold">Infectado <span class="text-discord-muted font-normal">· -5💗 -4🧱 · ⏳ 5t</span></p>
+                <p class="text-xs text-discord-text">Una fiebre pútrida debilita tus órganos y consume lentamente tu salud.</p>
+              </div>
+            </div>
+            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
+              <span class="text-lg shrink-0">⛓️‍💥</span>
+              <div class="min-w-0">
+                <p class="text-xs text-purple-400 font-bold">Lesionado <span class="text-discord-muted font-normal">· -5👟 -5🩸 · ⏳ 5t</span></p>
+                <p class="text-xs text-discord-text">Huesos fisurados limitan tu movilidad y reducen la contundencia al golpear.</p>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Estados de control -->
+      <!-- Estados narrativos y personalizados -->
       <div class="bg-discord-darker rounded-2xl border border-discord-light overflow-hidden shadow-lg">
         <div class="bg-discord-base px-4 sm:px-6 py-3.5 sm:py-4 border-b border-discord-light flex items-center gap-2.5 sm:gap-3">
           <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-discord-blurple text-white font-bold flex items-center justify-center text-xs sm:text-sm shrink-0">5</span>
-          <h3 class="text-base sm:text-xl font-bold text-white">Estados de Control y Rol</h3>
+          <h3 class="text-base sm:text-xl font-bold text-white">Estados Narrativos y Personalizados</h3>
         </div>
         <div class="p-4 sm:p-6 space-y-3">
           <p class="text-sm text-discord-text">
-            Cambian lo que tu personaje <strong class="text-white">puede o no puede hacer</strong> en el rol, sin tocar sus stats.
+            Cambian lo que tu personaje <strong class="text-white">puede o no puede hacer</strong> en el rol sin alterar sus estadísticas (o combinan rol + stats personalizados creados por el narrador).
           </p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">
-            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
-              <span class="text-lg shrink-0">🥶</span>
-              <div><p class="text-xs text-rose-400 font-bold">Congelado</p><p class="text-xs text-discord-text">Paralizado totalmente. Puedes pensar y mirar, pero no moverte.</p></div>
-            </div>
-            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
-              <span class="text-lg shrink-0">😱</span>
-              <div><p class="text-xs text-rose-400 font-bold">Asustado</p><p class="text-xs text-discord-text">Terror incontrolable. Prohibido acercarte a la fuente del susto.</p></div>
-            </div>
-            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
-              <span class="text-lg shrink-0">🧠</span>
-              <div><p class="text-xs text-rose-400 font-bold">Hipnotizado</p><p class="text-xs text-discord-text">Tu cuerpo se mueve solo a merced del hipnotista. Aún puedes pensar.</p></div>
-            </div>
-            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
-              <span class="text-lg shrink-0">😶‍🌫️</span>
-              <div><p class="text-xs text-sky-400 font-bold">Invisible</p><p class="text-xs text-discord-text">No te pueden ver con los ojos.</p></div>
-            </div>
-            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
-              <span class="text-lg shrink-0">👻</span>
-              <div><p class="text-xs text-sky-400 font-bold">Intangible</p><p class="text-xs text-discord-text">La materia pasa a través de ti sin tocarte.</p></div>
-            </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
             <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
               <span class="text-lg shrink-0">🤐</span>
-              <div><p class="text-xs text-sky-400 font-bold">Silenciado</p><p class="text-xs text-discord-text">No puedes hablar.</p></div>
+              <div>
+                <p class="text-xs text-sky-400 font-bold">Silenciado <span class="text-discord-muted font-normal">· Decorativo · ⏳ 3t</span></p>
+                <p class="text-xs text-discord-text">Un sello místico ahoga tu voz y te impide pronunciar conjuros.</p>
+              </div>
             </div>
             <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
-              <span class="text-lg shrink-0">🥀</span>
-              <div><p class="text-xs text-purple-400 font-bold">Debilitado</p><p class="text-xs text-discord-text">Te sientes completamente sin fuerzas.</p></div>
-            </div>
-            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
-              <span class="text-lg shrink-0">😡</span>
-              <div><p class="text-xs text-rose-400 font-bold">Enfurecido</p><p class="text-xs text-discord-text">No puedes apartar tu atención ni tus ataques de tu objetivo.</p></div>
-            </div>
-            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
-              <span class="text-lg shrink-0">🤢</span>
-              <div><p class="text-xs text-purple-400 font-bold">Infectado</p><p class="text-xs text-discord-text">Estás enfermo. Algo en tu cuerpo no va bien...</p></div>
-            </div>
-            <div class="bg-discord-base p-3 rounded-xl border border-discord-light/50 flex items-start gap-2.5">
-              <span class="text-lg shrink-0">⛓️‍💥</span>
-              <div><p class="text-xs text-purple-400 font-bold">Lesionado</p><p class="text-xs text-discord-text">Huesos u órganos molidos. Movilidad limitada.</p></div>
+              <span class="text-lg shrink-0">✨</span>
+              <div>
+                <p class="text-xs text-purple-300 font-bold">Estados Personalizados (/estado crear-otorgar)</p>
+                <p class="text-xs text-discord-text">El narrador puede crear cualquier efecto propio con nombre, emoji validado, descripción, turnos y modificadores opcionales (o sin modificadores).</p>
+              </div>
             </div>
           </div>
         </div>
@@ -1205,11 +1307,11 @@
       ]},
       { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / DM', cmd: '/npc-ataque y /npc-accion', copyValue: '/npc-ataque', args: '', desc: 'Ejecuta ataques o tiradas de acción controlando a un NPC de la sala.' },
       { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / DM', cmd: '/daño y /curar', copyValue: '/daño', args: '', desc: 'Aplica daño o curación (individual o múltiple) a jugadores o NPCs.' },
-      { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / DM', cmd: '/estado', copyValue: '/estado', args: '', desc: 'Gestiona los estados de los jugadores.', subcmds: [
-        { name: 'ver', desc: 'Consulta la descripción de un estado.' },
-        { name: 'otorgar', desc: 'Otorga un estado a un jugador de la sala (solo narrador).' },
-        { name: 'quitar', desc: 'Quita el estado activo de un jugador (solo narrador).' },
-        { name: 'crear-otorgar', desc: 'Crea y otorga un estado personalizado a un jugador (solo narrador).' }
+      { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / DM', cmd: '/estado', copyValue: '/estado', args: '', desc: 'Gestiona los estados múltiples de los jugadores y NPCs.', subcmds: [
+        { name: 'ver', desc: 'Consulta la descripción, duración y stats de un estado.' },
+        { name: 'otorgar', desc: 'Otorga un estado del catálogo a un jugador o NPC de la sala (solo narrador).' },
+        { name: 'quitar', desc: 'Quita un estado específico o todos los estados activos de un jugador o NPC (solo narrador).' },
+        { name: 'crear-otorgar', desc: 'Crea un estado personalizado (emoji, descripción, turnos y stats opcionales) y lo otorga a un jugador o NPC (solo narrador).' }
       ]},
       { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / DM', cmd: '/objetocrear', copyValue: '/objetocrear', args: '', desc: 'Crea armas de ataque, armas de defensa, objetos curativos o de utilidad para la sala. ⚠️ Envía primero una imagen con la palabra "foto".' },
       { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / DM', cmd: '/variables', copyValue: '/variables', args: '', desc: 'Crea y modifica contadores personalizados por jugador en el mapa (ej. dinero, cordura, energía).' },
