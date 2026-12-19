@@ -1802,7 +1802,7 @@
         { name: 'ver', desc: 'Consulta el orden actual de iniciativa.' }
       ]},
 
-      // Narrador / Admin (3 prefijos + 16 entradas = 18 slash)
+      // Narrador / Admin (3 prefijos + 17 entradas = 19 slash)
       { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / Admin', cmd: '!rol', copyValue: '!rol', args: '+ imagen opcional', desc: 'Abre o cierra la sesión de rol en tu mapa o hilo asignado. Si una sala activa pasa 24h con 0 jugadores, se cierra automáticamente.' },
       { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / Admin', cmd: '!mapa', copyValue: '!mapa', args: '+ imagen', desc: 'Actualiza la imagen del escenario/entorno actual de la sala.' },
       { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / Admin', cmd: '!!narrador', copyValue: '!!narrador', args: 'Tupper', desc: 'Fija tu tupper en modo Narrador global (usa !!off para desfijarlo).' },
@@ -1850,8 +1850,9 @@
         { name: 'eliminar', desc: 'Elimina una variable del mapa.' }
       ]},
       { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / Admin', cmd: '/selector-aleatorio', copyValue: '/selector-aleatorio', args: '', desc: 'Elige al azar entre varias opciones para aplicar eventos o castigos a jugadores.' },
+      { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / Admin', cmd: '/encuesta', copyValue: '/encuesta', args: 'Narrador / Modo Libre', desc: 'Lanza una encuesta nativa de Discord (2–10 opciones) mencionando al rol Roleador, eligiendo emojis automáticamente según las palabras de cada opción.' },
       { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / Admin', cmd: '/crearmision', copyValue: '/crearmision', args: '⚠️ foto primero', desc: 'Añade una misión al contenedor del canal de Cataclismos.' },
-      { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / Admin', cmd: '/crearmisionautomática', copyValue: '/crearmisionautomática', args: 'Admin', desc: 'Genera una misión de calamidad con IA Gemini para aprobar o desechar.' },
+      { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / Admin', cmd: '/crearmisionautomática', copyValue: '/crearmisionautomática', args: 'Admin', desc: 'Genera con IA Gemini un cataclismo variado (opción tipo: aleatorio, desastre natural, desastre artificial/arcano, suceso destructivo/anomalía, invasión/asedio, emergencia/rescate o villano/boss) para aprobar o desechar.' },
       { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / Admin', cmd: '/registrar-narrador', copyValue: '/registrar-narrador', args: 'Mod/Admin', desc: 'Crea un mapa nuevo o añade un narrador adicional a un canal/hilo existente (máx. 10; si ya lo era, renueva sus permisos).' },
       { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / Admin', cmd: '/eliminar-narrador', copyValue: '/eliminar-narrador', args: 'Mod/Admin / Propio', desc: 'Elimina un narrador de la sala (usuarios normales solo pueden eliminarse a sí mismos). Si no queda ninguno, elimina el canal y sus datos con confirmación.' },
       { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / Admin', cmd: '/checkplayer', copyValue: '/checkplayer', args: 'Admin', desc: 'Consulta la ficha técnica y todos los datos de un jugador en la base de datos.' },
