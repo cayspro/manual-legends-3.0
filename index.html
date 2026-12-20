@@ -618,7 +618,7 @@
               <ul class="space-y-2 text-xs sm:text-sm text-codex-text leading-relaxed">
                 <li><strong class="text-white">📖 Turno Narrador:</strong> bloquea el chat para narrar sin interrupciones.</li>
                 <li><strong class="text-white">🧙‍♂️ Turno Jugadores:</strong> abre el chat para que todos roleen libremente.</li>
-                <li><strong class="text-white">💬 Diálogo / 🎲 Tiradas:</strong> alterna entre texto libre o solo comandos de dados.</li>
+                <li><strong class="text-white">💬 Diálogo / 🎲 Tiradas:</strong> alterna entre texto libre o solo comandos de dados. También puedes cambiarlo con <code class="code-chip text-indigo-300">/turno sala</code> o dar turnos individuales con <code class="code-chip text-indigo-300">/turno dado</code> (tienen prioridad sobre el modo de la sala).</li>
                 <li><strong class="text-white">👥 Múltiples Narradores (máx. 10 / 3 salas extra):</strong> una misma sala admite hasta 10 narradores. Solo el <strong class="text-white">narrador original</strong> puede añadir o quitar narradores extras con <code class="code-chip text-indigo-300">/registrar-narrador</code> y <code class="code-chip text-indigo-300">/eliminar-narrador</code> (crear un mapa nuevo sigue siendo mod/admin). Cada usuario solo puede ser narrador extra en hasta <strong class="text-white">3 salas</strong> que no le pertenezcan.</li>
                 <li><strong class="text-white">🧹 Cierre automático por inactividad (24 h):</strong> las salas activas con <strong class="text-white">0 jugadores</strong> durante 24 horas seguidas se cierran automáticamente con el método habitual. Los canales o hilos eliminados manualmente en Discord también se limpian automáticamente de la base de datos.</li>
               </ul>
@@ -1815,9 +1815,9 @@
         { name: 'ban', desc: 'Veta a un jugador de la sala.' },
         { name: 'desban', desc: 'Retira el veto a un jugador.' }
       ]},
-      { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / Admin', cmd: '/turno', copyValue: '/turno', args: '', desc: 'Asigna turnos a jugadores.', subcmds: [
-        { name: 'principal', desc: 'Asigna turno exclusivo (principal) a un jugador.' },
-        { name: 'compartido', desc: 'Añade o quita turno compartido a un jugador.' }
+      { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / Admin', cmd: '/turno', copyValue: '/turno', args: '', desc: 'Gestiona turnos individuales (con prioridad sobre el modo de la sala) y el modo general de la sala.', subcmds: [
+        { name: 'dado', desc: 'Asigna turno adicional, exclusivo o lo quita a un jugador. Permite elegir habla, dado o ambos (defecto: ambos) y duración única o perpetua (defecto: perpetuo), ignorando las restricciones del modo de sala.' },
+        { name: 'sala', desc: 'Cambia el modo general de la sala (narracion, jugadores, dialogo, tiradas).' }
       ]},
       { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / Admin', cmd: '/actualizarmenu', copyValue: '/actualizarmenu', args: '', desc: 'Reenvía y refresca el panel de botones de la sala activa.' },
       { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / Admin', cmd: '/npc', copyValue: '/npc', args: '⚠️ foto primero', desc: 'Gestiona NPCs de la sala. Envía primero una imagen con la palabra "foto" al crear.', subcmds: [
