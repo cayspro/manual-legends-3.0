@@ -1799,7 +1799,7 @@
         { name: 'roll-habilidad', desc: 'Lanza dado sumando una habilidad específica.' }
       ]},
       { category: 'combate', categoryLabel: '🎲 Combate y Dados (Jugadores)', cmd: '/iniciativa', copyValue: '/iniciativa', args: '', desc: 'Sistema de iniciativa de combate.', subcmds: [
-        { name: 'lanzar', desc: 'Lanza la iniciativa entre todos los jugadores de la sala activa.' },
+        { name: 'lanzar', desc: 'Lanza la iniciativa (D10 + Reflejos + Habilidad) para jugadores, NPCs, ambos o modo personalizado/selectivo.' },
         { name: 'ver', desc: 'Consulta el orden actual de iniciativa.' }
       ]},
 
@@ -1851,6 +1851,7 @@
         { name: 'eliminar', desc: 'Elimina una variable del mapa.' }
       ]},
       { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / Admin', cmd: '/selector-aleatorio', copyValue: '/selector-aleatorio', args: '', desc: 'Elige al azar entre varias opciones para aplicar eventos o castigos a jugadores.' },
+      { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / Admin', cmd: '/hilo', copyValue: '/hilo', args: 'emoji opcional', desc: 'Crea un hilo público (nueva ruta) con formato emoji〙nombre o solo nombre, eligiendo entre 25 emojis de mapas o uno Unicode propio.' },
       { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / Admin', cmd: '/encuesta', copyValue: '/encuesta', args: 'Narrador / Modo Libre', desc: 'Lanza una encuesta nativa de Discord (2–10 opciones) mencionando al rol Roleador, eligiendo emojis automáticamente según las palabras de cada opción.' },
       { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / Admin', cmd: '/crearmision', copyValue: '/crearmision', args: '⚠️ foto primero', desc: 'Añade una misión al contenedor del canal de Cataclismos.' },
       { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / Admin', cmd: '/crearmisionautomática', copyValue: '/crearmisionautomática', args: 'Admin', desc: 'Genera con IA Gemini un cataclismo variado (opción tipo: aleatorio, desastre natural, desastre artificial/arcano, suceso destructivo/anomalía, invasión/asedio, emergencia/rescate o villano/boss) para aprobar o desechar.' },
