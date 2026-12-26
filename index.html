@@ -754,7 +754,7 @@
             </div>
             <h4 class="font-bold text-white text-base">Misiones en Cataclismos</h4>
             <p class="text-xs sm:text-sm text-codex-text leading-relaxed">
-              Con una misión activa en <code class="code-chip text-emerald-300">#cataclismos</code>, usa <code class="code-chip text-emerald-300">/mision habilidad</code> o <code class="code-chip text-emerald-300">/mision tecnica</code> con la habilidad requerida para aportar progreso y ganar recompensas extra (bono <strong class="text-white">×1.15</strong> con 2 éxitos y <strong class="text-white">×1.3</strong> con 3). Duran 24h y se renuevan solas.
+              Con una misión activa en <code class="code-chip text-emerald-300">#cataclismos</code>, usa <code class="code-chip text-emerald-300">/mision habilidad</code> o <code class="code-chip text-emerald-300">/mision tecnica</code> con la habilidad requerida para aportar progreso y ganar recompensas extra (bono <strong class="text-white">×1.15</strong> con 2 éxitos y <strong class="text-white">×1.3</strong> con 3). Duran 24h y se renuevan solas. Admins/Narradores pueden cambiar la foto base enviando <code class="code-chip text-emerald-300">foto</code> con una imagen adjunta solo cuando no haya misión activa.
             </p>
           </div>
         </div>
@@ -1804,7 +1804,7 @@
       ]},
 
       // Narrador / Admin (3 prefijos + 17 entradas = 19 slash)
-      { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / Admin', cmd: '!rol', copyValue: '!rol', args: '+ imagen opcional', desc: 'Abre o cierra la sesión de rol en tu mapa o hilo asignado. Si una sala activa pasa 24h con 0 jugadores, se cierra automáticamente.' },
+      { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / Admin', cmd: '!rol', copyValue: '!rol', args: '+ imagen opcional', desc: 'Abre o cierra la sesión de rol en tu mapa o hilo asignado. Si una sala activa pasa 24h con 0 jugadores, se cierra automáticamente (salvo zonas permanentes).' },
       { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / Admin', cmd: '!mapa', copyValue: '!mapa', args: '+ imagen', desc: 'Actualiza la imagen del escenario/entorno actual de la sala.' },
       { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / Admin', cmd: '!!narrador', copyValue: '!!narrador', args: 'Tupper', desc: 'Fija tu tupper en modo Narrador global (usa !!off para desfijarlo).' },
       { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / Admin', cmd: '/sala', copyValue: '/sala', args: '', desc: 'Configura la sala activa.', subcmds: [
@@ -1853,7 +1853,7 @@
       { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / Admin', cmd: '/hilo', copyValue: '/hilo', args: 'emoji opcional', desc: 'Crea un hilo público (nueva ruta) con formato emoji〙nombre o solo nombre, eligiendo entre 25 emojis de mapas o uno Unicode propio.' },
       { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / Admin', cmd: '/encuesta', copyValue: '/encuesta', args: 'Narrador / Modo Libre', desc: 'Lanza una encuesta nativa de Discord (2–10 opciones) mencionando al rol Roleador, eligiendo emojis automáticamente según las palabras de cada opción.' },
       { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / Admin', cmd: '/crearmision', copyValue: '/crearmision', args: '⚠️ foto primero', desc: 'Añade una misión al contenedor del canal de Cataclismos.' },
-      { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / Admin', cmd: '/crearmisionautomática', copyValue: '/crearmisionautomática', args: 'Admin', desc: 'Genera con IA Gemini un cataclismo variado (opción tipo: aleatorio, desastre natural, desastre artificial/arcano, suceso destructivo/anomalía, invasión/asedio, emergencia/rescate o villano/boss) para aprobar o desechar.' },
+      { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / Admin', cmd: '/crearmisionautomática', copyValue: '/crearmisionautomática', args: 'Admin', desc: 'Genera con IA Gemini un cataclismo variado (opción tipo: aleatorio, desastre natural, desastre artificial/arcano, suceso destructivo/anomalía, invasión/asedio, emergencia/rescate o villano/boss) con dificultad 100–500, botones Aprobar, Desechar y Alternar dificultad, y sin cooldown para el owner.' },
       { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / Admin', cmd: '/registrar-narrador', copyValue: '/registrar-narrador', args: 'Mod/Admin · Original', desc: 'Crea un mapa nuevo (mod/admin) o añade un narrador extra a un canal/hilo existente (solo el narrador original de la sala; máx. 10 por sala y máx. 3 salas extra por usuario).' },
       { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / Admin', cmd: '/eliminar-narrador', copyValue: '/eliminar-narrador', args: 'Mod/Admin · Original / Propio', desc: 'Elimina un narrador de la sala (mod/admin o el narrador original sobre sus extras; otros usuarios solo pueden eliminarse a sí mismos). Si no queda ninguno, elimina el canal y sus datos con confirmación.' },
       { category: 'narrador', categoryLabel: '🧙‍♂️ Herramientas de Narrador / Admin', cmd: '/checkplayer', copyValue: '/checkplayer', args: 'Admin', desc: 'Consulta la ficha técnica y todos los datos de un jugador en la base de datos.' },
